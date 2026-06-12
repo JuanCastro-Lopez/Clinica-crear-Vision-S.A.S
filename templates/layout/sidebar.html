@@ -1,77 +1,89 @@
-<div class="bg-white border-end min-vh-100">
+<div class="sidebar-container">
 
-    <div class="p-3">
+    <div class="sidebar-logo">
 
-        <h5 class="mb-4">
-            Panel Administrativo
-        </h5>
+        <h2>
 
-        <div class="list-group">
+            <i class="bi bi-heart-pulse-fill"></i>
 
-            <a href="/dashboard"
-               class="list-group-item list-group-item-action">
+            CrearVisión
+
+        </h2>
+
+        <p>
+            ERP Clínico
+        </p>
+
+    </div>
+
+
+    <ul class="nav flex-column sidebar-menu">
+
+
+        <li class="nav-item">
+
+            <a href="/dashboard" class="nav-link">
+
+                <i class="bi bi-speedometer2"></i>
 
                 Dashboard
 
             </a>
 
+        </li>
 
-            {% if session.rol == 'Administrador' or session.rol == 'Recepcionista' %}
 
-            <a href="/pacientes"
-               class="list-group-item list-group-item-action">
+        <li class="nav-item">
+
+            <a href="/pacientes" class="nav-link">
+
+                <i class="bi bi-people-fill"></i>
 
                 Pacientes
 
             </a>
 
-            <a href="/citas"
-               class="list-group-item list-group-item-action">
+        </li>
+
+
+        <li class="nav-item">
+
+            <a href="/citas" class="nav-link">
+
+                <i class="bi bi-calendar-check-fill"></i>
 
                 Citas Médicas
 
             </a>
 
-            {% endif %}
+        </li>
 
 
-            {% if session.rol == 'Administrador' or session.rol == 'Farmacia' %}
+        <li class="nav-item">
 
-            <a href="/inventario"
-               class="list-group-item list-group-item-action">
+            <a href="/facturacion" class="nav-link">
 
-                Inventario
-
-            </a>
-
-            {% endif %}
-
-
-            {% if session.rol == 'Administrador' or session.rol == 'Cajero' %}
-
-            <a href="/facturacion"
-               class="list-group-item list-group-item-action">
+                <i class="bi bi-receipt-cutoff"></i>
 
                 Facturación
 
             </a>
 
-            {% endif %}
+        </li>
 
 
-            {% if session.rol == 'Administrador' %}
+        <li class="nav-item">
 
-            <a href="/reportes"
-               class="list-group-item list-group-item-action">
+            <a href="/reportes" class="nav-link">
+
+                <i class="bi bi-bar-chart-fill"></i>
 
                 Reportes
 
             </a>
 
-            {% endif %}
+        </li>
 
-        </div>
-
-    </div>
+    </ul>
 
 </div>

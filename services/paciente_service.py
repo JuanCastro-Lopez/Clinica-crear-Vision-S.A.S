@@ -37,6 +37,31 @@ def obtener_paciente_por_id(id):
 
 
 # =========================
+# VALIDAR CÉDULA
+# =========================
+
+def validar_cedula(cedula):
+
+    conn = get_db_connection()
+
+    paciente = conn.execute(
+        '''
+        SELECT *
+        FROM pacientes
+
+        WHERE cedula = ?
+        ''',
+        (cedula,)
+    ).fetchone()
+
+    conn.close()
+
+    return paciente
+
+
+
+
+# =========================
 # CREAR PACIENTE
 # =========================
 

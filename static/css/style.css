@@ -1,0 +1,266 @@
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+body {
+
+    background: #f1f5f9;
+
+    font-family: 'Segoe UI', sans-serif;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.custom-navbar {
+
+    background: linear-gradient(
+        90deg,
+        #0f172a,
+        #1e293b
+    );
+
+    height: 70px;
+
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 999;
+
+}
+
+
+/* =========================
+   LAYOUT
+========================= */
+
+.layout-wrapper {
+
+    display: flex;
+
+    width: 100%;
+
+    min-height: calc(100vh - 70px);
+
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar-container {
+
+    width: 260px;
+
+    min-height: calc(100vh - 70px);
+
+    background: linear-gradient(
+        180deg,
+        #0f172a,
+        #1e293b
+    );
+
+    color: white;
+
+    padding: 30px 20px;
+
+    position: fixed;
+
+    top: 70px;
+
+    left: 0;
+
+    overflow-y: auto;
+
+}
+
+
+.sidebar-logo {
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+}
+
+
+.sidebar-logo h2 {
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+}
+
+
+.sidebar-logo p {
+
+    color: #cbd5e1;
+
+    margin-top: 10px;
+
+}
+
+
+.sidebar-menu .nav-link {
+
+    color: white;
+
+    padding: 14px 16px;
+
+    border-radius: 14px;
+
+    margin-bottom: 12px;
+
+    transition: all 0.3s ease;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 16px;
+
+}
+
+
+.sidebar-menu .nav-link:hover {
+
+    background: rgba(255,255,255,0.12);
+
+    transform: translateX(5px);
+
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+
+    margin-left: 260px;
+
+    width: calc(100% - 260px);
+
+    padding: 35px;
+
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+
+    border: none;
+
+    border-radius: 20px;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+
+}
+
+
+/* =========================
+   TABLES
+========================= */
+
+.table {
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+}
+
+
+.table thead {
+
+    background: #0f172a;
+
+    color: white;
+
+}
+
+
+.table-hover tbody tr:hover {
+
+    background: #eef4ff;
+
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+
+    border-radius: 10px;
+
+}
+
+
+/* =========================
+   ALERTS
+========================= */
+
+.alert {
+
+    border-radius: 12px;
+
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 992px){
+
+    .sidebar-container {
+
+        width: 100%;
+
+        position: relative;
+
+        min-height: auto;
+
+        top: 0;
+
+    }
+
+    .main-content {
+
+        margin-left: 0;
+
+        width: 100%;
+
+    }
+
+    .layout-wrapper {
+
+        flex-direction: column;
+
+    }
+
+}

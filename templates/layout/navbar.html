@@ -1,20 +1,35 @@
-<nav class="navbar navbar-dark bg-dark px-4 d-flex justify-content-between">
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar px-4">
 
-    <span class="navbar-brand mb-0 h1">
-        Crear Visión S.A.S
-    </span>
+    <div class="container-fluid">
 
-    <div class="d-flex align-items-center gap-3">
+        <a class="navbar-brand fw-bold fs-4" href="/dashboard">
 
-        <span class="text-white">
+            <i class="bi bi-hospital"></i>
 
-            {{ session.usuario }}
+            CrearVisión S.A.S
 
-        </span>
-
-        <a href="/logout" class="btn btn-danger btn-sm">
-            Cerrar Sesión
         </a>
+
+
+        <div class="d-flex align-items-center gap-3">
+
+            <span class="text-white">
+
+                <i class="bi bi-person-circle"></i>
+
+                Administrador
+
+            </span>
+
+
+            <a
+                href="/logout"
+                class="btn btn-danger btn-sm"
+            >
+                Cerrar Sesión
+            </a>
+
+        </div>
 
     </div>
 
