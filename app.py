@@ -7,6 +7,7 @@ from routes.cita_routes import cita_bp
 from routes.inventario_routes import inventario_bp
 from routes.factura_routes import factura_bp
 from routes.historia_routes import historia_bp
+from routes.reportes_routes import reportes_bp
 from flask import Flask
 from flask import flash
 
@@ -27,7 +28,7 @@ app.register_blueprint(cita_bp)
 app.register_blueprint(inventario_bp)
 app.register_blueprint(factura_bp)
 app.register_blueprint(historia_bp)
-
+app.register_blueprint(reportes_bp)
 # =========================
 # MAIN
 # =========================
