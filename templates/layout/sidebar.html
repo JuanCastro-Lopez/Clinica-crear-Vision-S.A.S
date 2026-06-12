@@ -1,0 +1,77 @@
+<div class="bg-white border-end min-vh-100">
+
+    <div class="p-3">
+
+        <h5 class="mb-4">
+            Panel Administrativo
+        </h5>
+
+        <div class="list-group">
+
+            <a href="/dashboard"
+               class="list-group-item list-group-item-action">
+
+                Dashboard
+
+            </a>
+
+
+            {% if session.rol == 'Administrador' or session.rol == 'Recepcionista' %}
+
+            <a href="/pacientes"
+               class="list-group-item list-group-item-action">
+
+                Pacientes
+
+            </a>
+
+            <a href="/citas"
+               class="list-group-item list-group-item-action">
+
+                Citas Médicas
+
+            </a>
+
+            {% endif %}
+
+
+            {% if session.rol == 'Administrador' or session.rol == 'Farmacia' %}
+
+            <a href="/inventario"
+               class="list-group-item list-group-item-action">
+
+                Inventario
+
+            </a>
+
+            {% endif %}
+
+
+            {% if session.rol == 'Administrador' or session.rol == 'Cajero' %}
+
+            <a href="/facturacion"
+               class="list-group-item list-group-item-action">
+
+                Facturación
+
+            </a>
+
+            {% endif %}
+
+
+            {% if session.rol == 'Administrador' %}
+
+            <a href="/reportes"
+               class="list-group-item list-group-item-action">
+
+                Reportes
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>

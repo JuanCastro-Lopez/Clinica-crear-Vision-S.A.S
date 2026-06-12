@@ -1,0 +1,123 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}
+Editar Paciente
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow border-0 p-4">
+
+    <h2 class="mb-4">
+        Editar Paciente
+    </h2>
+
+    <form method="POST">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Nombre
+                </label>
+
+                <input
+                    type="text"
+                    name="nombre"
+                    class="form-control"
+                    value="{{ paciente.nombre }}"
+                >
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Apellido
+                </label>
+
+                <input
+                    type="text"
+                    name="apellido"
+                    class="form-control"
+                    value="{{ paciente.apellido }}"
+                >
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Cédula
+                </label>
+
+                <input
+                    type="text"
+                    name="cedula"
+                    class="form-control"
+                    value="{{ paciente.cedula }}"
+                >
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Teléfono
+                </label>
+
+                <input
+                    type="text"
+                    name="telefono"
+                    class="form-control"
+                    value="{{ paciente.telefono }}"
+                >
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Dirección
+                </label>
+
+                <input
+                    type="text"
+                    name="direccion"
+                    class="form-control"
+                    value="{{ paciente.direccion }}"
+                >
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Aseguradora
+                </label>
+
+                <input
+                    type="text"
+                    name="aseguradora"
+                    class="form-control"
+                    value="{{ paciente.aseguradora }}"
+                >
+
+            </div>
+
+        </div>
+
+        <button class="btn btn-success">
+            Actualizar
+        </button>
+
+        <a href="/pacientes" class="btn btn-secondary">
+            Volver
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

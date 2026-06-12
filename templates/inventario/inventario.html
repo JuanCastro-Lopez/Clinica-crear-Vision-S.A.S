@@ -1,0 +1,101 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}
+Inventario
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>
+        Inventario de Medicamentos
+    </h2>
+
+    <a href="/entrada_medicamento" class="btn btn-primary">
+        Nuevo Medicamento
+    </a>
+
+</div>
+
+<div class="card shadow border-0">
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Stock</th>
+                    <th>Vencimiento</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for medicamento in medicamentos %}
+
+                <tr>
+
+                    <td>{{ medicamento.id }}</td>
+
+                    <td>
+                        {{ medicamento.nombre }}
+                    </td>
+
+                    <td>
+                        {{ medicamento.descripcion }}
+                    </td>
+
+                    <td>
+
+                        {% if medicamento.stock <= 5 %}
+
+                            <span class="badge bg-danger">
+                                {{ medicamento.stock }} - STOCK BAJO
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-success">
+                                {{ medicamento.stock }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ medicamento.fecha_vencimiento }}
+                    </td>
+
+                    <td>
+
+                        <a href="/salida_medicamento/{{ medicamento.id }}"
+                           class="btn btn-danger btn-sm">
+
+                            Salida
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

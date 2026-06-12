@@ -1,0 +1,134 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}
+Historia Clínica
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Historia Clínica —
+    {{ paciente.nombre }}
+    {{ paciente.apellido }}
+
+</h2>
+
+<div class="card shadow border-0 p-4 mb-4">
+
+    <h4 class="mb-4">
+        Nueva Evolución
+    </h4>
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Diagnóstico
+            </label>
+
+            <textarea
+                name="diagnostico"
+                class="form-control"
+                required
+            ></textarea>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Tratamiento
+            </label>
+
+            <textarea
+                name="tratamiento"
+                class="form-control"
+                required
+            ></textarea>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Observaciones
+            </label>
+
+            <textarea
+                name="observaciones"
+                class="form-control"
+            ></textarea>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Fecha
+            </label>
+
+            <input
+                type="date"
+                name="fecha"
+                class="form-control"
+                required
+            >
+
+        </div>
+
+        <button class="btn btn-success">
+            Guardar Historia
+        </button>
+
+    </form>
+
+</div>
+
+<div class="card shadow border-0">
+
+    <div class="card-body">
+
+        <h4 class="mb-4">
+            Evoluciones Médicas
+        </h4>
+
+        {% for historia in historias %}
+
+        <div class="border rounded p-3 mb-3">
+
+            <h5>
+                {{ historia.fecha }}
+            </h5>
+
+            <p>
+
+                <strong>Diagnóstico:</strong><br>
+                {{ historia.diagnostico }}
+
+            </p>
+
+            <p>
+
+                <strong>Tratamiento:</strong><br>
+                {{ historia.tratamiento }}
+
+            </p>
+
+            <p>
+
+                <strong>Observaciones:</strong><br>
+                {{ historia.observaciones }}
+
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}
+Citas Médicas
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>
+        Gestión de Citas
+    </h2>
+
+    <a href="/crear_cita" class="btn btn-primary">
+        Nueva Cita
+    </a>
+
+</div>
+
+<div class="card shadow border-0">
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Paciente</th>
+                    <th>Médico</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for cita in citas %}
+
+                <tr>
+
+                    <td>{{ cita.id }}</td>
+
+                    <td>
+                        {{ cita.paciente_nombre }}
+                        {{ cita.paciente_apellido }}
+                    </td>
+
+                    <td>{{ cita.medico_nombre }}</td>
+
+                    <td>{{ cita.fecha }}</td>
+
+                    <td>{{ cita.hora }}</td>
+
+                    <td>{{ cita.estado }}</td>
+                    <td>
+
+                        <a href="/editar_cita/{{ cita.id }}" class="btn btn-warning btn-sm">
+
+                            Editar
+
+                        </a>
+
+                        <a href="/cancelar_cita/{{ cita.id }}" class="btn btn-danger btn-sm">
+
+                            Cancelar
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

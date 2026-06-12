@@ -1,0 +1,125 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}
+Editar Cita
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow border-0 p-4">
+
+    <h2 class="mb-4">
+        Editar Cita Médica
+    </h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Paciente
+            </label>
+
+            <select name="paciente_id" class="form-select">
+
+                {% for paciente in pacientes %}
+
+                <option value="{{ paciente.id }}"
+                    {% if paciente.id == cita.paciente_id %}
+                    selected
+                    {% endif %}
+                >
+                    {{ paciente.nombre }} {{ paciente.apellido }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Médico
+            </label>
+
+            <select name="medico_id" class="form-select">
+
+                {% for medico in medicos %}
+
+                <option value="{{ medico.id }}"
+                    {% if medico.id == cita.medico_id %}
+                    selected
+                    {% endif %}
+                >
+                    {{ medico.nombre }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Fecha
+            </label>
+
+            <input
+                type="date"
+                name="fecha"
+                class="form-control"
+                value="{{ cita.fecha }}"
+            >
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Hora
+            </label>
+
+            <input
+                type="time"
+                name="hora"
+                class="form-control"
+                value="{{ cita.hora }}"
+            >
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Estado
+            </label>
+
+            <select name="estado" class="form-select">
+
+                <option>Programada</option>
+                <option>En consulta</option>
+                <option>Atendida</option>
+                <option>Cancelada</option>
+                <option>Facturada</option>
+
+            </select>
+
+        </div>
+
+        <button class="btn btn-success">
+            Actualizar
+        </button>
+
+        <a href="/citas" class="btn btn-secondary">
+            Volver
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

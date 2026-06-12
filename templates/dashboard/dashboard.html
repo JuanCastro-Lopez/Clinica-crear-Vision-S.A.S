@@ -1,0 +1,147 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Dashboard General
+</h2>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h5>
+                    Pacientes
+                </h5>
+
+                <h2>
+                    {{ total_pacientes }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h5>
+                    Citas
+                </h5>
+
+                <h2>
+                    {{ total_citas }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h5>
+                    Medicamentos
+                </h5>
+
+                <h2>
+                    {{ total_medicamentos }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h5>
+                    Facturas
+                </h5>
+
+                <h2>
+                    {{ total_facturas }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow border-0">
+
+    <div class="card-body">
+
+        <h4 class="mb-4">
+            Alertas de Inventario
+        </h4>
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Medicamento</th>
+                    <th>Stock</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for medicamento in stock_bajo %}
+
+                <tr>
+
+                    <td>{{ medicamento.id }}</td>
+
+                    <td>{{ medicamento.nombre }}</td>
+
+                    <td>
+
+                        <span class="badge bg-danger">
+                            {{ medicamento.stock }} - STOCK BAJO
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

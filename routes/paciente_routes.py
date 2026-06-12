@@ -1,0 +1,136 @@
+from flask import Blueprint
+from flask import render_template
+from flask import request
+from flask import redirect
+from flask import flash
+
+from utils.helpers import login_required
+
+from services.paciente_service import (
+    obtener_pacientes,
+    obtener_paciente_por_id,
+    crear_paciente as guardar_paciente,
+    actualizar_paciente,
+    eliminar_paciente
+)
+
+
+paciente_bp = Blueprint(
+    'pacientes',
+    __name__
+)
+
+
+# =========================
+# LISTAR PACIENTES
+# =========================
+
+@paciente_bp.route('/pacientes')
+@login_required
+def pacientes():
+
+    pacientes = obtener_pacientes()
+
+    return render_template(
+        'pacientes/pacientes.html',
+        pacientes=pacientes
+    )
+
+
+# =========================
+# CREAR PACIENTE
+# =========================
+
+@paciente_bp.route(
+    '/crear_paciente',
+    methods=['GET', 'POST']
+)
+@login_required
+def crear_paciente():
+
+    if request.method == 'POST':
+
+        if not request.form['nombre']:
+
+            flash(
+                'El nombre es obligatorio.',
+                'danger'
+            )
+
+            return redirect('/crear_paciente')
+
+        guardar_paciente(
+            request.form['nombre'],
+            request.form['apellido'],
+            request.form['cedula'],
+            request.form['telefono'],
+            request.form['direccion'],
+            request.form['aseguradora']
+        )
+
+        flash(
+            'Paciente registrado correctamente.',
+            'success'
+        )
+
+        return redirect('/pacientes')
+
+    return render_template(
+        'pacientes/crear_paciente.html'
+    )
+
+
+# =========================
+# EDITAR PACIENTE
+# =========================
+
+@paciente_bp.route(
+    '/editar_paciente/<int:id>',
+    methods=['GET', 'POST']
+)
+@login_required
+def editar_paciente(id):
+
+    paciente = obtener_paciente_por_id(id)
+
+    if request.method == 'POST':
+
+        actualizar_paciente(
+            id,
+            request.form['nombre'],
+            request.form['apellido'],
+            request.form['cedula'],
+            request.form['telefono'],
+            request.form['direccion'],
+            request.form['aseguradora']
+        )
+
+        flash(
+            'Paciente actualizado correctamente.',
+            'warning'
+        )
+
+        return redirect('/pacientes')
+
+    return render_template(
+        'pacientes/editar_paciente.html',
+        paciente=paciente
+    )
+
+
+# =========================
+# ELIMINAR PACIENTE
+# =========================
+
+@paciente_bp.route('/eliminar_paciente/<int:id>')
+@login_required
+def borrar_paciente(id):
+
+    eliminar_paciente(id)
+
+    flash(
+        'Paciente eliminado correctamente.',
+        'danger'
+    )
+
+    return redirect('/pacientes')

@@ -1,0 +1,67 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}
+Facturación
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>
+        Facturación
+    </h2>
+
+    <a href="/generar_factura" class="btn btn-primary">
+        Nueva Factura
+    </a>
+
+</div>
+
+<div class="card shadow border-0">
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Paciente</th>
+                    <th>Fecha</th>
+                    <th>Total</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for factura in facturas %}
+
+                <tr>
+
+                    <td>{{ factura.id }}</td>
+
+                    <td>
+                        {{ factura.nombre }}
+                        {{ factura.apellido }}
+                    </td>
+
+                    <td>{{ factura.fecha }}</td>
+
+                    <td>${{ factura.total }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
