@@ -1,4 +1,7 @@
 from utils.db import get_db_connection
+from datetime import datetime
+
+
 
 
 # =========================
@@ -220,3 +223,73 @@ def cancelar_cita(id):
 
     conn.commit()
     conn.close()
+
+
+# =========================
+# VALIDAR DISPONIBILIDAD
+# =========================
+
+def validar_disponibilidad(
+    medico_id,
+    fecha,
+    hora
+):
+
+    conn = get_db_connection()
+
+    cita = conn.execute(
+        '''
+        SELECT *
+        FROM citas
+
+        WHERE medico_id = ?
+        AND fecha = ?
+        AND hora = ?
+        ''',
+        (
+            medico_id,
+            fecha,
+            hora
+        )
+    ).fetchone()
+
+    conn.close()
+
+    return cita
+    
+# =========================
+# VALIDAR DISPONIBILIDAD EDICIÓN
+# =========================
+
+def verificar_disponibilidad_edicion(
+    id,
+    medico_id,
+    fecha,
+    hora
+):
+
+    conn = get_db_connection()
+
+    cita = conn.execute(
+        '''
+        SELECT *
+        FROM citas
+
+        WHERE medico_id = ?
+        AND fecha = ?
+        AND hora = ?
+        AND id != ?
+        AND estado != 'Cancelada'
+        ''',
+        (
+            medico_id,
+            fecha,
+            hora,
+            id
+        )
+    ).fetchone()
+
+    conn.close()
+
+    return cita is None
+

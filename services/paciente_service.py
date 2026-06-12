@@ -133,3 +133,110 @@ def eliminar_paciente(id):
 
     conn.commit()
     conn.close()
+
+# =========================
+# PERFIL COMPLETO PACIENTE
+# =========================
+
+def obtener_paciente_completo(id):
+
+    conn = get_db_connection()
+
+    paciente = conn.execute(
+        '''
+        SELECT *
+        FROM pacientes
+        WHERE id = ?
+        ''',
+        (id,)
+    ).fetchone()
+
+    citas = conn.execute(
+        '''
+        SELECT citas.*,
+               medicos.nombre AS medico
+
+        FROM citas
+
+        LEFT JOIN medicos
+        ON citas.medico_id = medicos.id
+
+        WHERE citas.paciente_id = ?
+
+        ORDER BY citas.fecha DESC
+        ''',
+        (id,)
+    ).fetchall()
+
+    facturas = conn.execute(
+        '''
+        SELECT *
+        FROM facturas
+
+        WHERE paciente_id = ?
+
+        ORDER BY fecha DESC
+        ''',
+        (id,)
+    ).fetchall()
+
+    historias = conn.execute(
+        '''
+        SELECT *
+        FROM historias_clinicas
+
+        WHERE paciente_id = ?
+
+        ORDER BY fecha DESC
+        ''',
+        (id,)
+    ).fetchall()
+
+    conn.close()
+
+    return {
+        'paciente': paciente,
+        'citas': citas,
+        'facturas': facturas,
+        'historias': historias
+    }
+
+
+# =========================
+# CREAR HISTORIA CLINICA
+# =========================
+
+def crear_historia_clinica(
+    paciente_id,
+    diagnostico,
+    tratamiento,
+    observaciones,
+    fecha
+):
+
+    conn = get_db_connection()
+
+    conn.execute(
+        '''
+        INSERT INTO historias_clinicas
+        (
+            paciente_id,
+            diagnostico,
+            tratamiento,
+            observaciones,
+            fecha
+        )
+
+        VALUES (?, ?, ?, ?, ?)
+        ''',
+        (
+            paciente_id,
+            diagnostico,
+            tratamiento,
+            observaciones,
+            fecha
+        )
+    )
+
+    conn.commit()
+    conn.close()

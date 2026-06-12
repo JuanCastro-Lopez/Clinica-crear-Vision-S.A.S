@@ -11,7 +11,9 @@ from services.paciente_service import (
     obtener_paciente_por_id,
     crear_paciente as guardar_paciente,
     actualizar_paciente,
-    eliminar_paciente
+    eliminar_paciente,
+    obtener_paciente_completo,
+    crear_historia_clinica
 )
 
 
@@ -117,7 +119,7 @@ def editar_paciente(id):
         paciente=paciente
     )
 
-    # =========================
+# =========================
 # PERFIL PACIENTE
 # =========================
 
@@ -125,13 +127,50 @@ def editar_paciente(id):
 @login_required
 def perfil_paciente(id):
 
-    paciente = obtener_paciente_por_id(id)
+    datos = obtener_paciente_completo(id)
 
     return render_template(
         'pacientes/perfil_paciente.html',
-        paciente=paciente
+
+        paciente=datos['paciente'],
+        citas=datos['citas'],
+        facturas=datos['facturas'],
+        historias=datos['historias']
     )
 
+
+# =========================
+# CREAR HISTORIA CLINICA
+# =========================
+
+@paciente_bp.route(
+    '/crear_historia/<int:paciente_id>',
+    methods=['POST']
+)
+@login_required
+def guardar_historia(paciente_id):
+
+    diagnostico = request.form['diagnostico']
+    tratamiento = request.form['tratamiento']
+    observaciones = request.form['observaciones']
+    fecha = request.form['fecha']
+
+    crear_historia_clinica(
+        paciente_id,
+        diagnostico,
+        tratamiento,
+        observaciones,
+        fecha
+    )
+
+    flash(
+        'Historia clínica registrada.',
+        'success'
+    )
+
+    return redirect(
+        f'/paciente/{paciente_id}'
+    )
 
 # =========================
 # ELIMINAR PACIENTE
@@ -149,3 +188,5 @@ def borrar_paciente(id):
     )
 
     return redirect('/pacientes')
+
+    

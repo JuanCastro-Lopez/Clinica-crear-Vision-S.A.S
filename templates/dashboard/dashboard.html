@@ -6,25 +6,117 @@ Dashboard
 
 {% block content %}
 
-<h2 class="mb-4">
-    Dashboard General
-</h2>
+<div class="container-fluid">
 
-<div class="row g-4 mb-4">
+    <!-- ========================= -->
+    <!-- HEADER -->
+    <!-- ========================= -->
 
-    <div class="col-md-3">
+    <div class="mb-4">
 
-        <div class="card shadow border-0">
+        <h2 class="fw-bold">
+            Dashboard General
+        </h2>
 
-            <div class="card-body">
+        <p class="text-muted mb-0">
+            Panel administrativo del sistema clínico CrearVisión ERP.
+        </p>
 
-                <h5>
-                    Pacientes
-                </h5>
+    </div>
 
-                <h2>
-                    {{ total_pacientes }}
-                </h2>
+
+    <!-- ========================= -->
+    <!-- KPIs -->
+    <!-- ========================= -->
+
+    <div class="row g-4 mb-4">
+
+        <!-- PACIENTES -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0 h-100">
+
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+                        Pacientes Registrados
+                    </p>
+
+                    <h1 class="text-primary fw-bold">
+                        {{ total_pacientes }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CITAS -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0 h-100">
+
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+                        Total Citas
+                    </p>
+
+                    <h1 class="text-success fw-bold">
+                        {{ total_citas }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MEDICAMENTOS -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0 h-100">
+
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+                        Medicamentos
+                    </p>
+
+                    <h1 class="text-danger fw-bold">
+                        {{ total_medicamentos }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FACTURAS -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0 h-100">
+
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+                        Facturas Generadas
+                    </p>
+
+                    <h1 class="text-warning fw-bold">
+                        {{ total_facturas }}
+                    </h1>
+
+                </div>
 
             </div>
 
@@ -32,19 +124,93 @@ Dashboard
 
     </div>
 
-    <div class="col-md-3">
 
-        <div class="card shadow border-0">
+    <!-- ========================= -->
+    <!-- ALERTAS INVENTARIO -->
+    <!-- ========================= -->
 
-            <div class="card-body">
+    <div class="card shadow border-0 mb-4">
 
-                <h5>
-                    Citas
-                </h5>
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
 
-                <h2>
-                    {{ total_citas }}
-                </h2>
+            <span>
+                Alertas de Inventario
+            </span>
+
+            <span class="badge bg-danger">
+
+                {{ stock_bajo|length }}
+
+            </span>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Medicamento</th>
+                            <th>Stock</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% if stock_bajo %}
+
+                            {% for medicamento in stock_bajo %}
+
+                            <tr>
+
+                                <td>
+                                    {{ medicamento.id }}
+                                </td>
+
+                                <td>
+                                    {{ medicamento.nombre }}
+                                </td>
+
+                                <td>
+
+                                    <span class="badge bg-danger">
+
+                                        {{ medicamento.stock }}
+                                        - STOCK BAJO
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <tr>
+
+                                <td colspan="3" class="text-center text-muted">
+
+                                    No existen medicamentos con stock crítico.
+
+                                </td>
+
+                            </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
 
             </div>
 
@@ -52,19 +218,128 @@ Dashboard
 
     </div>
 
-    <div class="col-md-3">
 
-        <div class="card shadow border-0">
+    <!-- ========================= -->
+    <!-- RESUMEN RÁPIDO -->
+    <!-- ========================= -->
 
-            <div class="card-body">
+    <div class="row">
 
-                <h5>
-                    Medicamentos
-                </h5>
+        <div class="col-md-6 mb-4">
 
-                <h2>
-                    {{ total_medicamentos }}
-                </h2>
+            <div class="card shadow border-0 h-100">
+
+                <div class="card-header bg-primary text-white">
+
+                    Estado del Sistema
+
+                </div>
+
+                <div class="card-body">
+
+                    <ul class="list-group list-group-flush">
+
+                        <li class="list-group-item">
+
+                            Sistema clínico operativo correctamente.
+
+                        </li>
+
+                        <li class="list-group-item">
+
+                            Base de datos SQLite conectada.
+
+                        </li>
+
+                        <li class="list-group-item">
+
+                            Arquitectura modular activa.
+
+                        </li>
+
+                        <li class="list-group-item">
+
+                            Dashboard dinámico funcionando.
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow border-0 h-100">
+
+                <div class="card-header bg-success text-white">
+
+                    Resumen Ejecutivo
+
+                </div>
+
+                <div class="card-body">
+
+                    <p class="mb-3">
+
+                        El sistema ERP clínico se encuentra operando con integración
+                        entre pacientes, citas, inventario y facturación.
+
+                    </p>
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>
+                            Pacientes
+                        </span>
+
+                        <strong>
+                            {{ total_pacientes }}
+                        </strong>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>
+                            Citas
+                        </span>
+
+                        <strong>
+                            {{ total_citas }}
+                        </strong>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>
+                            Medicamentos
+                        </span>
+
+                        <strong>
+                            {{ total_medicamentos }}
+                        </strong>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+
+                        <span>
+                            Facturas
+                        </span>
+
+                        <strong>
+                            {{ total_facturas }}
+                        </strong>
+
+                    </div>
+
+                </div>
 
             </div>
 
@@ -72,21 +347,22 @@ Dashboard
 
     </div>
 
-    <div class="col-md-3">
 
-        <div class="card shadow border-0">
+    <!-- ========================= -->
+    <!-- GRÁFICA CITAS -->
+    <!-- ========================= -->
 
-            <div class="card-body">
+    <div class="card shadow border-0 mt-4">
 
-                <h5>
-                    Facturas
-                </h5>
+        <div class="card-header bg-primary text-white">
 
-                <h2>
-                    {{ total_facturas }}
-                </h2>
+            Estadísticas de Citas
 
-            </div>
+        </div>
+
+        <div class="card-body">
+
+            <canvas id="graficaCitas"></canvas>
 
         </div>
 
@@ -94,54 +370,133 @@ Dashboard
 
 </div>
 
-<div class="card shadow border-0">
+
+<!-- ========================= -->
+<!-- CHART JS -->
+<!-- ========================= -->
+
+<script>
+
+const labelsCitas = JSON.parse('{{ labels_citas | tojson | safe }}');
+
+const valoresCitas = JSON.parse('{{ valores_citas | tojson | safe }}');
+
+
+const ctx = document.getElementById('graficaCitas');
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: labelsCitas,
+
+        datasets: [{
+
+            label: 'Cantidad de Citas',
+
+            data: valoresCitas,
+
+            borderWidth: 1
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+<div class="card shadow border-0 mt-4">
+
+    <div class="card-header bg-success text-white">
+
+        Facturación Mensual
+
+    </div>
 
     <div class="card-body">
 
-        <h4 class="mb-4">
-            Alertas de Inventario
-        </h4>
-
-        <table class="table table-bordered table-hover">
-
-            <thead class="table-dark">
-
-                <tr>
-                    <th>ID</th>
-                    <th>Medicamento</th>
-                    <th>Stock</th>
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                {% for medicamento in stock_bajo %}
-
-                <tr>
-
-                    <td>{{ medicamento.id }}</td>
-
-                    <td>{{ medicamento.nombre }}</td>
-
-                    <td>
-
-                        <span class="badge bg-danger">
-                            {{ medicamento.stock }} - STOCK BAJO
-                        </span>
-
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
+        <canvas id="graficaFacturas"></canvas>
 
     </div>
 
 </div>
 
+
+<script>
+
+const ctxFacturas = document.getElementById('graficaFacturas');
+
+const labelsFacturas = JSON.parse(
+    '{{ labels_facturas | tojson | safe }}'
+);
+
+const valoresFacturas = JSON.parse(
+    '{{ valores_facturas | tojson | safe }}'
+);
+
+new Chart(ctxFacturas, {
+
+    type: 'line',
+
+    data: {
+
+        labels: labelsFacturas,
+
+        datasets: [{
+
+            label: 'Facturas Generadas',
+
+            data: valoresFacturas,
+
+            fill: false,
+
+            tension: 0.3,
+
+            borderWidth: 3
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+
 {% endblock %}
+

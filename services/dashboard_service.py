@@ -86,3 +86,55 @@ def stock_bajo():
     conn.close()
 
     return medicamentos
+
+
+# =========================
+# CITAS POR ESTADO
+# =========================
+
+def citas_por_estado():
+
+    conn = get_db_connection()
+
+    datos = conn.execute(
+        '''
+        SELECT estado,
+               COUNT(*) AS total
+
+        FROM citas
+
+        GROUP BY estado
+        '''
+    ).fetchall()
+
+    conn.close()
+
+    return datos
+
+
+# =========================
+# FACTURAS POR MES
+# =========================
+
+def facturas_por_mes():
+
+    conn = get_db_connection()
+
+    datos = conn.execute(
+        '''
+        SELECT
+            strftime('%m', fecha) AS mes,
+            COUNT(*) AS total
+
+        FROM facturas
+
+        GROUP BY mes
+
+        ORDER BY mes
+        '''
+    ).fetchall()
+
+    conn.close()
+
+    return datos
+
