@@ -1,0 +1,176 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}
+Perfil Paciente
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+            Perfil del Paciente
+        </h2>
+
+        <a href="/pacientes" class="btn btn-secondary">
+            Volver
+        </a>
+
+    </div>
+
+
+    <!-- DATOS PACIENTE -->
+
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+
+            Información General
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label fw-bold">
+                        Nombre
+                    </label>
+
+                    <p>
+                        {{ paciente.nombre }}
+                        {{ paciente.apellido }}
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label fw-bold">
+                        Cédula
+                    </label>
+
+                    <p>
+                        {{ paciente.cedula }}
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label fw-bold">
+                        Teléfono
+                    </label>
+
+                    <p>
+                        {{ paciente.telefono }}
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label fw-bold">
+                        Dirección
+                    </label>
+
+                    <p>
+                        {{ paciente.direccion }}
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label fw-bold">
+                        Aseguradora
+                    </label>
+
+                    <p>
+                        {{ paciente.aseguradora }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HISTORIAL CLÍNICO -->
+
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            Historial Clínico
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-info">
+
+                Módulo de historial clínico en desarrollo.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CITAS -->
+
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-header bg-success text-white">
+
+            Citas Médicas
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-light border">
+
+                Aquí aparecerán las citas del paciente.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FACTURAS -->
+
+    <div class="card shadow border-0">
+
+        <div class="card-header bg-warning">
+
+            Facturación
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-light border">
+
+                Aquí aparecerán las facturas del paciente.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

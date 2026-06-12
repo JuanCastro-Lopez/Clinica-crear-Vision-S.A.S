@@ -117,6 +117,21 @@ def editar_paciente(id):
         paciente=paciente
     )
 
+    # =========================
+# PERFIL PACIENTE
+# =========================
+
+@paciente_bp.route('/paciente/<int:id>')
+@login_required
+def perfil_paciente(id):
+
+    paciente = obtener_paciente_por_id(id)
+
+    return render_template(
+        'pacientes/perfil_paciente.html',
+        paciente=paciente
+    )
+
 
 # =========================
 # ELIMINAR PACIENTE
