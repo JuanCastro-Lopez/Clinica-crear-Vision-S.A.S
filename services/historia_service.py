@@ -38,7 +38,9 @@ def obtener_historias_por_paciente(
 
 def crear_historia(
 
+    cita_id,
     paciente_id,
+    medico_id,
 
     motivo_consulta,
     enfermedad_actual,
@@ -65,7 +67,9 @@ def crear_historia(
         '''
         INSERT INTO historias_clinicas (
 
+            cita_id,
             paciente_id,
+            medico_id,
 
             motivo_consulta,
             enfermedad_actual,
@@ -87,7 +91,7 @@ def crear_historia(
 
         VALUES (
 
-            ?, ?, ?, ?, ?, ?,
+            ?, ?, ?, ?, ?, ?, ?, ?,
             ?, ?, ?, ?, ?, ?
 
         )
@@ -95,7 +99,9 @@ def crear_historia(
 
         (
 
+            cita_id,
             paciente_id,
+            medico_id,
 
             motivo_consulta,
             enfermedad_actual,
@@ -120,4 +126,3 @@ def crear_historia(
     conn.commit()
 
     conn.close()
-

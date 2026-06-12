@@ -5,21 +5,163 @@ from utils.db import get_db_connection
 # OBTENER PACIENTES
 # =========================
 
-def obtener_pacientes():
+def obtener_pacientes(
+
+    pagina=1,
+    por_pagina=10,
+
+    busqueda='',
+    estado='',
+    eps=''
+
+):
 
     conn = get_db_connection()
 
-    pacientes = conn.execute(
-        '''
+    offset = (pagina - 1) * por_pagina
+
+
+    # =========================
+    # QUERY BASE
+    # =========================
+
+    query = '''
+
         SELECT *
+
         FROM pacientes
-        ORDER BY id DESC
+
+        WHERE 1=1
+
+    '''
+
+    params = []
+
+
+    # =========================
+    # BÚSQUEDA
+    # =========================
+
+    if busqueda:
+
+        query += '''
+
+            AND (
+
+                nombre LIKE ?
+                OR apellido LIKE ?
+                OR cedula LIKE ?
+
+            )
+
         '''
+
+        busqueda_like = f'%{busqueda}%'
+
+        params.extend([
+
+            busqueda_like,
+            busqueda_like,
+            busqueda_like
+
+        ])
+
+
+    # =========================
+    # ESTADO
+    # =========================
+
+    if estado:
+
+        query += '''
+
+            AND estado = ?
+
+        '''
+
+        params.append(estado)
+
+
+    # =========================
+    # EPS
+    # =========================
+
+    if eps:
+
+        query += '''
+
+            AND eps = ?
+
+        '''
+
+        params.append(eps)
+
+
+    # =========================
+    # TOTAL
+    # =========================
+
+    total_query = f'''
+
+        SELECT COUNT(*)
+
+        FROM ({query})
+
+    '''
+
+    total = conn.execute(
+
+        total_query,
+        params
+
+    ).fetchone()[0]
+
+
+    # =========================
+    # PAGINACIÓN
+    # =========================
+
+    query += '''
+
+        ORDER BY id DESC
+
+        LIMIT ?
+        OFFSET ?
+
+    '''
+
+    params.extend([
+
+        por_pagina,
+        offset
+
+    ])
+
+
+    pacientes = conn.execute(
+
+        query,
+        params
+
     ).fetchall()
+
 
     conn.close()
 
-    return pacientes
+
+    return {
+
+        'pacientes': pacientes,
+
+        'total': total,
+
+        'paginas': (
+
+            total + por_pagina - 1
+
+        ) // por_pagina
+
+    }
 
 
 # =========================

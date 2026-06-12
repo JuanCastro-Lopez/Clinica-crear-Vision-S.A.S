@@ -8,7 +8,6 @@ Citas Médicas
 
 <div class="container-fluid">
 
-
     <!-- ========================= -->
     <!-- HEADER -->
     <!-- ========================= -->
@@ -22,17 +21,12 @@ Citas Médicas
             </h1>
 
             <p class="page-subtitle text-muted mb-0">
-
                 Administración clínica y programación médica empresarial
-
             </p>
 
         </div>
 
-        <a
-            href="/crear_cita"
-            class="btn btn-primary btn-lg shadow-sm"
-        >
+        <a href="/crear_cita" class="btn btn-primary btn-lg shadow-sm">
 
             <i class="bi bi-plus-circle-fill me-2"></i>
 
@@ -48,7 +42,6 @@ Citas Médicas
     <!-- ========================= -->
 
     <div class="row mb-4">
-
 
         <!-- TOTAL -->
 
@@ -67,7 +60,7 @@ Citas Médicas
                             </p>
 
                             <h2 class="fw-bold mb-0">
-                                {{ citas|length }}
+                                {{ total }}
                             </h2>
 
                         </div>
@@ -105,10 +98,7 @@ Citas Médicas
 
                             <h2 class="fw-bold text-primary mb-0">
 
-                                {{ citas
-                                | selectattr('estado', 'equalto', 'Programada')
-                                | list
-                                | length }}
+                                {{ programadas }}
 
                             </h2>
 
@@ -129,7 +119,7 @@ Citas Médicas
         </div>
 
 
-        <!-- ATENDIDAS -->
+        <!-- COMPLETADAS -->
 
         <div class="col-md-6 col-xl-3 mb-3">
 
@@ -142,15 +132,12 @@ Citas Médicas
                         <div>
 
                             <p class="text-muted mb-2">
-                                Atendidas
+                                Completadas
                             </p>
 
                             <h2 class="fw-bold text-success mb-0">
 
-                                {{ citas
-                                | selectattr('estado', 'equalto', 'Atendida')
-                                | list
-                                | length }}
+                                {{ completadas }}
 
                             </h2>
 
@@ -189,10 +176,7 @@ Citas Médicas
 
                             <h2 class="fw-bold text-danger mb-0">
 
-                                {{ citas
-                                | selectattr('estado', 'equalto', 'Cancelada')
-                                | list
-                                | length }}
+                                {{ canceladas }}
 
                             </h2>
 
@@ -225,102 +209,99 @@ Citas Médicas
 
 
             <!-- ========================= -->
-            <!-- TOP BAR -->
+            <!-- FILTROS -->
             <!-- ========================= -->
 
-            <div class="row align-items-center mb-4 g-3">
+            <form method="GET" action="/citas">
 
+                <div class="row align-items-end mb-4 g-3">
 
-                <!-- TITLE -->
+                    <!-- SEARCH -->
 
-                <div class="col-lg-4">
+                    <div class="col-lg-4">
 
-                    <h4 class="fw-bold mb-0">
+                        <label class="form-label fw-semibold">
+                            Buscar
+                        </label>
 
-                        Agenda Médica
+                        <div class="search-box">
 
-                    </h4>
+                            <i class="bi bi-search"></i>
 
-                </div>
+                            <input type="text" name="busqueda" class="form-control"
+                                placeholder="Buscar paciente o médico..." value="{{ busqueda }}">
 
-
-                <!-- SEARCH -->
-
-                <div class="col-lg-4">
-
-                    <div class="search-box">
-
-                        <i class="bi bi-search"></i>
-
-                        <input
-                            type="text"
-                            id="buscarCita"
-                            class="form-control"
-                            placeholder="Buscar paciente o médico..."
-                        >
+                        </div>
 
                     </div>
 
-                </div>
 
+                    <!-- ESTADO -->
 
-                <!-- FILTROS -->
+                    <div class="col-lg-3">
 
-                <div class="col-lg-4">
+                        <label class="form-label fw-semibold">
+                            Estado
+                        </label>
 
-                    <div class="d-flex gap-2 justify-content-lg-end">
-
-
-                        <!-- ESTADO -->
-
-                        <select
-                            class="form-select"
-                            id="filtroEstado"
-                        >
+                        <select class="form-select" name="estado">
 
                             <option value="">
                                 Todos
                             </option>
 
-                            <option value="Programada">
+                            <option value="Programada" {% if estado=='Programada' %}selected{% endif %}>
                                 Programada
                             </option>
 
-                            <option value="En consulta">
-                                En consulta
+                            <option value="Confirmada" {% if estado=='Confirmada' %}selected{% endif %}>
+                                Confirmada
                             </option>
 
-                            <option value="Atendida">
-                                Atendida
+                            <option value="Pendiente" {% if estado=='Pendiente' %}selected{% endif %}>
+                                Pendiente
                             </option>
 
-                            <option value="Cancelada">
+                            <option value="En Atención" {% if estado=='En Atención' %}selected{% endif %}>
+                                En Atención
+                            </option>
+
+                            <option value="Completada" {% if estado=='Completada' %}selected{% endif %}>
+                                Completada
+                            </option>
+
+                            <option value="Cancelada" {% if estado=='Cancelada' %}selected{% endif %}>
                                 Cancelada
                             </option>
 
                         </select>
 
+                    </div>
 
-                        <!-- PRIORIDAD -->
 
-                        <select
-                            class="form-select"
-                            id="filtroPrioridad"
-                        >
+                    <!-- PRIORIDAD -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Prioridad
+                        </label>
+
+                        <select class="form-select" name="prioridad">
 
                             <option value="">
-                                Prioridad
+                                Todas
                             </option>
 
-                            <option value="Normal">
+                            <option value="Normal" {% if prioridad=='Normal' %}selected{% endif %}>
                                 Normal
                             </option>
 
-                            <option value="Prioritaria">
+                            <option value="Prioritaria" {% if prioridad=='Prioritaria' %}selected{% endif %}>
                                 Prioritaria
                             </option>
 
-                            <option value="Urgente">
+                            <option value="Urgente" {% if prioridad=='Urgente' %}selected{% endif %}>
                                 Urgente
                             </option>
 
@@ -328,9 +309,24 @@ Citas Médicas
 
                     </div>
 
+
+                    <!-- BOTON -->
+
+                    <div class="col-lg-2">
+
+                        <button type="submit" class="btn btn-primary w-100">
+
+                            <i class="bi bi-funnel-fill me-2"></i>
+
+                            Filtrar
+
+                        </button>
+
+                    </div>
+
                 </div>
 
-            </div>
+            </form>
 
 
             <!-- ========================= -->
@@ -342,16 +338,16 @@ Citas Médicas
                 <small class="text-muted">
 
                     Mostrando
-                    <span id="totalMostrados">
-                        0
-                    </span>
+                    {{ citas|length }}
+                    de
+                    {{ total }}
                     citas
 
                 </small>
 
                 <small class="text-muted">
 
-                    ERP Clínico CrearVisión
+                    Clínica CrearVisión S.A.S
 
                 </small>
 
@@ -359,15 +355,12 @@ Citas Médicas
 
 
             <!-- ========================= -->
-            <!-- TABLE -->
+            <!-- TABLA -->
             <!-- ========================= -->
 
             <div class="table-responsive rounded">
 
                 <table class="table table-hover align-middle mb-0">
-
-
-                    <!-- HEAD -->
 
                     <thead class="table-light sticky-top">
 
@@ -395,21 +388,11 @@ Citas Médicas
 
                     </thead>
 
-
-                    <!-- BODY -->
-
-                    <tbody id="tablaCitas">
+                    <tbody>
 
                         {% for cita in citas %}
 
-                        <tr
-                            class="fila-cita"
-                            data-paciente="{{ cita.paciente_nombre }} {{ cita.paciente_apellido }}"
-                            data-medico="{{ cita.medico_nombre }}"
-                            data-estado="{{ cita.estado }}"
-                            data-prioridad="{{ cita.prioridad }}"
-                        >
-
+                        <tr>
 
                             <!-- PACIENTE -->
 
@@ -432,12 +415,6 @@ Citas Médicas
 
                                         </div>
 
-                                        <small class="text-muted">
-
-                                            {{ cita.eps }}
-
-                                        </small>
-
                                     </div>
 
                                 </div>
@@ -458,7 +435,7 @@ Citas Médicas
                             </td>
 
 
-                            <!-- MEDICO -->
+                            <!-- MÉDICO -->
 
                             <td>
 
@@ -466,6 +443,7 @@ Citas Médicas
 
                                     Dr.
                                     {{ cita.medico_nombre }}
+                                    {{ cita.medico_apellido }}
 
                                 </div>
 
@@ -502,27 +480,21 @@ Citas Médicas
 
                                 {% if cita.prioridad == 'Urgente' %}
 
-                                    <span class="badge bg-danger px-3 py-2">
-
-                                        Urgente
-
-                                    </span>
+                                <span class="badge bg-danger px-3 py-2">
+                                    Urgente
+                                </span>
 
                                 {% elif cita.prioridad == 'Prioritaria' %}
 
-                                    <span class="badge bg-warning text-dark px-3 py-2">
-
-                                        Prioritaria
-
-                                    </span>
+                                <span class="badge bg-warning text-dark px-3 py-2">
+                                    Prioritaria
+                                </span>
 
                                 {% else %}
 
-                                    <span class="badge bg-secondary px-3 py-2">
-
-                                        Normal
-
-                                    </span>
+                                <span class="badge bg-secondary px-3 py-2">
+                                    Normal
+                                </span>
 
                                 {% endif %}
 
@@ -535,43 +507,45 @@ Citas Médicas
 
                                 {% if cita.estado == 'Programada' %}
 
-                                    <span class="badge bg-primary px-3 py-2">
+                                <span class="badge bg-primary px-3 py-2">
+                                    Programada
+                                </span>
 
-                                        Programada
+                                {% elif cita.estado == 'Confirmada' %}
 
-                                    </span>
+                                <span class="badge bg-info px-3 py-2">
+                                    Confirmada
+                                </span>
 
-                                {% elif cita.estado == 'En consulta' %}
+                                {% elif cita.estado == 'Pendiente' %}
 
-                                    <span class="badge bg-warning text-dark px-3 py-2">
+                                <span class="badge bg-warning text-dark px-3 py-2">
+                                    Pendiente
+                                </span>
 
-                                        En consulta
+                                {% elif cita.estado == 'En Atención' %}
 
-                                    </span>
+                                <span class="badge bg-warning-subtle text-warning-emphasis px-3 py-2">
+                                    En Atención
+                                </span>
 
-                                {% elif cita.estado == 'Atendida' %}
+                                {% elif cita.estado == 'Completada' %}
 
-                                    <span class="badge bg-success px-3 py-2">
-
-                                        Atendida
-
-                                    </span>
+                                <span class="badge bg-success px-3 py-2">
+                                    Completada
+                                </span>
 
                                 {% elif cita.estado == 'Cancelada' %}
 
-                                    <span class="badge bg-danger px-3 py-2">
+                                <span class="badge bg-danger px-3 py-2">
+                                    Cancelada
+                                </span>
 
-                                        Cancelada
+                                {% else %}
 
-                                    </span>
-
-                                {% elif cita.estado == 'Multada' %}
-
-                                    <span class="badge bg-dark px-3 py-2">
-
-                                        Multada
-
-                                    </span>
+                                <span class="badge bg-secondary px-3 py-2">
+                                    {{ cita.estado }}
+                                </span>
 
                                 {% endif %}
 
@@ -584,11 +558,7 @@ Citas Médicas
 
                                 <div class="dropdown">
 
-                                    <button
-                                        class="btn btn-light border btn-sm"
-                                        type="button"
-                                        data-bs-toggle="dropdown"
-                                    >
+                                    <button class="btn btn-light border btn-sm" type="button" data-bs-toggle="dropdown">
 
                                         <i class="bi bi-three-dots-vertical"></i>
 
@@ -596,15 +566,9 @@ Citas Médicas
 
                                     <ul class="dropdown-menu dropdown-menu-end shadow border-0">
 
-
-                                        <!-- EDITAR -->
-
                                         <li>
 
-                                            <a
-                                                class="dropdown-item"
-                                                href="/editar_cita/{{ cita.id }}"
-                                            >
+                                            <a class="dropdown-item" href="/editar_cita/{{ cita.id }}">
 
                                                 <i class="bi bi-pencil-fill me-2 text-warning"></i>
 
@@ -615,14 +579,9 @@ Citas Médicas
                                         </li>
 
 
-                                        <!-- CAMBIAR ESTADO -->
-
                                         <li>
 
-                                            <a
-                                                class="dropdown-item"
-                                                href="/estado_cita/{{ cita.id }}"
-                                            >
+                                            <a class="dropdown-item" href="/estado_cita/{{ cita.id }}">
 
                                                 <i class="bi bi-arrow-repeat me-2 text-primary"></i>
 
@@ -640,15 +599,10 @@ Citas Médicas
                                         </li>
 
 
-                                        <!-- CANCELAR -->
-
                                         <li>
 
-                                            <a
-                                                class="dropdown-item text-danger"
-                                                href="/cancelar_cita/{{ cita.id }}"
-                                                onclick="return confirm('¿Desea cancelar esta cita?')"
-                                            >
+                                            <a class="dropdown-item text-danger" href="/cancelar_cita/{{ cita.id }}"
+                                                onclick="return confirm('¿Desea cancelar esta cita?')">
 
                                                 <i class="bi bi-x-circle-fill me-2"></i>
 
@@ -679,17 +633,118 @@ Citas Médicas
             <!-- PAGINACIÓN -->
             <!-- ========================= -->
 
-            <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-3">
-
-                <small class="text-muted">
-
-                    ERP Clínico CrearVisión
-
-                </small>
+            <div class="d-flex justify-content-center mt-4">
 
                 <nav>
 
-                    <ul class="pagination mb-0" id="pagination">
+                    <ul class="pagination mb-0">
+
+                        <!-- ANTERIOR -->
+
+                        {% if pagina > 1 %}
+
+                        <li class="page-item">
+
+                            <a class="page-link"
+                                href="?pagina={{ pagina - 1 }}&busqueda={{ busqueda }}&estado={{ estado }}&prioridad={{ prioridad }}">
+
+                                <i class="bi bi-chevron-left"></i>
+
+                            </a>
+
+                        </li>
+
+                        {% endif %}
+
+
+                        <!-- PRIMERA -->
+
+                        {% if pagina > 3 %}
+
+                        <li class="page-item">
+
+                            <a class="page-link"
+                                href="?pagina=1&busqueda={{ busqueda }}&estado={{ estado }}&prioridad={{ prioridad }}">
+
+                                1
+
+                            </a>
+
+                        </li>
+
+                        <li class="page-item disabled">
+
+                            <span class="page-link">
+                                ...
+                            </span>
+
+                        </li>
+
+                        {% endif %}
+
+
+                        <!-- RANGO -->
+
+                        {% for p in range(
+
+                        [1, pagina - 2]|max,
+
+                        [total_paginas + 1, pagina + 3]|min
+
+                        ) %}
+
+                        <li class="page-item {% if p == pagina %}active{% endif %}">
+
+                            <a class="page-link"
+                                href="?pagina={{ p }}&busqueda={{ busqueda }}&estado={{ estado }}&prioridad={{ prioridad }}">
+
+                                {{ p }}
+
+                            </a>
+
+                        </li>
+
+                        {% endfor %}
+
+
+                        <!-- ÚLTIMA -->
+
+                        {% if pagina < total_paginas - 2 %} <li class="page-item disabled">
+
+                            <span class="page-link">
+                                ...
+                            </span>
+
+                            </li>
+
+                            <li class="page-item">
+
+                                <a class="page-link"
+                                    href="?pagina={{ total_paginas }}&busqueda={{ busqueda }}&estado={{ estado }}&prioridad={{ prioridad }}">
+
+                                    {{ total_paginas }}
+
+                                </a>
+
+                            </li>
+
+                            {% endif %}
+
+
+                            <!-- SIGUIENTE -->
+
+                            {% if pagina < total_paginas %} <li class="page-item">
+
+                                <a class="page-link"
+                                    href="?pagina={{ pagina + 1 }}&busqueda={{ busqueda }}&estado={{ estado }}&prioridad={{ prioridad }}">
+
+                                    <i class="bi bi-chevron-right"></i>
+
+                                </a>
+
+                                </li>
+
+                                {% endif %}
 
                     </ul>
 
@@ -697,383 +752,87 @@ Citas Médicas
 
             </div>
 
-        </div>
-
-    </div>
-
-</div>
-
-
-
-<!-- ========================= -->
-<!-- STYLES -->
-<!-- ========================= -->
-
-<style>
-
-.search-box{
-    position: relative;
-}
-
-.search-box i{
-    position: absolute;
-    top: 50%;
-    left: 14px;
-    transform: translateY(-50%);
-    color: #6c757d;
-}
-
-.search-box input{
-    padding-left: 40px;
-    border-radius: 12px;
-    height: 48px;
-}
-
-.icon-box{
-    width: 55px;
-    height: 55px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-}
-
-.avatar-circle{
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    background: #0d6efd;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-}
-
-.table thead th{
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.table tbody tr{
-    transition: 0.2s ease;
-}
-
-.table tbody tr:hover{
-    background-color: rgba(13,110,253,0.04);
-}
-
-.sticky-top{
-    top: 0;
-    z-index: 10;
-}
-
-</style>
-
-
-
-<!-- ========================= -->
-<!-- SCRIPT -->
-<!-- ========================= -->
-
-<script>
-
-document.addEventListener('DOMContentLoaded', () => {
-
-    const filas = document.querySelectorAll('.fila-cita');
-
-    const buscador = document.getElementById('buscarCita');
-
-    const filtroEstado = document.getElementById('filtroEstado');
-
-    const filtroPrioridad = document.getElementById('filtroPrioridad');
-
-    const totalMostrados = document.getElementById('totalMostrados');
-
-    const pagination = document.getElementById('pagination');
-
-    const filasPorPagina = 10;
-
-    let paginaActual = 1;
-
-
-
-    function aplicarFiltros(){
-
-        let visibles = [];
-
-        filas.forEach(fila => {
-
-            const paciente = fila.dataset.paciente.toLowerCase();
-
-            const medico = fila.dataset.medico.toLowerCase();
-
-            const estado = fila.dataset.estado;
-
-            const prioridad = fila.dataset.prioridad;
-
-            const busqueda = buscador.value.toLowerCase();
-
-
-            const coincideBusqueda =
-
-                paciente.includes(busqueda) ||
-                medico.includes(busqueda);
-
-
-            const coincideEstado =
-
-                filtroEstado.value === '' ||
-                estado === filtroEstado.value;
-
-
-            const coincidePrioridad =
-
-                filtroPrioridad.value === '' ||
-                prioridad === filtroPrioridad.value;
-
-
-            if(
-                coincideBusqueda &&
-                coincideEstado &&
-                coincidePrioridad
-            ){
-
-                fila.style.display = '';
-
-                visibles.push(fila);
-
-            }else{
-
-                fila.style.display = 'none';
-
-            }
-
-        });
-
-        paginar(visibles);
-
-    }
-
-
-
-    function paginar(visibles){
-
-        const totalPaginas = Math.ceil(
-            visibles.length / filasPorPagina
-        );
-
-        filas.forEach(f => f.style.display = 'none');
-
-        visibles.forEach((fila, index) => {
-
-            const inicio = (paginaActual - 1) * filasPorPagina;
-
-            const fin = inicio + filasPorPagina;
-
-            if(index >= inicio && index < fin){
-
-                fila.style.display = '';
-
-            }
-
-        });
-
-        totalMostrados.textContent = visibles.length;
-
-        renderPagination(totalPaginas, visibles);
-
-    }
-
-
-
-    function renderPagination(totalPaginas, visibles){
-
-        pagination.innerHTML = '';
-
-
-        // ANTERIOR
-
-        const prevLi = document.createElement('li');
-
-        prevLi.className = `page-item ${paginaActual === 1 ? 'disabled' : ''}`;
-
-        prevLi.innerHTML = `
-            <button class="page-link">
-                <i class="bi bi-chevron-left"></i>
-            </button>
-        `;
-
-        prevLi.addEventListener('click', () => {
-
-            if(paginaActual > 1){
-
-                paginaActual--;
-
-                paginar(visibles);
-
-            }
-
-        });
-
-        pagination.appendChild(prevLi);
-
-
-        // INFO
-
-        const infoLi = document.createElement('li');
-
-        infoLi.className = 'page-item disabled';
-
-        infoLi.innerHTML = `
-            <span class="page-link bg-white text-dark fw-semibold">
-                Página ${paginaActual} de ${totalPaginas}
-            </span>
-        `;
-
-        pagination.appendChild(infoLi);
-
-
-        // INPUT
-
-        const inputLi = document.createElement('li');
-
-        inputLi.className = 'page-item';
-
-        inputLi.innerHTML = `
-            <div class="d-flex align-items-center ms-2">
-
-                <input
-                    type="number"
-                    min="1"
-                    max="${totalPaginas}"
-                    id="irPagina"
-                    class="form-control form-control-sm"
-                    placeholder="#"
-                    style="
-                        width: 80px;
-                        height: 38px;
-                    "
-                >
-
-                <button
-                    class="btn btn-primary btn-sm ms-2"
-                    id="btnIrPagina"
-                >
-
-                    Ir
-
-                </button>
-
-            </div>
-        `;
-
-        pagination.appendChild(inputLi);
-
-
-        // SIGUIENTE
-
-        const nextLi = document.createElement('li');
-
-        nextLi.className = `page-item ${paginaActual === totalPaginas ? 'disabled' : ''}`;
-
-        nextLi.innerHTML = `
-            <button class="page-link">
-                <i class="bi bi-chevron-right"></i>
-            </button>
-        `;
-
-        nextLi.addEventListener('click', () => {
-
-            if(paginaActual < totalPaginas){
-
-                paginaActual++;
-
-                paginar(visibles);
-
-            }
-
-        });
-
-        pagination.appendChild(nextLi);
-
-
-        // EVENTOS
-
-        setTimeout(() => {
-
-            const btnIrPagina = document.getElementById('btnIrPagina');
-
-            const irPagina = document.getElementById('irPagina');
-
-            btnIrPagina.addEventListener('click', () => {
-
-                const pagina = parseInt(irPagina.value);
-
-                if(
-                    !isNaN(pagina) &&
-                    pagina >= 1 &&
-                    pagina <= totalPaginas
-                ){
-
-                    paginaActual = pagina;
-
-                    paginar(visibles);
+            <style>
+                .search-box {
+                    position: relative;
+                }
+
+                .search-box i {
+                    position: absolute;
+                    top: 50%;
+                    left: 14px;
+                    transform: translateY(-50%);
+                    color: #6c757d;
+                }
+
+                .search-box input {
+                    padding-left: 40px;
+                    border-radius: 12px;
+                    height: 48px;
+                }
+
+                .icon-box {
+                    width: 55px;
+                    height: 55px;
+                    border-radius: 14px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.3rem;
+                }
+
+                .avatar-circle {
+                    width: 45px;
+                    height: 45px;
+                    border-radius: 50%;
+                    background: #0d6efd;
+                    color: white;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: bold;
+                }
+
+                .table thead th {
+                    font-size: 0.85rem;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+
+                .table tbody tr {
+                    transition: 0.2s ease;
+                }
+
+                .table tbody tr:hover {
+                    background-color: rgba(13, 110, 253, 0.04);
+                }
+
+                .sticky-top {
+                    top: 0;
+                    z-index: 10;
+                }
+
+                .pagination .page-link {
+
+                    border-radius: 10px;
+                    margin: 0 3px;
+                    border: none;
+
+                    min-width: 42px;
+                    height: 42px;
+
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
 
                 }
 
-            });
+                .pagination .active .page-link {
 
-
-            irPagina.addEventListener('keypress', (e) => {
-
-                if(e.key === 'Enter'){
-
-                    btnIrPagina.click();
+                    background: #0d6efd;
+                    color: white;
 
                 }
+            </style>
 
-            });
-
-        }, 0);
-
-    }
-
-
-
-    buscador.addEventListener('input', () => {
-
-        paginaActual = 1;
-
-        aplicarFiltros();
-
-    });
-
-
-    filtroEstado.addEventListener('change', () => {
-
-        paginaActual = 1;
-
-        aplicarFiltros();
-
-    });
-
-
-    filtroPrioridad.addEventListener('change', () => {
-
-        paginaActual = 1;
-
-        aplicarFiltros();
-
-    });
-
-
-    aplicarFiltros();
-
-});
-
-</script>
-
-{% endblock %}
+            {% endblock %}

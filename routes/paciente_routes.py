@@ -31,11 +31,61 @@ paciente_bp = Blueprint(
 @login_required
 def pacientes():
 
-    pacientes = obtener_pacientes()
+    pagina = request.args.get(
+        'pagina',
+        1,
+        type=int
+    )
+
+    busqueda = request.args.get(
+        'busqueda',
+        ''
+    )
+
+    estado = request.args.get(
+        'estado',
+        ''
+    )
+
+    eps = request.args.get(
+        'eps',
+        ''
+    )
+
+
+    resultado = obtener_pacientes(
+
+        pagina=pagina,
+
+        por_pagina=10,
+
+        busqueda=busqueda,
+
+        estado=estado,
+
+        eps=eps
+
+    )
+
 
     return render_template(
+
         'pacientes/pacientes.html',
-        pacientes=pacientes
+
+        pacientes=resultado['pacientes'],
+
+        total=resultado['total'],
+
+        paginas=resultado['paginas'],
+
+        pagina_actual=pagina,
+
+        busqueda=busqueda,
+
+        estado=estado,
+
+        eps_actual=eps
+
     )
 
 

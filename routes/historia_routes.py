@@ -43,7 +43,11 @@ def historia_clinica(paciente_id):
 
         crear_historia(
 
+            request.form['cita_id'],
+
             paciente_id,
+
+            request.form['medico_id'],
 
             request.form['motivo_consulta'],
             request.form['enfermedad_actual'],
@@ -74,4 +78,3 @@ def historia_clinica(paciente_id):
         historias=historias
 
     )
-

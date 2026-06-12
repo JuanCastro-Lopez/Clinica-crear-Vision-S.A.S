@@ -6,11 +6,27 @@ from datetime import datetime
 # OBTENER CITAS
 # =========================
 
-def obtener_citas():
+def obtener_citas(
+
+    pagina=1,
+    por_pagina=10,
+
+    busqueda='',
+    estado='',
+    prioridad=''
+
+):
 
     conn = get_db_connection()
 
-    citas = conn.execute('''
+    offset = (pagina - 1) * por_pagina
+
+
+    # =========================
+    # QUERY BASE
+    # =========================
+
+    query = '''
 
         SELECT
 
@@ -40,14 +56,220 @@ def obtener_citas():
         JOIN medicos
         ON citas.medico_id = medicos.id
 
+        WHERE 1=1
+
+    '''
+
+    params = []
+
+
+    # =========================
+    # BÚSQUEDA
+    # =========================
+
+    if busqueda:
+
+        query += '''
+
+            AND (
+
+                pacientes.nombre LIKE ?
+                OR pacientes.apellido LIKE ?
+                OR medicos.nombre LIKE ?
+                OR medicos.apellido LIKE ?
+
+            )
+
+        '''
+
+        busqueda_like = f'%{busqueda}%'
+
+        params.extend([
+
+            busqueda_like,
+            busqueda_like,
+            busqueda_like,
+            busqueda_like
+
+        ])
+
+
+    # =========================
+    # ESTADO
+    # =========================
+
+    if estado:
+
+        query += '''
+
+            AND citas.estado = ?
+
+        '''
+
+        params.append(estado)
+
+
+    # =========================
+    # PRIORIDAD
+    # =========================
+
+    if prioridad:
+
+        query += '''
+
+            AND citas.prioridad = ?
+
+        '''
+
+        params.append(prioridad)
+
+
+    # =========================
+    # TOTAL
+    # =========================
+
+    total_query = f'''
+
+        SELECT COUNT(*)
+
+        FROM ({query})
+
+    '''
+
+    total = conn.execute(
+
+        total_query,
+        params
+
+    ).fetchone()[0]
+
+
+    # =========================
+    # KPIs
+    # =========================
+
+    programadas = conn.execute(
+
+        '''
+
+        SELECT COUNT(*)
+
+        FROM citas
+
+        WHERE estado = 'Programada'
+
+        '''
+
+    ).fetchone()[0]
+
+
+    completadas = conn.execute(
+
+        '''
+
+        SELECT COUNT(*)
+
+        FROM citas
+
+        WHERE estado = 'Completada'
+
+        '''
+
+    ).fetchone()[0]
+
+
+    canceladas = conn.execute(
+
+        '''
+
+        SELECT COUNT(*)
+
+        FROM citas
+
+        WHERE estado = 'Cancelada'
+
+        '''
+
+    ).fetchone()[0]
+
+
+    # =========================
+    # PAGINACIÓN
+    # =========================
+
+    query += '''
+
         ORDER BY citas.fecha DESC,
                  citas.hora DESC
 
-    ''').fetchall()
+        LIMIT ?
+        OFFSET ?
+
+    '''
+
+    params.extend([
+
+        por_pagina,
+        offset
+
+    ])
+
+
+    citas = conn.execute(
+
+        query,
+        params
+
+    ).fetchall()
 
     conn.close()
 
-    return citas
+    return {
+
+        'citas': citas,
+
+        'total': total,
+
+        'paginas': (
+
+            total + por_pagina - 1
+
+        ) // por_pagina,
+
+        'programadas': programadas,
+
+        'completadas': completadas,
+
+        'canceladas': canceladas
+
+    }
+
+
+# =========================
+# OBTENER ESPECIALIDADES
+# =========================
+
+def obtener_especialidades():
+
+    conn = get_db_connection()
+
+    especialidades = conn.execute(
+
+        '''
+
+        SELECT DISTINCT especialidad
+
+        FROM citas
+
+        ORDER BY especialidad ASC
+
+        '''
+
+    ).fetchall()
+
+    conn.close()
+
+    return especialidades
 
 
 # =========================
@@ -84,6 +306,7 @@ def obtener_pacientes():
         '''
         SELECT *
         FROM pacientes
+        ORDER BY nombre ASC
         '''
     ).fetchall()
 
@@ -118,6 +341,8 @@ def obtener_medicos():
         ON medicos.especialidad_id = especialidades.id
 
         WHERE medicos.estado = 'Activo'
+
+        ORDER BY medicos.nombre ASC
 
     ''').fetchall()
 

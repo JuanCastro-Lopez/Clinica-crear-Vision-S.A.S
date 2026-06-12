@@ -18,7 +18,9 @@ Pacientes
         <div>
 
             <h1 class="page-title fw-bold mb-1">
+
                 Gestión de Pacientes
+
             </h1>
 
             <p class="page-subtitle text-muted mb-0">
@@ -29,17 +31,16 @@ Pacientes
 
         </div>
 
-        <div class="d-flex gap-2">
+        <a
+            href="/crear_paciente"
+            class="btn btn-primary btn-lg shadow-sm"
+        >
 
-            <a href="/crear_paciente" class="btn btn-primary btn-lg shadow-sm">
+            <i class="bi bi-person-plus-fill me-2"></i>
 
-                <i class="bi bi-person-plus-fill me-2"></i>
+            Nuevo Paciente
 
-                Nuevo Paciente
-
-            </a>
-
-        </div>
+        </a>
 
     </div>
 
@@ -53,7 +54,7 @@ Pacientes
 
         <!-- TOTAL -->
 
-        <div class="col-md-6 col-xl-3 mb-3">
+        <div class="col-md-4 mb-3">
 
             <div class="card border-0 shadow-sm h-100">
 
@@ -64,11 +65,15 @@ Pacientes
                         <div>
 
                             <p class="text-muted mb-2">
-                                Total Pacientes
+
+                                Total Encontrados
+
                             </p>
 
                             <h2 class="fw-bold mb-0">
-                                {{ pacientes|length }}
+
+                                {{ total }}
+
                             </h2>
 
                         </div>
@@ -88,9 +93,9 @@ Pacientes
         </div>
 
 
-        <!-- ACTIVOS -->
+        <!-- PÁGINA -->
 
-        <div class="col-md-6 col-xl-3 mb-3">
+        <div class="col-md-4 mb-3">
 
             <div class="card border-0 shadow-sm h-100">
 
@@ -101,15 +106,14 @@ Pacientes
                         <div>
 
                             <p class="text-muted mb-2">
-                                Pacientes Activos
+
+                                Página Actual
+
                             </p>
 
                             <h2 class="fw-bold text-success mb-0">
 
-                                {{ pacientes
-                                | selectattr('estado', 'equalto', 'Activo')
-                                | list
-                                | length }}
+                                {{ pagina_actual }}
 
                             </h2>
 
@@ -117,7 +121,7 @@ Pacientes
 
                         <div class="icon-box bg-success-subtle text-success">
 
-                            <i class="bi bi-person-check-fill"></i>
+                            <i class="bi bi-file-earmark-text-fill"></i>
 
                         </div>
 
@@ -130,9 +134,9 @@ Pacientes
         </div>
 
 
-        <!-- EPS -->
+        <!-- TOTAL PÁGINAS -->
 
-        <div class="col-md-6 col-xl-3 mb-3">
+        <div class="col-md-4 mb-3">
 
             <div class="card border-0 shadow-sm h-100">
 
@@ -143,16 +147,14 @@ Pacientes
                         <div>
 
                             <p class="text-muted mb-2">
-                                EPS Registradas
+
+                                Total Páginas
+
                             </p>
 
-                            <h2 class="fw-bold text-primary mb-0">
+                            <h2 class="fw-bold text-info mb-0">
 
-                                {{ pacientes
-                                | map(attribute='eps')
-                                | unique
-                                | list
-                                | length }}
+                                {{ paginas }}
 
                             </h2>
 
@@ -160,49 +162,7 @@ Pacientes
 
                         <div class="icon-box bg-info-subtle text-info">
 
-                            <i class="bi bi-hospital-fill"></i>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- INACTIVOS -->
-
-        <div class="col-md-6 col-xl-3 mb-3">
-
-            <div class="card border-0 shadow-sm h-100">
-
-                <div class="card-body">
-
-                    <div class="d-flex justify-content-between align-items-center">
-
-                        <div>
-
-                            <p class="text-muted mb-2">
-                                Pacientes Inactivos
-                            </p>
-
-                            <h2 class="fw-bold text-danger mb-0">
-
-                                {{ pacientes
-                                | rejectattr('estado', 'equalto', 'Activo')
-                                | list
-                                | length }}
-
-                            </h2>
-
-                        </div>
-
-                        <div class="icon-box bg-danger-subtle text-danger">
-
-                            <i class="bi bi-person-x-fill"></i>
+                            <i class="bi bi-collection-fill"></i>
 
                         </div>
 
@@ -227,76 +187,120 @@ Pacientes
 
 
             <!-- ========================= -->
-            <!-- TOP BAR -->
+            <!-- FILTROS -->
             <!-- ========================= -->
 
-            <div class="row align-items-center mb-4 g-3">
+            <form
+                method="GET"
+                id="formFiltros"
+            >
 
-                <!-- TITLE -->
-
-                <div class="col-lg-4">
-
-                    <h4 class="fw-bold mb-0">
-
-                        Pacientes Registrados
-
-                    </h4>
-
-                </div>
+                <div class="row align-items-end mb-4 g-3">
 
 
-                <!-- SEARCH -->
+                    <!-- BÚSQUEDA -->
 
-                <div class="col-lg-4">
+                    <div class="col-lg-4">
 
-                    <div class="search-box">
+                        <label class="form-label fw-semibold">
 
-                        <i class="bi bi-search"></i>
+                            Buscar Paciente
 
-                        <input type="text" id="buscarPaciente" class="form-control" placeholder="Buscar paciente...">
+                        </label>
+
+                        <div class="search-box">
+
+                            <i class="bi bi-search"></i>
+
+                            <input
+                                type="text"
+                                name="busqueda"
+                                class="form-control"
+                                placeholder="Nombre, apellido o cédula"
+                                value="{{ busqueda }}"
+                            >
+
+                        </div>
 
                     </div>
 
-                </div>
 
+                    <!-- ESTADO -->
 
-                <!-- FILTROS -->
+                    <div class="col-lg-3">
 
-                <div class="col-lg-4">
+                        <label class="form-label fw-semibold">
 
-                    <div class="d-flex gap-2 justify-content-lg-end">
+                            Estado
 
-                        <!-- FILTRO ESTADO -->
+                        </label>
 
-                        <select class="form-select" id="filtroEstado">
+                        <select
+                            name="estado"
+                            class="form-select"
+                        >
 
                             <option value="">
                                 Todos
                             </option>
 
-                            <option value="Activo">
-                                Activos
+                            <option
+                                value="Activo"
+                                {% if estado == 'Activo' %}
+                                selected
+                                {% endif %}
+                            >
+
+                                Activo
+
                             </option>
 
-                            <option value="Inactivo">
-                                Inactivos
+                            <option
+                                value="Inactivo"
+                                {% if estado == 'Inactivo' %}
+                                selected
+                                {% endif %}
+                            >
+
+                                Inactivo
+
                             </option>
 
                         </select>
 
+                    </div>
 
-                        <!-- FILTRO EPS -->
 
-                        <select class="form-select" id="filtroEPS">
+                    <!-- EPS -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+
+                            EPS
+
+                        </label>
+
+                        <select
+                            name="eps"
+                            class="form-select"
+                        >
 
                             <option value="">
-                                Todas EPS
+                                Todas las EPS
                             </option>
 
-                            {% for eps in pacientes | map(attribute='eps') | unique | list %}
+                            {% for item in eps_lista %}
 
-                            <option value="{{ eps }}">
-                                {{ eps }}
+                            <option
+                                value="{{ item.eps }}"
+                                {% if eps_actual == item.eps %}
+                                selected
+                                {% endif %}
+                            >
+
+                                {{ item.eps }}
+
                             </option>
 
                             {% endfor %}
@@ -305,9 +309,27 @@ Pacientes
 
                     </div>
 
+
+                    <!-- BOTÓN -->
+
+                    <div class="col-lg-2">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100"
+                        >
+
+                            <i class="bi bi-funnel-fill me-2"></i>
+
+                            Filtrar
+
+                        </button>
+
+                    </div>
+
                 </div>
 
-            </div>
+            </form>
 
 
             <!-- ========================= -->
@@ -318,17 +340,13 @@ Pacientes
 
                 <small class="text-muted">
 
-                    Mostrando
-                    <span id="totalMostrados">
-                        0
-                    </span>
-                    pacientes
+                    Mostrando 10 registros por página
 
                 </small>
 
                 <small class="text-muted">
 
-                    Sistema ERP Clínico
+                    ERP Clínico CrearVisión
 
                 </small>
 
@@ -339,7 +357,10 @@ Pacientes
             <!-- TABLE -->
             <!-- ========================= -->
 
-            <div class="table-responsive rounded">
+            <div
+                class="table-responsive rounded"
+                style="max-height: 700px;"
+            >
 
                 <table class="table table-hover align-middle mb-0">
 
@@ -359,7 +380,9 @@ Pacientes
                             <th>Estado</th>
 
                             <th class="text-center">
+
                                 Acciones
+
                             </th>
 
                         </tr>
@@ -369,15 +392,13 @@ Pacientes
 
                     <!-- BODY -->
 
-                    <tbody id="tablaPacientes">
+                    <tbody>
 
                         {% if pacientes %}
 
                         {% for paciente in pacientes %}
 
-                        <tr class="fila-paciente" data-nombre="{{ paciente.nombre }} {{ paciente.apellido }}"
-                            data-documento="{{ paciente.cedula }}" data-eps="{{ paciente.eps }}"
-                            data-estado="{{ paciente.estado }}">
+                        <tr>
 
 
                             <!-- PACIENTE -->
@@ -386,15 +407,11 @@ Pacientes
 
                                 <div class="d-flex align-items-center gap-3">
 
-                                    <!-- AVATAR -->
-
                                     <div class="avatar-circle">
 
                                         {{ paciente.nombre[0] }}
 
                                     </div>
-
-                                    <!-- INFO -->
 
                                     <div>
 
@@ -485,7 +502,11 @@ Pacientes
 
                                 <div class="dropdown">
 
-                                    <button class="btn btn-light border btn-sm" type="button" data-bs-toggle="dropdown">
+                                    <button
+                                        class="btn btn-light border btn-sm"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                    >
 
                                         <i class="bi bi-three-dots-vertical"></i>
 
@@ -498,7 +519,10 @@ Pacientes
 
                                         <li>
 
-                                            <a class="dropdown-item" href="/paciente/{{ paciente.id }}">
+                                            <a
+                                                class="dropdown-item"
+                                                href="/paciente/{{ paciente.id }}"
+                                            >
 
                                                 <i class="bi bi-person-vcard-fill me-2 text-info"></i>
 
@@ -513,7 +537,10 @@ Pacientes
 
                                         <li>
 
-                                            <a class="dropdown-item" href="/editar_paciente/{{ paciente.id }}">
+                                            <a
+                                                class="dropdown-item"
+                                                href="/editar_paciente/{{ paciente.id }}"
+                                            >
 
                                                 <i class="bi bi-pencil-fill me-2 text-warning"></i>
 
@@ -537,9 +564,11 @@ Pacientes
 
                                         <li>
 
-                                            <a class="dropdown-item text-danger"
+                                            <a
+                                                class="dropdown-item text-danger"
                                                 href="/eliminar_paciente/{{ paciente.id }}"
-                                                onclick="return confirm('¿Desea eliminar este paciente?')">
+                                                onclick="return confirm('¿Desea eliminar este paciente?')"
+                                            >
 
                                                 <i class="bi bi-trash-fill me-2"></i>
 
@@ -563,7 +592,10 @@ Pacientes
 
                         <tr>
 
-                            <td colspan="5" class="text-center py-5 text-muted">
+                            <td
+                                colspan="5"
+                                class="text-center py-5 text-muted"
+                            >
 
                                 <i class="bi bi-database-x fs-1 d-block mb-3"></i>
 
@@ -594,13 +626,144 @@ Pacientes
 
                 </small>
 
-                <nav>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
 
-                    <ul class="pagination mb-0" id="pagination">
 
-                    </ul>
+                    <!-- PAGINACIÓN -->
 
-                </nav>
+                    <nav>
+
+                        <ul class="pagination mb-0">
+
+
+                            <!-- ANTERIOR -->
+
+                            {% if pagina_actual > 1 %}
+
+                            <li class="page-item">
+
+                                <a
+                                    class="page-link"
+                                    href="?pagina={{ pagina_actual - 1 }}&busqueda={{ busqueda }}&estado={{ estado }}&eps={{ eps_actual }}"
+                                >
+
+                                    <i class="bi bi-chevron-left"></i>
+
+                                </a>
+
+                            </li>
+
+                            {% endif %}
+
+
+                            <!-- PÁGINAS -->
+
+                            {% set inicio = pagina_actual - 2 %}
+                            {% set fin = pagina_actual + 2 %}
+
+                            {% if inicio < 1 %}
+                                {% set inicio = 1 %}
+                            {% endif %}
+
+                            {% if fin > paginas %}
+                                {% set fin = paginas %}
+                            {% endif %}
+
+
+                            {% for p in range(inicio, fin + 1) %}
+
+                            <li class="page-item {% if p == pagina_actual %}active{% endif %}">
+
+                                <a
+                                    class="page-link"
+                                    href="?pagina={{ p }}&busqueda={{ busqueda }}&estado={{ estado }}&eps={{ eps_actual }}"
+                                >
+
+                                    {{ p }}
+
+                                </a>
+
+                            </li>
+
+                            {% endfor %}
+
+
+                            <!-- SIGUIENTE -->
+
+                            {% if pagina_actual < paginas %}
+
+                            <li class="page-item">
+
+                                <a
+                                    class="page-link"
+                                    href="?pagina={{ pagina_actual + 1 }}&busqueda={{ busqueda }}&estado={{ estado }}&eps={{ eps_actual }}"
+                                >
+
+                                    <i class="bi bi-chevron-right"></i>
+
+                                </a>
+
+                            </li>
+
+                            {% endif %}
+
+                        </ul>
+
+                    </nav>
+
+
+                    <!-- IR A PÁGINA -->
+
+                    <form
+                        method="GET"
+                        class="d-flex align-items-center gap-2"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="busqueda"
+                            value="{{ busqueda }}"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="estado"
+                            value="{{ estado }}"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="eps"
+                            value="{{ eps_actual }}"
+                        >
+
+                        <small class="text-muted">
+
+                            Ir a:
+
+                        </small>
+
+                        <input
+                            type="number"
+                            name="pagina"
+                            min="1"
+                            max="{{ paginas }}"
+                            class="form-control form-control-sm"
+                            style="width: 90px;"
+                        >
+
+                        <button
+                            class="btn btn-sm btn-primary"
+                            type="submit"
+                        >
+
+                            Ir
+
+                        </button>
+
+                    </form>
+
+                </div>
 
             </div>
 
@@ -611,69 +774,105 @@ Pacientes
 </div>
 
 
-<!-- ========================= -->
-<!-- STYLES -->
-<!-- ========================= -->
-
 <style>
+
     .search-box {
+
         position: relative;
+
     }
 
     .search-box i {
+
         position: absolute;
+
         top: 50%;
         left: 14px;
+
         transform: translateY(-50%);
+
         color: #6c757d;
+
     }
 
     .search-box input {
+
         padding-left: 40px;
+
         border-radius: 12px;
+
         height: 48px;
+
     }
 
     .icon-box {
+
         width: 55px;
         height: 55px;
+
         border-radius: 14px;
+
         display: flex;
         align-items: center;
         justify-content: center;
+
         font-size: 1.3rem;
+
     }
 
     .avatar-circle {
+
         width: 45px;
         height: 45px;
+
         border-radius: 50%;
+
         background: #0d6efd;
+
         color: white;
+
         display: flex;
         align-items: center;
         justify-content: center;
+
         font-weight: bold;
+
     }
 
     .table thead th {
+
         font-size: 0.85rem;
+
         text-transform: uppercase;
+
         letter-spacing: 0.5px;
+
     }
 
     .table tbody tr {
+
         transition: 0.2s ease;
+
     }
 
     .table tbody tr:hover {
+
         background-color: rgba(13, 110, 253, 0.04);
+
     }
 
     .sticky-top {
+
+        position: sticky;
+
         top: 0;
-        z-index: 10;
+
+        background: white;
+
+        z-index: 20;
+
     }
+
 </style>
 
 
@@ -683,297 +882,72 @@ Pacientes
 
 <script>
 
-    document.addEventListener('DOMContentLoaded', () => {
+    // =========================
+    // GUARDAR SCROLL
+    // =========================
 
-        const filas = document.querySelectorAll('.fila-paciente');
+    window.addEventListener('beforeunload', () => {
 
-        const buscador = document.getElementById('buscarPaciente');
+        localStorage.setItem(
 
-        const filtroEstado = document.getElementById('filtroEstado');
+            'scrollPacientes',
 
-        const filtroEPS = document.getElementById('filtroEPS');
+            window.scrollY
 
-        const totalMostrados = document.getElementById('totalMostrados');
+        );
 
-        const pagination = document.getElementById('pagination');
-
-        const filasPorPagina = 10;
-
-        let paginaActual = 1;
+    });
 
 
-        function aplicarFiltros() {
+    // =========================
+    // RESTAURAR SCROLL
+    // =========================
 
-            let visibles = [];
+    window.addEventListener('load', () => {
 
-            filas.forEach(fila => {
+        const scroll = localStorage.getItem(
 
-                const nombre = fila.dataset.nombre.toLowerCase();
+            'scrollPacientes'
 
-                const documento = fila.dataset.documento.toLowerCase();
+        );
 
-                const eps = fila.dataset.eps;
+        if (scroll) {
 
-                const estado = fila.dataset.estado;
+            window.scrollTo(
 
-                const busqueda = buscador.value.toLowerCase();
+                0,
+                parseInt(scroll)
 
-                const coincideBusqueda =
-
-                    nombre.includes(busqueda) ||
-                    documento.includes(busqueda);
-
-                const coincideEstado =
-
-                    filtroEstado.value === '' ||
-                    estado === filtroEstado.value;
-
-                const coincideEPS =
-
-                    filtroEPS.value === '' ||
-                    eps === filtroEPS.value;
-
-                if (
-                    coincideBusqueda &&
-                    coincideEstado &&
-                    coincideEPS
-                ) {
-
-                    fila.style.display = '';
-
-                    visibles.push(fila);
-
-                } else {
-
-                    fila.style.display = 'none';
-
-                }
-
-            });
-
-            paginar(visibles);
-
-        }
-
-
-        function paginar(visibles) {
-
-            const totalPaginas = Math.ceil(
-                visibles.length / filasPorPagina
             );
 
-            filas.forEach(f => f.style.display = 'none');
-
-            visibles.forEach((fila, index) => {
-
-                const inicio = (paginaActual - 1) * filasPorPagina;
-
-                const fin = inicio + filasPorPagina;
-
-                if (index >= inicio && index < fin) {
-
-                    fila.style.display = '';
-
-                }
-
-            });
-
-            totalMostrados.textContent = visibles.length;
-
-            renderPagination(totalPaginas, visibles);
-
         }
 
-        function renderPagination(totalPaginas, visibles) {
+    });
 
-            pagination.innerHTML = '';
 
+    // =========================
+    // BÚSQUEDA AUTOMÁTICA
+    // =========================
 
-            // =========================
-            // ANTERIOR
-            // =========================
+    document.addEventListener('DOMContentLoaded', () => {
 
-            const prevLi = document.createElement('li');
+        const formulario = document.querySelector('#formFiltros');
 
-            prevLi.className = `page-item ${paginaActual === 1 ? 'disabled' : ''}`;
+        const inputBusqueda = document.querySelector('input[name="busqueda"]');
 
-            prevLi.innerHTML = `
-        <button class="page-link">
-            <i class="bi bi-chevron-left"></i>
-        </button>
-    `;
+        let timeoutBusqueda;
 
-            prevLi.addEventListener('click', () => {
+        inputBusqueda.addEventListener('input', () => {
 
-                if (paginaActual > 1) {
+            clearTimeout(timeoutBusqueda);
 
-                    paginaActual--;
+            timeoutBusqueda = setTimeout(() => {
 
-                    paginar(visibles);
+                formulario.submit();
 
-                }
-
-            });
-
-            pagination.appendChild(prevLi);
-
-
-            // =========================
-            // INFO PÁGINA
-            // =========================
-
-            const infoLi = document.createElement('li');
-
-            infoLi.className = 'page-item disabled';
-
-            infoLi.innerHTML = `
-        <span class="page-link bg-white text-dark fw-semibold">
-            Página ${paginaActual} de ${totalPaginas}
-        </span>
-    `;
-
-            pagination.appendChild(infoLi);
-
-
-            // =========================
-            // INPUT IR A PÁGINA
-            // =========================
-
-            const inputLi = document.createElement('li');
-
-            inputLi.className = 'page-item';
-
-            inputLi.innerHTML = `
-        <div class="d-flex align-items-center ms-2">
-
-            <input
-                type="number"
-                min="1"
-                max="${totalPaginas}"
-                id="irPagina"
-                class="form-control form-control-sm"
-                placeholder="#"
-                style="
-                    width: 80px;
-                    height: 38px;
-                "
-            >
-
-            <button
-                class="btn btn-primary btn-sm ms-2"
-                id="btnIrPagina"
-            >
-
-                Ir
-
-            </button>
-
-        </div>
-    `;
-
-            pagination.appendChild(inputLi);
-
-
-            // =========================
-            // SIGUIENTE
-            // =========================
-
-            const nextLi = document.createElement('li');
-
-            nextLi.className = `page-item ${paginaActual === totalPaginas ? 'disabled' : ''}`;
-
-            nextLi.innerHTML = `
-        <button class="page-link">
-            <i class="bi bi-chevron-right"></i>
-        </button>
-    `;
-
-            nextLi.addEventListener('click', () => {
-
-                if (paginaActual < totalPaginas) {
-
-                    paginaActual++;
-
-                    paginar(visibles);
-
-                }
-
-            });
-
-            pagination.appendChild(nextLi);
-
-
-            // =========================
-            // EVENTO BOTÓN IR
-            // =========================
-
-            setTimeout(() => {
-
-                const btnIrPagina = document.getElementById('btnIrPagina');
-
-                const irPagina = document.getElementById('irPagina');
-
-                btnIrPagina.addEventListener('click', () => {
-
-                    const pagina = parseInt(irPagina.value);
-
-                    if (
-                        !isNaN(pagina) &&
-                        pagina >= 1 &&
-                        pagina <= totalPaginas
-                    ) {
-
-                        paginaActual = pagina;
-
-                        paginar(visibles);
-
-                    }
-
-                });
-
-
-                // ENTER
-
-                irPagina.addEventListener('keypress', (e) => {
-
-                    if (e.key === 'Enter') {
-
-                        btnIrPagina.click();
-
-                    }
-
-                });
-
-            }, 0);
-
-        }
-
-
-        buscador.addEventListener('input', () => {
-
-            paginaActual = 1;
-
-            aplicarFiltros();
+            }, 500);
 
         });
-
-        filtroEstado.addEventListener('change', () => {
-
-            paginaActual = 1;
-
-            aplicarFiltros();
-
-        });
-
-        filtroEPS.addEventListener('change', () => {
-
-            paginaActual = 1;
-
-            aplicarFiltros();
-
-        });
-
-        aplicarFiltros();
 
     });
 

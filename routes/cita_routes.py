@@ -13,6 +13,7 @@ from services.cita_service import (
     obtener_cita_por_id,
     obtener_pacientes,
     obtener_medicos,
+    obtener_especialidades,
     crear_cita as guardar_cita,
     actualizar_cita,
     cancelar_cita,
@@ -34,11 +35,65 @@ cita_bp = Blueprint(
 @login_required
 def citas():
 
-    citas = obtener_citas()
+    pagina = request.args.get(
+        'pagina',
+        1,
+        type=int
+    )
+
+    busqueda = request.args.get(
+        'busqueda',
+        ''
+    )
+
+    estado = request.args.get(
+        'estado',
+        ''
+    )
+
+    prioridad = request.args.get(
+        'prioridad',
+        ''
+    )
+
+    datos = obtener_citas(
+
+        pagina=pagina,
+
+        por_pagina=10,
+
+        busqueda=busqueda,
+
+        estado=estado,
+
+        prioridad=prioridad
+
+    )
 
     return render_template(
+
         'citas/citas.html',
-        citas=citas
+
+        citas=datos['citas'],
+
+        total=datos['total'],
+
+        total_paginas=datos['paginas'],
+
+        pagina=pagina,
+
+        busqueda=busqueda,
+
+        estado=estado,
+
+        prioridad=prioridad,
+
+        programadas=datos['programadas'],
+
+        completadas=datos['completadas'],
+
+        canceladas=datos['canceladas']
+
     )
 
 
@@ -56,6 +111,8 @@ def crear_cita():
     pacientes = obtener_pacientes()
 
     medicos = obtener_medicos()
+
+    especialidades = obtener_especialidades()
 
     error = None
 
@@ -173,6 +230,11 @@ def crear_cita():
             for medico in medicos
         ],
 
+        especialidades=[
+            dict(especialidad)
+            for especialidad in especialidades
+        ],
+
         error=error
 
     )
@@ -194,6 +256,8 @@ def editar_cita(id):
     pacientes = obtener_pacientes()
 
     medicos = obtener_medicos()
+
+    especialidades = obtener_especialidades()
 
     if request.method == 'POST':
 
@@ -312,6 +376,11 @@ def editar_cita(id):
         medicos=[
             dict(medico)
             for medico in medicos
+        ],
+
+        especialidades=[
+            dict(especialidad)
+            for especialidad in especialidades
         ]
 
     )
@@ -333,3 +402,60 @@ def cancelar(id):
     )
 
     return redirect('/citas')
+
+
+# =========================
+# CAMBIAR ESTADO
+# =========================
+
+@cita_bp.route(
+    '/estado_cita/<int:id>',
+    methods=['GET', 'POST']
+)
+@login_required
+def estado_cita(id):
+
+    cita = obtener_cita_por_id(id)
+
+    if request.method == 'POST':
+
+        nuevo_estado = request.form['estado']
+
+        actualizar_cita(
+
+            id,
+
+            cita['paciente_id'],
+            cita['medico_id'],
+
+            cita['especialidad'],
+
+            cita['tipo_cita'],
+            cita['prioridad'],
+
+            cita['consultorio'],
+
+            cita['motivo_consulta'],
+            cita['observaciones'],
+
+            cita['fecha'],
+            cita['hora'],
+
+            nuevo_estado
+
+        )
+
+        flash(
+            'Estado actualizado correctamente.',
+            'success'
+        )
+
+        return redirect('/citas')
+
+    return render_template(
+
+        'citas/estado_cita.html',
+
+        cita=dict(cita)
+
+    )
