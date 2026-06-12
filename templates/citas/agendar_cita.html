@@ -1,0 +1,804 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}
+Agendar Cita
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="page-title">
+            Agendar Cita Médica
+        </h1>
+
+        <p class="page-subtitle">
+            Programación clínica y gestión médica empresarial
+        </p>
+
+    </div>
+
+    <a href="/citas" class="btn btn-outline-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+
+        Volver
+
+    </a>
+
+</div>
+
+
+{% if error %}
+
+<div class="alert alert-danger mb-4">
+
+    <i class="bi bi-exclamation-triangle-fill"></i>
+
+    {{ error }}
+
+</div>
+
+{% endif %}
+
+
+<div class="card border-0 shadow-sm overflow-hidden">
+
+    <div class="card-body p-0">
+
+        <div class="row g-0">
+
+
+            <!-- PANEL -->
+
+            <div class="col-lg-4">
+
+                <div class="h-100 p-5 border-end bg-light">
+
+                    <div class="mb-4">
+
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white shadow"
+                            style="width:80px;height:80px;">
+
+                            <i class="bi bi-calendar2-check-fill fs-1"></i>
+
+                        </div>
+
+                    </div>
+
+                    <h3 class="fw-bold mb-3">
+
+                        Agenda Clínica
+
+                    </h3>
+
+                    <p class="text-muted mb-5">
+
+                        Gestión profesional de citas médicas y flujo clínico empresarial.
+
+                    </p>
+
+
+                    <div class="d-flex gap-3 mb-4">
+
+                        <i class="bi bi-shield-check text-success fs-5"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Validaciones inteligentes
+
+                            </strong>
+
+                            <p class="small text-muted mb-0">
+
+                                Horarios, disponibilidad y control clínico.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="d-flex gap-3 mb-4">
+
+                        <i class="bi bi-heart-pulse-fill text-primary fs-5"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Integración médica
+
+                            </strong>
+
+                            <p class="small text-muted mb-0">
+
+                                Relación automática paciente y especialidad.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="d-flex gap-3">
+
+                        <i class="bi bi-hospital-fill text-danger fs-5"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Flujo hospitalario
+
+                            </strong>
+
+                            <p class="small text-muted mb-0">
+
+                                Sistema clínico profesional colombiano.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <div class="col-lg-8">
+
+                <div class="p-5">
+
+                    <form method="POST">
+
+                        <div class="row">
+
+
+                            <!-- CEDULA -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Cédula Paciente
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-credit-card-2-front-fill"></i>
+
+                                    </span>
+
+                                    <input type="text" id="cedula" class="form-control form-control-custom"
+                                        placeholder="Ingrese cédula" required>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PACIENTE -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Paciente
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-person-fill"></i>
+
+                                    </span>
+
+                                    <input type="text" id="pacienteNombre" class="form-control form-control-custom"
+                                        placeholder="Paciente autocompletado" readonly>
+
+                                    <input type="hidden" id="pacienteSelect" name="paciente_id">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- EPS -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    EPS
+
+                                </label>
+
+                                <input type="text" id="eps" class="form-control form-control-custom"
+                                    placeholder="EPS autocompletada" readonly>
+
+                            </div>
+
+
+                            <!-- ESPECIALIDAD -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Especialidad
+
+                                </label>
+
+                                <select id="especialidad" name="especialidad" class="form-select form-control-custom"
+                                    required>
+
+                                    <option value="">
+                                        Seleccione especialidad
+                                    </option>
+
+                                    <option value="Medicina General">
+                                        Medicina General
+                                    </option>
+
+                                    <option value="Optometría">
+                                        Optometría
+                                    </option>
+
+                                    <option value="Pediatría">
+                                        Pediatría
+                                    </option>
+
+                                    <option value="Cardiología">
+                                        Cardiología
+                                    </option>
+
+                                    <option value="Dermatología">
+                                        Dermatología
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- MEDICO -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Médico
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-heart-pulse-fill"></i>
+
+                                    </span>
+
+                                    <select id="medicoSelect" name="medico_id" class="form-select form-control-custom"
+                                        disabled required>
+
+                                        <option value="">
+                                            Primero seleccione especialidad
+                                        </option>
+
+                                        {% for medico in medicos %}
+
+                                        <option value="{{ medico.id }}" data-especialidad="{{ medico.especialidad }}">
+
+                                            {{ medico.nombre }}
+                                            - {{ medico.especialidad }}
+
+                                        </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <!-- TIPO CITA -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Tipo Cita
+
+                                </label>
+
+                                <select name="tipo_cita" class="form-select form-control-custom" required>
+
+                                    <option value="">
+                                        Seleccione tipo
+                                    </option>
+
+                                    <option value="Primera vez">
+                                        Primera vez
+                                    </option>
+
+                                    <option value="Control">
+                                        Control
+                                    </option>
+
+                                    <option value="Urgencia">
+                                        Urgencia
+                                    </option>
+
+                                    <option value="Particular">
+                                        Particular
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- PRIORIDAD -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Prioridad
+
+                                </label>
+
+                                <select name="prioridad" class="form-select form-control-custom" required>
+
+                                    <option value="Normal">
+                                        Normal
+                                    </option>
+
+                                    <option value="Prioritaria">
+                                        Prioritaria
+                                    </option>
+
+                                    <option value="Urgente">
+                                        Urgente
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- FECHA -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Fecha
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-calendar-event-fill"></i>
+
+                                    </span>
+
+                                    <input type="date" id="fecha" name="fecha" class="form-control form-control-custom"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- HORA -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Hora
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-clock-fill"></i>
+
+                                    </span>
+
+                                    <input type="time" id="hora" name="hora" class="form-control form-control-custom"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- CONSULTORIO -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Consultorio
+
+                                </label>
+
+                                <input type="text" name="consultorio" class="form-control form-control-custom"
+                                    placeholder="Ej: Consultorio 201" required>
+
+                            </div>
+
+
+                            <!-- MOTIVO -->
+
+                            <div class="col-md-12 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Motivo Consulta
+
+                                </label>
+
+                                <textarea name="motivo_consulta" rows="4" class="form-control form-control-custom"
+                                    placeholder="Describa el motivo principal de la consulta..." required></textarea>
+
+                            </div>
+
+
+                            <!-- OBSERVACIONES -->
+
+                            <div class="col-md-12 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Observaciones
+
+                                </label>
+
+                                <textarea name="observaciones" rows="3" class="form-control form-control-custom"
+                                    placeholder="Observaciones médicas o administrativas..."></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="d-flex justify-content-end gap-3 mt-4">
+
+                            <a href="/citas" class="btn btn-light btn-lg px-4">
+
+                                Cancelar
+
+                            </a>
+
+                            <button type="submit" class="btn btn-primary btn-lg px-5">
+
+                                <i class="bi bi-calendar-check-fill"></i>
+
+                                Agendar Cita
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // =========================
+    // ELEMENTOS
+    // =========================
+
+    const cedulaInput =
+        document.getElementById('cedula')
+
+    const pacienteInput =
+        document.getElementById('pacienteNombre')
+
+    const pacienteHidden =
+        document.getElementById('pacienteSelect')
+
+    const epsInput =
+        document.getElementById('eps')
+
+    const especialidadSelect =
+        document.getElementById('especialidad')
+
+    const medicoSelect =
+        document.getElementById('medicoSelect')
+
+    const fechaInput =
+        document.getElementById('fecha')
+
+    const horaInput =
+        document.getElementById('hora')
+
+
+    // =========================
+    // PACIENTES
+    // =========================
+
+    const pacientes = JSON.parse(
+        '{{ pacientes | tojson | safe }}'
+    )
+
+
+    // =========================
+    // MEDICOS
+    // =========================
+
+    const medicos = JSON.parse(
+        '{{ medicos | tojson | safe }}'
+    )
+
+
+    // =========================
+    // AUTOCOMPLETAR PACIENTE
+    // =========================
+
+    cedulaInput.addEventListener('input', function () {
+
+        const cedula =
+            this.value.trim()
+
+        const paciente =
+            pacientes.find(
+                p => String(p.cedula) === cedula
+            )
+
+        if (paciente) {
+
+            pacienteInput.value =
+                paciente.nombre + ' ' + paciente.apellido
+
+            pacienteHidden.value =
+                paciente.id
+
+            epsInput.value =
+                paciente.eps
+
+        }
+
+        else {
+
+            pacienteInput.value = ''
+
+            pacienteHidden.value = ''
+
+            epsInput.value = ''
+
+        }
+
+    })
+
+
+    // =========================
+    // FILTRAR MEDICOS
+    // =========================
+
+    especialidadSelect.addEventListener('change', function () {
+
+        const especialidad =
+            this.value
+
+        medicoSelect.innerHTML = ''
+
+        medicoSelect.disabled = false
+
+
+        const optionDefault =
+            document.createElement('option')
+
+        optionDefault.value = ''
+
+        optionDefault.textContent =
+            'Seleccione médico'
+
+        medicoSelect.appendChild(
+            optionDefault
+        )
+
+
+        const medicosFiltrados =
+            medicos.filter(
+                medico =>
+                    medico.especialidad === especialidad
+            )
+
+
+        if (
+            medicosFiltrados.length === 0
+        ) {
+
+            medicoSelect.disabled = true
+
+            const option =
+                document.createElement('option')
+
+            option.textContent =
+                'No hay médicos disponibles'
+
+            medicoSelect.appendChild(
+                option
+            )
+
+            return
+
+        }
+
+
+        medicosFiltrados.forEach(medico => {
+
+            const option =
+                document.createElement('option')
+
+            option.value =
+                medico.id
+
+            option.textContent =
+                medico.nombre
+
+            medicoSelect.appendChild(
+                option
+            )
+
+        })
+
+    })
+
+
+    // =========================
+    // FECHA MINIMA
+    // =========================
+
+    const hoy =
+        new Date().toISOString().split('T')[0]
+
+    fechaInput.min = hoy
+
+
+    // =========================
+    // VALIDAR DOMINGOS
+    // =========================
+
+    fechaInput.addEventListener('change', function () {
+
+        const fecha =
+            new Date(this.value)
+
+        const dia =
+            fecha.getDay()
+
+        if (dia === 0) {
+
+            alert(
+                'No se permiten citas los domingos.'
+            )
+
+            this.value = ''
+
+        }
+
+    })
+
+
+    // =========================
+    // VALIDAR HORARIO
+    // =========================
+
+    horaInput.addEventListener('change', function () {
+
+        const hora =
+            this.value
+
+        if (
+            hora < '07:00' ||
+            hora > '18:00'
+        ) {
+
+            alert(
+                'Horario permitido de 7:00 AM a 6:00 PM'
+            )
+
+            this.value = ''
+
+        }
+
+    })
+
+
+    // =========================
+    // VALIDAR FORMULARIO
+    // =========================
+
+    document.querySelector('form').addEventListener('submit', function (e) {
+
+        if (!cedulaInput.value.trim()) {
+
+            alert(
+                'Debe ingresar la cédula.'
+            )
+
+            e.preventDefault()
+
+            return
+
+        }
+
+        if (!pacienteHidden.value) {
+
+            alert(
+                'Paciente no encontrado.'
+            )
+
+            e.preventDefault()
+
+            return
+
+        }
+
+        if (!especialidadSelect.value) {
+
+            alert(
+                'Debe seleccionar una especialidad.'
+            )
+
+            e.preventDefault()
+
+            return
+
+        }
+
+        if (!medicoSelect.value) {
+
+            alert(
+                'Debe seleccionar un médico.'
+            )
+
+            e.preventDefault()
+
+            return
+
+        }
+
+    })
+
+</script>
+
+{% endblock %}

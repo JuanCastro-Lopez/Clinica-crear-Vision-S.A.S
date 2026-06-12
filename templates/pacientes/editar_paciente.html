@@ -6,117 +6,647 @@ Editar Paciente
 
 {% block content %}
 
-<div class="card shadow border-0 p-4">
+<div class="container-fluid">
 
-    <h2 class="mb-4">
-        Editar Paciente
-    </h2>
 
-    <form method="POST">
+    <!-- HEADER -->
 
-        <div class="row">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
 
-            <div class="col-md-6 mb-3">
+        <div>
 
-                <label class="form-label">
-                    Nombre
-                </label>
+            <h1 class="page-title">
 
-                <input
-                    type="text"
-                    name="nombre"
-                    class="form-control"
-                    value="{{ paciente.nombre }}"
-                >
+                Editar Paciente
 
-            </div>
+            </h1>
 
-            <div class="col-md-6 mb-3">
+            <p class="page-subtitle">
 
-                <label class="form-label">
-                    Apellido
-                </label>
+                Actualización completa de información clínica y administrativa
 
-                <input
-                    type="text"
-                    name="apellido"
-                    class="form-control"
-                    value="{{ paciente.apellido }}"
-                >
+            </p>
 
-            </div>
+        </div>
 
-            <div class="col-md-6 mb-3">
+        <a href="/pacientes" class="btn btn-outline-secondary">
 
-                <label class="form-label">
-                    Cédula
-                </label>
+            <i class="bi bi-arrow-left"></i>
 
-                <input
-                    type="text"
-                    name="cedula"
-                    class="form-control"
-                    value="{{ paciente.cedula }}"
-                >
+            Volver
 
-            </div>
+        </a>
 
-            <div class="col-md-6 mb-3">
+    </div>
 
-                <label class="form-label">
-                    Teléfono
-                </label>
 
-                <input
-                    type="text"
-                    name="telefono"
-                    class="form-control"
-                    value="{{ paciente.telefono }}"
-                >
 
-            </div>
+    <!-- FORMULARIO -->
 
-            <div class="col-md-6 mb-3">
+    <div class="card border-0 shadow-sm overflow-hidden">
 
-                <label class="form-label">
-                    Dirección
-                </label>
+        <div class="card-body p-0">
 
-                <input
-                    type="text"
-                    name="direccion"
-                    class="form-control"
-                    value="{{ paciente.direccion }}"
-                >
+            <div class="row g-0">
 
-            </div>
 
-            <div class="col-md-6 mb-3">
+                <!-- PANEL IZQUIERDO -->
 
-                <label class="form-label">
-                    Aseguradora
-                </label>
+                <div class="col-lg-4">
 
-                <input
-                    type="text"
-                    name="aseguradora"
-                    class="form-control"
-                    value="{{ paciente.aseguradora }}"
-                >
+                    <div class="h-100 p-5 border-end bg-light">
+
+
+                        <div class="mb-4">
+
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white shadow"
+                                style="width:85px;height:85px;">
+
+                                <i class="bi bi-person-vcard-fill fs-2"></i>
+
+                            </div>
+
+                        </div>
+
+
+                        <h3 class="fw-bold mb-3">
+
+                            Perfil Clínico
+
+                        </h3>
+
+                        <p class="text-muted mb-5">
+
+                            Modifique la información médica,
+                            administrativa y de contacto del paciente.
+
+                        </p>
+
+
+
+                        <div class="d-flex gap-3 mb-4">
+
+                            <i class="bi bi-shield-check text-success fs-4"></i>
+
+                            <div>
+
+                                <strong>
+
+                                    Datos Seguros
+
+                                </strong>
+
+                                <p class="small text-muted mb-0">
+
+                                    Información protegida y validada.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="d-flex gap-3 mb-4">
+
+                            <i class="bi bi-heart-pulse-fill text-primary fs-4"></i>
+
+                            <div>
+
+                                <strong>
+
+                                    Historial Clínico
+
+                                </strong>
+
+                                <p class="small text-muted mb-0">
+
+                                    Integración con citas e historias clínicas.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="d-flex gap-3">
+
+                            <i class="bi bi-building-fill text-warning fs-4"></i>
+
+                            <div>
+
+                                <strong>
+
+                                    EPS y Afiliación
+
+                                </strong>
+
+                                <p class="small text-muted mb-0">
+
+                                    Gestión compatible con sistema colombiano.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FORM -->
+
+                <div class="col-lg-8">
+
+                    <div class="p-5">
+
+                        <form method="POST">
+
+
+                            <!-- DATOS PERSONALES -->
+
+                            <h4 class="fw-bold mb-4">
+
+                                Datos Personales
+
+                            </h4>
+
+
+                            <div class="row">
+
+
+                                <!-- TIPO DOCUMENTO -->
+
+                                <div class="col-md-4 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Tipo Documento
+
+                                    </label>
+
+                                    <select name="tipo_documento" class="form-select form-control-custom" required>
+
+                                        <option value="CC" {% if paciente.tipo_documento=='CC' %} selected {% endif %}>
+                                            CC
+                                        </option>
+
+                                        <option value="TI" {% if paciente.tipo_documento=='TI' %} selected {% endif %}>
+                                            TI
+                                        </option>
+
+                                        <option value="CE" {% if paciente.tipo_documento=='CE' %} selected {% endif %}>
+                                            CE
+                                        </option>
+
+                                        <option value="PASAPORTE" {% if paciente.tipo_documento=='PASAPORTE' %} selected
+                                            {% endif %}>
+                                            PASAPORTE
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+
+                                <!-- DOCUMENTO -->
+
+                                <div class="col-md-8 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Número Documento
+
+                                    </label>
+
+                                    <input type="text" name="cedula" class="form-control form-control-custom"
+                                        value="{{ paciente.cedula }}" required>
+
+                                </div>
+
+
+
+                                <!-- NOMBRE -->
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Nombre
+
+                                    </label>
+
+                                    <input type="text" name="nombre" class="form-control form-control-custom"
+                                        value="{{ paciente.nombre }}" required>
+
+                                </div>
+
+
+
+                                <!-- APELLIDO -->
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Apellido
+
+                                    </label>
+
+                                    <input type="text" name="apellido" class="form-control form-control-custom"
+                                        value="{{ paciente.apellido }}" required>
+
+                                </div>
+
+
+
+                                <!-- FECHA NACIMIENTO -->
+
+                                <div class="col-md-4 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Fecha Nacimiento
+
+                                    </label>
+
+                                    <input type="date" name="fecha_nacimiento" class="form-control form-control-custom"
+                                        value="{{ paciente.fecha_nacimiento }}">
+
+                                </div>
+
+
+
+                                <!-- GENERO -->
+
+                                <div class="col-md-4 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Género
+
+                                    </label>
+
+                                    <select name="genero" class="form-select form-control-custom">
+
+                                        <option value="Masculino" {% if paciente.genero=='Masculino' %} selected {%
+                                            endif %}>
+                                            Masculino
+                                        </option>
+
+                                        <option value="Femenino" {% if paciente.genero=='Femenino' %} selected {% endif
+                                            %}>
+                                            Femenino
+                                        </option>
+
+                                        <option value="Otro" {% if paciente.genero=='Otro' %} selected {% endif %}>
+                                            Otro
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+
+                                <!-- TIPO SANGRE -->
+
+                                <div class="col-md-4 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Tipo Sangre
+
+                                    </label>
+
+                                    <select name="tipo_sangre" class="form-select form-control-custom">
+
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- CONTACTO -->
+
+                            <h4 class="fw-bold mt-4 mb-4">
+
+                                Información de Contacto
+
+                            </h4>
+
+
+                            <div class="row">
+
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Teléfono
+
+                                    </label>
+
+                                    <input type="text" name="telefono" class="form-control form-control-custom"
+                                        value="{{ paciente.telefono }}">
+
+                                </div>
+
+
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Correo
+
+                                    </label>
+
+                                    <input type="email" name="correo" class="form-control form-control-custom"
+                                        value="{{ paciente.correo }}">
+
+                                </div>
+
+
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Ciudad
+
+                                    </label>
+
+                                    <input type="text" name="ciudad" class="form-control form-control-custom"
+                                        value="{{ paciente.ciudad }}">
+
+                                </div>
+
+
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Departamento
+
+                                    </label>
+
+                                    <input type="text" name="departamento" class="form-control form-control-custom"
+                                        value="{{ paciente.departamento }}">
+
+                                </div>
+
+
+
+                                <div class="col-md-12 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Dirección
+
+                                    </label>
+
+                                    <input type="text" name="direccion" class="form-control form-control-custom"
+                                        value="{{ paciente.direccion }}">
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- EPS -->
+
+                            <h4 class="fw-bold mt-4 mb-4">
+
+                                Información EPS
+
+                            </h4>
+
+
+                            <div class="row">
+
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        EPS
+
+                                    </label>
+
+                                    <input type="text" name="eps" class="form-control form-control-custom"
+                                        value="{{ paciente.eps }}">
+
+                                </div>
+
+
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Tipo Afiliación
+
+                                    </label>
+
+                                    <select name="tipo_afiliacion" class="form-select form-control-custom">
+
+                                        <option value="Contributivo">
+                                            Contributivo
+                                        </option>
+
+                                        <option value="Subsidiado">
+                                            Subsidiado
+                                        </option>
+
+                                        <option value="Particular">
+                                            Particular
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- EMERGENCIA -->
+
+                            <h4 class="fw-bold mt-4 mb-4">
+
+                                Contacto Emergencia
+
+                            </h4>
+
+
+                            <div class="row">
+
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Contacto Emergencia
+
+                                    </label>
+
+                                    <input type="text" name="contacto_emergencia"
+                                        class="form-control form-control-custom"
+                                        value="{{ paciente.contacto_emergencia }}">
+
+                                </div>
+
+
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Teléfono Emergencia
+
+                                    </label>
+
+                                    <input type="text" name="telefono_emergencia"
+                                        class="form-control form-control-custom"
+                                        value="{{ paciente.telefono_emergencia }}">
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- INFORMACION MEDICA -->
+
+                            <h4 class="fw-bold mt-4 mb-4">
+
+                                Información Médica
+
+                            </h4>
+
+
+                            <div class="row">
+
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Alergias
+
+                                    </label>
+
+                                    <textarea name="alergias" rows="4"
+                                        class="form-control form-control-custom">{{ paciente.alergias }}</textarea>
+
+                                </div>
+
+
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Antecedentes
+
+                                    </label>
+
+                                    <textarea name="antecedentes" rows="4"
+                                        class="form-control form-control-custom">{{ paciente.antecedentes }}</textarea>
+
+                                </div>
+
+                            </div>
+
+                            <!-- ESTADO -->
+
+                            <h4 class="fw-bold mt-4 mb-4">
+
+                                Estado del Paciente
+
+                            </h4>
+
+                            <div class="row">
+
+                                <div class="col-md-6 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Estado
+
+                                    </label>
+
+                                    <select name="estado" class="form-select form-control-custom" required>
+
+                                        <option value="Activo" {% if paciente.estado=='Activo' %} selected {% endif %}>
+                                            Activo
+                                        </option>
+
+                                        <option value="Inactivo" {% if paciente.estado=='Inactivo' %} selected {% endif
+                                            %}>
+                                            Inactivo
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- BOTONES -->
+
+                            <div class="d-flex justify-content-end gap-3 mt-5">
+
+                                <a href="/pacientes" class="btn btn-light btn-lg px-4">
+
+                                    Cancelar
+
+                                </a>
+
+                                <button type="submit" class="btn btn-primary btn-lg px-5">
+
+                                    <i class="bi bi-floppy-fill"></i>
+
+                                    Actualizar Paciente
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
-        <button class="btn btn-success">
-            Actualizar
-        </button>
-
-        <a href="/pacientes" class="btn btn-secondary">
-            Volver
-        </a>
-
-    </form>
+    </div>
 
 </div>
 

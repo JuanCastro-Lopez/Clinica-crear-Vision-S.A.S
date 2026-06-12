@@ -11,15 +11,21 @@ def obtener_historias_por_paciente(
 
     conn = get_db_connection()
 
-    historias = conn.execute('''
-        SELECT * FROM historias_clinicas
+    historias = conn.execute(
+
+        '''
+        SELECT *
+
+        FROM historias_clinicas
 
         WHERE paciente_id = ?
 
-        ORDER BY id DESC
-    ''', (
-        paciente_id,
-    )).fetchall()
+        ORDER BY fecha DESC
+        ''',
+
+        (paciente_id,)
+
+    ).fetchall()
 
     conn.close()
 
@@ -31,33 +37,87 @@ def obtener_historias_por_paciente(
 # =========================
 
 def crear_historia(
+
     paciente_id,
+
+    motivo_consulta,
+    enfermedad_actual,
+
     diagnostico,
     tratamiento,
     observaciones,
+
+    peso,
+    altura,
+    temperatura,
+
+    presion_arterial,
+    frecuencia_cardiaca,
+
     fecha
+
 ):
 
     conn = get_db_connection()
 
-    conn.execute('''
-        INSERT INTO historias_clinicas
-        (
+    conn.execute(
+
+        '''
+        INSERT INTO historias_clinicas (
+
             paciente_id,
+
+            motivo_consulta,
+            enfermedad_actual,
+
             diagnostico,
             tratamiento,
             observaciones,
+
+            peso,
+            altura,
+            temperatura,
+
+            presion_arterial,
+            frecuencia_cardiaca,
+
             fecha
+
         )
 
-        VALUES (?, ?, ?, ?, ?)
-    ''', (
-        paciente_id,
-        diagnostico,
-        tratamiento,
-        observaciones,
-        fecha
-    ))
+        VALUES (
+
+            ?, ?, ?, ?, ?, ?,
+            ?, ?, ?, ?, ?, ?
+
+        )
+        ''',
+
+        (
+
+            paciente_id,
+
+            motivo_consulta,
+            enfermedad_actual,
+
+            diagnostico,
+            tratamiento,
+            observaciones,
+
+            peso,
+            altura,
+            temperatura,
+
+            presion_arterial,
+            frecuencia_cardiaca,
+
+            fecha
+
+        )
+
+    )
 
     conn.commit()
+
     conn.close()
+

@@ -6,120 +6,733 @@ Editar Cita
 
 {% block content %}
 
-<div class="card shadow border-0 p-4">
+<div class="d-flex justify-content-between align-items-center mb-4">
 
-    <h2 class="mb-4">
-        Editar Cita Médica
-    </h2>
+    <div>
 
-    <form method="POST">
+        <h1 class="page-title">
+            Editar Cita Médica
+        </h1>
 
-        <div class="mb-3">
+        <p class="page-subtitle">
+            Actualización clínica y gestión médica empresarial
+        </p>
 
-            <label class="form-label">
-                Paciente
-            </label>
+    </div>
 
-            <select name="paciente_id" class="form-select">
+    <a href="/citas" class="btn btn-outline-secondary">
 
-                {% for paciente in pacientes %}
+        <i class="bi bi-arrow-left"></i>
 
-                <option value="{{ paciente.id }}"
-                    {% if paciente.id == cita.paciente_id %}
-                    selected
-                    {% endif %}
-                >
-                    {{ paciente.nombre }} {{ paciente.apellido }}
-                </option>
+        Volver
 
-                {% endfor %}
-
-            </select>
-
-        </div>
-
-        <div class="mb-3">
-
-            <label class="form-label">
-                Médico
-            </label>
-
-            <select name="medico_id" class="form-select">
-
-                {% for medico in medicos %}
-
-                <option value="{{ medico.id }}"
-                    {% if medico.id == cita.medico_id %}
-                    selected
-                    {% endif %}
-                >
-                    {{ medico.nombre }}
-                </option>
-
-                {% endfor %}
-
-            </select>
-
-        </div>
-
-        <div class="mb-3">
-
-            <label class="form-label">
-                Fecha
-            </label>
-
-            <input
-                type="date"
-                name="fecha"
-                class="form-control"
-                value="{{ cita.fecha }}"
-            >
-
-        </div>
-
-        <div class="mb-3">
-
-            <label class="form-label">
-                Hora
-            </label>
-
-            <input
-                type="time"
-                name="hora"
-                class="form-control"
-                value="{{ cita.hora }}"
-            >
-
-        </div>
-
-        <div class="mb-3">
-
-            <label class="form-label">
-                Estado
-            </label>
-
-            <select name="estado" class="form-select">
-
-                <option>Programada</option>
-                <option>En consulta</option>
-                <option>Atendida</option>
-                <option>Cancelada</option>
-                <option>Facturada</option>
-
-            </select>
-
-        </div>
-
-        <button class="btn btn-success">
-            Actualizar
-        </button>
-
-        <a href="/citas" class="btn btn-secondary">
-            Volver
-        </a>
-
-    </form>
+    </a>
 
 </div>
+
+
+<div class="card border-0 shadow-sm overflow-hidden">
+
+    <div class="card-body p-0">
+
+        <div class="row g-0">
+
+
+            <!-- PANEL -->
+
+            <div class="col-lg-4">
+
+                <div class="h-100 p-5 border-end bg-light">
+
+                    <div class="mb-4">
+
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning text-white shadow"
+                            style="width:80px;height:80px;">
+
+                            <i class="bi bi-pencil-square fs-1"></i>
+
+                        </div>
+
+                    </div>
+
+                    <h3 class="fw-bold mb-3">
+
+                        Actualización Clínica
+
+                    </h3>
+
+                    <p class="text-muted mb-5">
+
+                        Edición profesional de citas médicas y control hospitalario.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <div class="col-lg-8">
+
+                <div class="p-5">
+
+                    <form method="POST">
+
+                        <div class="row">
+
+
+                            <!-- CEDULA -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Cédula Paciente
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-credit-card-2-front-fill"></i>
+
+                                    </span>
+
+                                    <input
+                                        type="text"
+                                        id="cedula"
+                                        class="form-control form-control-custom"
+                                        value="{{ cita.cedula }}"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PACIENTE -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Paciente
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-person-fill"></i>
+
+                                    </span>
+
+                                    <input
+                                        type="text"
+                                        id="pacienteNombre"
+                                        class="form-control form-control-custom"
+                                        readonly
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        id="pacienteSelect"
+                                        name="paciente_id"
+                                        value="{{ cita.paciente_id }}"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- EPS -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    EPS
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="eps"
+                                    class="form-control form-control-custom"
+                                    readonly
+                                >
+
+                            </div>
+
+
+                            <!-- ESPECIALIDAD -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Especialidad
+
+                                </label>
+
+                                <select
+                                    id="especialidad"
+                                    name="especialidad"
+                                    class="form-select form-control-custom"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Seleccione especialidad
+                                    </option>
+
+                                    <option value="Medicina General"
+                                        {% if cita.especialidad == 'Medicina General' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Medicina General
+                                    </option>
+
+                                    <option value="Optometría"
+                                        {% if cita.especialidad == 'Optometría' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Optometría
+                                    </option>
+
+                                    <option value="Pediatría"
+                                        {% if cita.especialidad == 'Pediatría' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Pediatría
+                                    </option>
+
+                                    <option value="Cardiología"
+                                        {% if cita.especialidad == 'Cardiología' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Cardiología
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- MEDICO -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Médico
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-heart-pulse-fill"></i>
+
+                                    </span>
+
+                                    <select
+                                        id="medicoSelect"
+                                        name="medico_id"
+                                        class="form-select form-control-custom"
+                                        required
+                                    >
+
+                                        <option value="">
+                                            Seleccione médico
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TIPO CITA -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Tipo Cita
+
+                                </label>
+
+                                <select
+                                    name="tipo_cita"
+                                    class="form-select form-control-custom"
+                                    required
+                                >
+
+                                    <option value="Primera vez"
+                                        {% if cita.tipo_cita == 'Primera vez' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Primera vez
+                                    </option>
+
+                                    <option value="Control"
+                                        {% if cita.tipo_cita == 'Control' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Control
+                                    </option>
+
+                                    <option value="Urgencia"
+                                        {% if cita.tipo_cita == 'Urgencia' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Urgencia
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- PRIORIDAD -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Prioridad
+
+                                </label>
+
+                                <select
+                                    name="prioridad"
+                                    class="form-select form-control-custom"
+                                    required
+                                >
+
+                                    <option value="Normal"
+                                        {% if cita.prioridad == 'Normal' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Normal
+                                    </option>
+
+                                    <option value="Prioritaria"
+                                        {% if cita.prioridad == 'Prioritaria' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Prioritaria
+                                    </option>
+
+                                    <option value="Urgente"
+                                        {% if cita.prioridad == 'Urgente' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Urgente
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- FECHA -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Fecha
+
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="fecha"
+                                    name="fecha"
+                                    class="form-control form-control-custom"
+                                    value="{{ cita.fecha }}"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- HORA -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Hora
+
+                                </label>
+
+                                <input
+                                    type="time"
+                                    id="hora"
+                                    name="hora"
+                                    class="form-control form-control-custom"
+                                    value="{{ cita.hora }}"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- CONSULTORIO -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Consultorio
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="consultorio"
+                                    class="form-control form-control-custom"
+                                    value="{{ cita.consultorio }}"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- ESTADO -->
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Estado
+
+                                </label>
+
+                                <select
+                                    name="estado"
+                                    class="form-select form-control-custom"
+                                    required
+                                >
+
+                                    <option value="Programada"
+                                        {% if cita.estado == 'Programada' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Programada
+                                    </option>
+
+                                    <option value="En consulta"
+                                        {% if cita.estado == 'En consulta' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        En consulta
+                                    </option>
+
+                                    <option value="Atendida"
+                                        {% if cita.estado == 'Atendida' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Atendida
+                                    </option>
+
+                                    <option value="Cancelada"
+                                        {% if cita.estado == 'Cancelada' %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Cancelada
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- MOTIVO -->
+
+                            <div class="col-md-12 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Motivo Consulta
+
+                                </label>
+
+                                <textarea
+                                    name="motivo_consulta"
+                                    rows="4"
+                                    class="form-control form-control-custom"
+                                    required
+                                >{{ cita.motivo_consulta }}</textarea>
+
+                            </div>
+
+
+                            <!-- OBSERVACIONES -->
+
+                            <div class="col-md-12 mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Observaciones
+
+                                </label>
+
+                                <textarea
+                                    name="observaciones"
+                                    rows="3"
+                                    class="form-control form-control-custom"
+                                >{{ cita.observaciones }}</textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="d-flex justify-content-end gap-3 mt-4">
+
+                            <a href="/citas" class="btn btn-light btn-lg px-4">
+
+                                Cancelar
+
+                            </a>
+
+                            <button type="submit" class="btn btn-warning btn-lg px-5 text-white">
+
+                                <i class="bi bi-check-circle-fill"></i>
+
+                                Actualizar Cita
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const pacientes = JSON.parse(
+        '{{ pacientes | tojson | safe }}'
+    )
+
+    const medicos = JSON.parse(
+        '{{ medicos | tojson | safe }}'
+    )
+
+    const cedulaInput =
+        document.getElementById('cedula')
+
+    const pacienteInput =
+        document.getElementById('pacienteNombre')
+
+    const pacienteHidden =
+        document.getElementById('pacienteSelect')
+
+    const epsInput =
+        document.getElementById('eps')
+
+    const especialidadSelect =
+        document.getElementById('especialidad')
+
+    const medicoSelect =
+        document.getElementById('medicoSelect')
+
+    const fechaInput =
+        document.getElementById('fecha')
+
+    const horaInput =
+        document.getElementById('hora')
+
+
+    // =========================
+    // CARGAR PACIENTE ACTUAL
+    // =========================
+
+    const pacienteActual =
+        pacientes.find(
+            p => p.id == pacienteHidden.value
+        )
+
+    if (pacienteActual) {
+
+        cedulaInput.value =
+            pacienteActual.cedula
+
+        pacienteInput.value =
+            pacienteActual.nombre + ' ' +
+            pacienteActual.apellido
+
+        epsInput.value =
+            pacienteActual.eps
+
+    }
+
+
+    // =========================
+    // AUTOCOMPLETAR PACIENTE
+    // =========================
+
+    cedulaInput.addEventListener('input', function () {
+
+        const paciente =
+            pacientes.find(
+                p => String(p.cedula) === this.value
+            )
+
+        if (paciente) {
+
+            pacienteInput.value =
+                paciente.nombre + ' ' +
+                paciente.apellido
+
+            pacienteHidden.value =
+                paciente.id
+
+            epsInput.value =
+                paciente.eps
+
+        }
+
+    })
+
+
+    // =========================
+    // FILTRAR MEDICOS
+    // =========================
+
+    function cargarMedicos() {
+
+        medicoSelect.innerHTML = ''
+
+        const especialidad =
+            especialidadSelect.value
+
+        const filtrados =
+            medicos.filter(
+                medico =>
+                    medico.especialidad === especialidad
+            )
+
+        filtrados.forEach(medico => {
+
+            const option =
+                document.createElement('option')
+
+            option.value =
+                medico.id
+
+            option.textContent =
+                medico.nombre + ' ' +
+                medico.apellido
+
+            if (
+                medico.id == '{{ cita.medico_id }}'
+            ) {
+
+                option.selected = true
+
+            }
+
+            medicoSelect.appendChild(option)
+
+        })
+
+    }
+
+    cargarMedicos()
+
+    especialidadSelect.addEventListener(
+        'change',
+        cargarMedicos
+    )
+
+
+    // =========================
+    // VALIDACIONES
+    // =========================
+
+    const hoy =
+        new Date().toISOString().split('T')[0]
+
+    fechaInput.min = hoy
+
+
+    fechaInput.addEventListener('change', function () {
+
+        const fecha =
+            new Date(this.value)
+
+        const dia =
+            fecha.getDay()
+
+        if (dia === 0) {
+
+            alert(
+                'No se permiten citas los domingos.'
+            )
+
+            this.value = ''
+
+        }
+
+    })
+
+
+    horaInput.addEventListener('change', function () {
+
+        if (
+            this.value < '07:00' ||
+            this.value > '18:00'
+        ) {
+
+            alert(
+                'Horario permitido de 7:00 AM a 6:00 PM'
+            )
+
+            this.value = ''
+
+        }
+
+    })
+
+</script>
 
 {% endblock %}

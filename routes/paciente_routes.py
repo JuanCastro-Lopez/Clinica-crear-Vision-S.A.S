@@ -52,6 +52,7 @@ def crear_paciente():
 
     if request.method == 'POST':
 
+
         # =========================
         # VALIDAR NOMBRE
         # =========================
@@ -67,7 +68,7 @@ def crear_paciente():
 
 
         # =========================
-        # VALIDAR CÉDULA ÚNICA
+        # VALIDAR CÉDULA
         # =========================
 
         cedula_existente = validar_cedula(
@@ -89,12 +90,26 @@ def crear_paciente():
         # =========================
 
         guardar_paciente(
+
             request.form['nombre'],
             request.form['apellido'],
+            request.form['tipo_documento'],
             request.form['cedula'],
+            request.form['fecha_nacimiento'],
+            request.form['genero'],
+            request.form['tipo_sangre'],
             request.form['telefono'],
+            request.form['correo'],
             request.form['direccion'],
-            request.form['aseguradora']
+            request.form['ciudad'],
+            request.form['departamento'],
+            request.form['eps'],
+            request.form['tipo_afiliacion'],
+            request.form['contacto_emergencia'],
+            request.form['telefono_emergencia'],
+            request.form['alergias'],
+            request.form['antecedentes']
+
         )
 
         flash(
@@ -126,13 +141,29 @@ def editar_paciente(id):
     if request.method == 'POST':
 
         actualizar_paciente(
+
             id,
+
             request.form['nombre'],
             request.form['apellido'],
+            request.form['tipo_documento'],
             request.form['cedula'],
+            request.form['fecha_nacimiento'],
+            request.form['genero'],
+            request.form['tipo_sangre'],
             request.form['telefono'],
+            request.form['correo'],
             request.form['direccion'],
-            request.form['aseguradora']
+            request.form['ciudad'],
+            request.form['departamento'],
+            request.form['eps'],
+            request.form['tipo_afiliacion'],
+            request.form['contacto_emergencia'],
+            request.form['telefono_emergencia'],
+            request.form['alergias'],
+            request.form['antecedentes'],
+            request.form['estado']
+
         )
 
         flash(
@@ -160,12 +191,14 @@ def perfil_paciente(id):
     datos = obtener_paciente_completo(id)
 
     return render_template(
+
         'pacientes/perfil_paciente.html',
 
         paciente=datos['paciente'],
         citas=datos['citas'],
         facturas=datos['facturas'],
         historias=datos['historias']
+
     )
 
 
@@ -189,11 +222,13 @@ def guardar_historia(paciente_id):
     fecha = request.form['fecha']
 
     crear_historia_clinica(
+
         paciente_id,
         diagnostico,
         tratamiento,
         observaciones,
         fecha
+
     )
 
     flash(

@@ -14,7 +14,6 @@ from services.historia_service import (
     crear_historia
 )
 
-
 historia_bp = Blueprint(
     'historias',
     __name__
@@ -43,11 +42,24 @@ def historia_clinica(paciente_id):
     if request.method == 'POST':
 
         crear_historia(
+
             paciente_id,
+
+            request.form['motivo_consulta'],
+            request.form['enfermedad_actual'],
+
             request.form['diagnostico'],
             request.form['tratamiento'],
             request.form['observaciones'],
+
+            request.form['peso'],
+            request.form['altura'],
+            request.form['temperatura'],
+            request.form['presion_arterial'],
+            request.form['frecuencia_cardiaca'],
+
             request.form['fecha']
+
         )
 
         return redirect(
@@ -55,7 +67,11 @@ def historia_clinica(paciente_id):
         )
 
     return render_template(
+
         'pacientes/historia_clinica.html',
+
         paciente=paciente,
         historias=historias
+
     )
+

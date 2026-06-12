@@ -8,91 +8,566 @@ Perfil Paciente
 
 <div class="container-fluid">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
 
-        <h2>
-            Perfil del Paciente
-        </h2>
+    <!-- HEADER -->
 
-        <a href="/pacientes" class="btn btn-secondary">
-            Volver
-        </a>
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+
+        <div>
+
+            <h1 class="page-title">
+
+                Perfil del Paciente
+
+            </h1>
+
+            <p class="page-subtitle">
+
+                Información clínica completa del paciente
+
+            </p>
+
+        </div>
+
+
+        <div class="d-flex gap-2">
+
+            <a
+                href="/editar_paciente/{{ paciente.id }}"
+                class="btn btn-warning"
+            >
+
+                <i class="bi bi-pencil-fill"></i>
+
+                Editar
+
+            </a>
+
+
+            <a
+                href="/pacientes"
+                class="btn btn-outline-secondary"
+            >
+
+                <i class="bi bi-arrow-left"></i>
+
+                Volver
+
+            </a>
+
+        </div>
 
     </div>
 
 
-    <!-- DATOS PACIENTE -->
 
-    <div class="card shadow border-0 mb-4">
+    <!-- PERFIL -->
 
-        <div class="card-header bg-dark text-white">
+    <div class="card border-0 shadow-sm mb-4">
 
-            Información General
+        <div class="card-body p-4">
+
+
+            <div class="row align-items-center">
+
+
+                <!-- AVATAR -->
+
+                <div class="col-lg-2 text-center mb-4 mb-lg-0">
+
+                    <div
+                        class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center shadow"
+                        style="width:120px;height:120px;"
+                    >
+
+                        <i class="bi bi-person-fill fs-1"></i>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DATOS -->
+
+                <div class="col-lg-10">
+
+                    <div class="row">
+
+
+                        <!-- NOMBRE -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <small class="text-muted">
+
+                                Paciente
+
+                            </small>
+
+                            <h3 class="fw-bold mb-0">
+
+                                {{ paciente.nombre }}
+                                {{ paciente.apellido }}
+
+                            </h3>
+
+                        </div>
+
+
+                        <!-- DOCUMENTO -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <small class="text-muted">
+
+                                Documento
+
+                            </small>
+
+                            <h6 class="mb-0">
+
+                                {{ paciente.tipo_documento }}
+                                -
+                                {{ paciente.cedula }}
+
+                            </h6>
+
+                        </div>
+
+
+                        <!-- ESTADO -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <small class="text-muted">
+
+                                Estado
+
+                            </small>
+
+                            <br>
+
+                            {% if paciente.estado == 'Activo' %}
+
+                                <span class="badge bg-success">
+
+                                    Activo
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+
+                                    Inactivo
+
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- FECHA NACIMIENTO -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <small class="text-muted">
+
+                                Fecha Nacimiento
+
+                            </small>
+
+                            <h6 class="mb-0">
+
+                                {{ paciente.fecha_nacimiento }}
+
+                            </h6>
+
+                        </div>
+
+
+                        <!-- GENERO -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <small class="text-muted">
+
+                                Género
+
+                            </small>
+
+                            <h6 class="mb-0">
+
+                                {{ paciente.genero }}
+
+                            </h6>
+
+                        </div>
+
+
+                        <!-- TIPO SANGRE -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <small class="text-muted">
+
+                                Tipo Sangre
+
+                            </small>
+
+                            <h6 class="mb-0 text-danger fw-bold">
+
+                                {{ paciente.tipo_sangre }}
+
+                            </h6>
+
+                        </div>
+
+
+                        <!-- TELEFONO -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <small class="text-muted">
+
+                                Teléfono
+
+                            </small>
+
+                            <h6 class="mb-0">
+
+                                {{ paciente.telefono }}
+
+                            </h6>
+
+                        </div>
+
+
+                        <!-- CORREO -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <small class="text-muted">
+
+                                Correo
+
+                            </small>
+
+                            <h6 class="mb-0">
+
+                                {{ paciente.correo }}
+
+                            </h6>
+
+                        </div>
+
+
+                        <!-- EPS -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <small class="text-muted">
+
+                                EPS
+
+                            </small>
+
+                            <h6 class="mb-0 text-primary fw-semibold">
+
+                                {{ paciente.eps }}
+
+                            </h6>
+
+                        </div>
+
+
+                        <!-- AFILIACION -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <small class="text-muted">
+
+                                Tipo Afiliación
+
+                            </small>
+
+                            <h6 class="mb-0">
+
+                                {{ paciente.tipo_afiliacion }}
+
+                            </h6>
+
+                        </div>
+
+
+                        <!-- CIUDAD -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <small class="text-muted">
+
+                                Ciudad
+
+                            </small>
+
+                            <h6 class="mb-0">
+
+                                {{ paciente.ciudad }}
+
+                            </h6>
+
+                        </div>
+
+
+                        <!-- DEPARTAMENTO -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <small class="text-muted">
+
+                                Departamento
+
+                            </small>
+
+                            <h6 class="mb-0">
+
+                                {{ paciente.departamento }}
+
+                            </h6>
+
+                        </div>
+
+
+                        <!-- DIRECCION -->
+
+                        <div class="col-md-8 mb-4">
+
+                            <small class="text-muted">
+
+                                Dirección
+
+                            </small>
+
+                            <h6 class="mb-0">
+
+                                {{ paciente.direccion }}
+
+                            </h6>
+
+                        </div>
+
+
+                        <!-- REGISTRO -->
+
+                        <div class="col-md-4 mb-2">
+
+                            <small class="text-muted">
+
+                                Fecha Registro
+
+                            </small>
+
+                            <h6 class="mb-0">
+
+                                {{ paciente.fecha_registro }}
+
+                            </h6>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
 
-        <div class="card-body">
+    </div>
+
+
+
+    <!-- ALERTAS MEDICAS -->
+
+    <div class="row mb-4">
+
+
+        <!-- ALERGIAS -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card border-0 shadow-sm h-100 border-start border-danger border-4">
+
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+
+                        <i class="bi bi-exclamation-triangle-fill text-danger fs-2"></i>
+
+                        <div>
+
+                            <h5 class="fw-bold mb-0">
+
+                                Alergias
+
+                            </h5>
+
+                            <small class="text-muted">
+
+                                Información médica importante
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    {% if paciente.alergias %}
+
+                        <p class="mb-0">
+
+                            {{ paciente.alergias }}
+
+                        </p>
+
+                    {% else %}
+
+                        <p class="text-muted mb-0">
+
+                            El paciente no registra alergias.
+
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ANTECEDENTES -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card border-0 shadow-sm h-100 border-start border-primary border-4">
+
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+
+                        <i class="bi bi-file-earmark-medical-fill text-primary fs-2"></i>
+
+                        <div>
+
+                            <h5 class="fw-bold mb-0">
+
+                                Antecedentes
+
+                            </h5>
+
+                            <small class="text-muted">
+
+                                Historial clínico
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    {% if paciente.antecedentes %}
+
+                        <p class="mb-0">
+
+                            {{ paciente.antecedentes }}
+
+                        </p>
+
+                    {% else %}
+
+                        <p class="text-muted mb-0">
+
+                            No existen antecedentes registrados.
+
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- CONTACTO EMERGENCIA -->
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+
+                <i class="bi bi-telephone-fill text-success fs-2"></i>
+
+                <div>
+
+                    <h4 class="fw-bold mb-0">
+
+                        Contacto de Emergencia
+
+                    </h4>
+
+                    <small class="text-muted">
+
+                        Información prioritaria
+
+                    </small>
+
+                </div>
+
+            </div>
+
 
             <div class="row">
 
-                <div class="col-md-6 mb-3">
+                <div class="col-md-6">
 
-                    <label class="form-label fw-bold">
-                        Nombre
-                    </label>
+                    <small class="text-muted">
 
-                    <p>
-                        {{ paciente.nombre }}
-                        {{ paciente.apellido }}
-                    </p>
+                        Contacto
 
-                </div>
+                    </small>
 
-                <div class="col-md-6 mb-3">
+                    <h6>
 
-                    <label class="form-label fw-bold">
-                        Cédula
-                    </label>
+                        {{ paciente.contacto_emergencia }}
 
-                    <p>
-                        {{ paciente.cedula }}
-                    </p>
+                    </h6>
 
                 </div>
 
-                <div class="col-md-6 mb-3">
 
-                    <label class="form-label fw-bold">
-                        Teléfono
-                    </label>
+                <div class="col-md-6">
 
-                    <p>
-                        {{ paciente.telefono }}
-                    </p>
+                    <small class="text-muted">
 
-                </div>
+                        Teléfono Emergencia
 
-                <div class="col-md-6 mb-3">
+                    </small>
 
-                    <label class="form-label fw-bold">
-                        Dirección
-                    </label>
+                    <h6>
 
-                    <p>
-                        {{ paciente.direccion }}
-                    </p>
+                        {{ paciente.telefono_emergencia }}
 
-                </div>
-
-                <div class="col-md-6 mb-3">
-
-                    <label class="form-label fw-bold">
-                        Aseguradora
-                    </label>
-
-                    <p>
-                        {{ paciente.aseguradora }}
-                    </p>
+                    </h6>
 
                 </div>
 
@@ -102,70 +577,330 @@ Perfil Paciente
 
     </div>
 
-
-    <!-- HISTORIAL CLÍNICO -->
-
-    <div class="card shadow border-0 mb-4">
-
-        <div class="card-header bg-primary text-white">
-
-            Historial Clínico
-
-        </div>
-
-        <div class="card-body">
-
-            <div class="alert alert-info">
-
-                Módulo de historial clínico en desarrollo.
-
-            </div>
-
-        </div>
-
-    </div>
 
 
     <!-- CITAS -->
 
-    <div class="card shadow border-0 mb-4">
+    <div class="card border-0 shadow-sm mb-4">
 
-        <div class="card-header bg-success text-white">
+        <div class="card-body p-4">
 
-            Citas Médicas
 
-        </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
 
-        <div class="card-body">
+                <div>
 
-            <div class="alert alert-light border">
+                    <h4 class="fw-bold mb-0">
 
-                Aquí aparecerán las citas del paciente.
+                        Citas Médicas
+
+                    </h4>
+
+                    <small class="text-muted">
+
+                        Historial clínico del paciente
+
+                    </small>
+
+                </div>
 
             </div>
+
+
+            {% if citas %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Fecha</th>
+
+                            <th>Hora</th>
+
+                            <th>Médico</th>
+
+                            <th>Estado</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for cita in citas %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ cita.fecha }}
+
+                            </td>
+
+                            <td>
+
+                                {{ cita.hora }}
+
+                            </td>
+
+                            <td>
+
+                                {{ cita.medico }}
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-primary">
+
+                                    {{ cita.estado }}
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="alert alert-light border">
+
+                    No existen citas registradas.
+
+                </div>
+
+            {% endif %}
 
         </div>
 
     </div>
 
 
+
     <!-- FACTURAS -->
 
-    <div class="card shadow border-0">
+    <div class="card border-0 shadow-sm mb-4">
 
-        <div class="card-header bg-warning">
+        <div class="card-body p-4">
 
-            Facturación
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+
+                    <h4 class="fw-bold mb-0">
+
+                        Facturación
+
+                    </h4>
+
+                    <small class="text-muted">
+
+                        Historial financiero
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            {% if facturas %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Fecha</th>
+
+                            <th>Total</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for factura in facturas %}
+
+                        <tr>
+
+                            <td>
+
+                                #{{ factura.id }}
+
+                            </td>
+
+                            <td>
+
+                                {{ factura.fecha }}
+
+                            </td>
+
+                            <td class="fw-bold text-success">
+
+                                $ {{ factura.total }}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="alert alert-light border">
+
+                    No existen facturas registradas.
+
+                </div>
+
+            {% endif %}
 
         </div>
 
-        <div class="card-body">
+    </div>
 
-            <div class="alert alert-light border">
 
-                Aquí aparecerán las facturas del paciente.
+
+    <!-- HISTORIAS CLINICAS -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+
+                    <h4 class="fw-bold mb-0">
+
+                        Evoluciones Clínicas
+
+                    </h4>
+
+                    <small class="text-muted">
+
+                        Seguimiento médico
+
+                    </small>
+
+                </div>
 
             </div>
+
+
+            {% if historias %}
+
+                {% for historia in historias %}
+
+                <div class="border rounded-4 p-4 mb-4 bg-light">
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <h5 class="fw-bold">
+
+                            Evolución Médica
+
+                        </h5>
+
+                        <span class="badge bg-secondary">
+
+                            {{ historia.fecha }}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <strong>
+
+                            Diagnóstico
+
+                        </strong>
+
+                        <p class="mb-0">
+
+                            {{ historia.diagnostico }}
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <strong>
+
+                            Tratamiento
+
+                        </strong>
+
+                        <p class="mb-0">
+
+                            {{ historia.tratamiento }}
+
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+
+                            Observaciones
+
+                        </strong>
+
+                        <p class="mb-0">
+
+                            {{ historia.observaciones }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="alert alert-light border">
+
+                    No existen historias clínicas registradas.
+
+                </div>
+
+            {% endif %}
 
         </div>
 

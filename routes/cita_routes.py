@@ -65,6 +65,18 @@ def crear_cita():
 
         medico_id = request.form['medico_id']
 
+        especialidad = request.form['especialidad']
+
+        tipo_cita = request.form['tipo_cita']
+
+        prioridad = request.form['prioridad']
+
+        consultorio = request.form['consultorio']
+
+        motivo_consulta = request.form['motivo_consulta']
+
+        observaciones = request.form['observaciones']
+
         fecha = request.form['fecha']
 
         hora = request.form['hora']
@@ -116,10 +128,23 @@ def crear_cita():
         # =========================
 
         resultado = guardar_cita(
+
             paciente_id,
             medico_id,
+
+            especialidad,
+
+            tipo_cita,
+            prioridad,
+
+            consultorio,
+
+            motivo_consulta,
+            observaciones,
+
             fecha,
             hora
+
         )
 
         if resultado:
@@ -135,10 +160,21 @@ def crear_cita():
 
 
     return render_template(
+
         'citas/agendar_cita.html',
-        pacientes=pacientes,
-        medicos=medicos,
+
+        pacientes=[
+            dict(paciente)
+            for paciente in pacientes
+        ],
+
+        medicos=[
+            dict(medico)
+            for medico in medicos
+        ],
+
         error=error
+
     )
 
 
@@ -164,6 +200,18 @@ def editar_cita(id):
         paciente_id = request.form['paciente_id']
 
         medico_id = request.form['medico_id']
+
+        especialidad = request.form['especialidad']
+
+        tipo_cita = request.form['tipo_cita']
+
+        prioridad = request.form['prioridad']
+
+        consultorio = request.form['consultorio']
+
+        motivo_consulta = request.form['motivo_consulta']
+
+        observaciones = request.form['observaciones']
 
         fecha = request.form['fecha']
 
@@ -219,12 +267,27 @@ def editar_cita(id):
         # =========================
 
         actualizar_cita(
+
             id,
+
             paciente_id,
             medico_id,
+
+            especialidad,
+
+            tipo_cita,
+            prioridad,
+
+            consultorio,
+
+            motivo_consulta,
+            observaciones,
+
             fecha,
             hora,
+
             estado
+
         )
 
         flash(
@@ -236,10 +299,21 @@ def editar_cita(id):
 
 
     return render_template(
+
         'citas/editar_cita.html',
-        cita=cita,
-        pacientes=pacientes,
-        medicos=medicos
+
+        cita=dict(cita),
+
+        pacientes=[
+            dict(paciente)
+            for paciente in pacientes
+        ],
+
+        medicos=[
+            dict(medico)
+            for medico in medicos
+        ]
+
     )
 
 
@@ -259,4 +333,3 @@ def cancelar(id):
     )
 
     return redirect('/citas')
-

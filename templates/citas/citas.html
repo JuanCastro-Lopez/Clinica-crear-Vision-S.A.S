@@ -6,81 +6,452 @@ Citas Médicas
 
 {% block content %}
 
+
+<!-- HEADER -->
+
 <div class="d-flex justify-content-between align-items-center mb-4">
 
-    <h2>
-        Gestión de Citas
-    </h2>
+    <div>
 
-    <a href="/crear_cita" class="btn btn-primary">
+        <h1 class="page-title">
+            Gestión de Citas
+        </h1>
+
+        <p class="page-subtitle">
+
+            Administración clínica y programación médica empresarial
+
+        </p>
+
+    </div>
+
+    <a
+        href="/crear_cita"
+        class="btn btn-primary btn-lg"
+    >
+
+        <i class="bi bi-plus-circle-fill"></i>
+
         Nueva Cita
+
     </a>
 
 </div>
 
-<div class="card shadow border-0">
 
-    <div class="card-body">
+<!-- KPIs -->
 
-        <table class="table table-bordered table-hover">
+<div class="row mb-4">
 
-            <thead class="table-dark">
 
-                <tr>
-                    <th>ID</th>
-                    <th>Paciente</th>
-                    <th>Médico</th>
-                    <th>Fecha</th>
-                    <th>Hora</th>
-                    <th>Estado</th>
-                    <th>Acciones</th>
-                </tr>
+    <!-- TOTAL -->
 
-            </thead>
+    <div class="col-md-3 mb-3">
 
-            <tbody>
+        <div class="card h-100 border-0 shadow-sm">
 
-                {% for cita in citas %}
+            <div class="card-body">
 
-                <tr>
+                <p class="text-muted mb-2">
 
-                    <td>{{ cita.id }}</td>
+                    Total Citas
 
-                    <td>
-                        {{ cita.paciente_nombre }}
-                        {{ cita.paciente_apellido }}
-                    </td>
+                </p>
 
-                    <td>{{ cita.medico_nombre }}</td>
+                <h2 class="fw-bold">
 
-                    <td>{{ cita.fecha }}</td>
+                    {{ citas|length }}
 
-                    <td>{{ cita.hora }}</td>
+                </h2>
 
-                    <td>{{ cita.estado }}</td>
-                    <td>
+            </div>
 
-                        <a href="/editar_cita/{{ cita.id }}" class="btn btn-warning btn-sm">
+        </div>
 
-                            Editar
+    </div>
 
-                        </a>
 
-                        <a href="/cancelar_cita/{{ cita.id }}" class="btn btn-danger btn-sm">
+    <!-- PROGRAMADAS -->
 
-                            Cancelar
+    <div class="col-md-3 mb-3">
 
-                        </a>
+        <div class="card h-100 border-0 shadow-sm">
 
-                    </td>
+            <div class="card-body">
 
-                </tr>
+                <p class="text-muted mb-2">
 
-                {% endfor %}
+                    Programadas
 
-            </tbody>
+                </p>
 
-        </table>
+                <h2 class="fw-bold text-primary">
+
+                    {{ citas
+                    | selectattr('estado', 'equalto', 'Programada')
+                    | list
+                    | length }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ATENDIDAS -->
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card h-100 border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-2">
+
+                    Atendidas
+
+                </p>
+
+                <h2 class="fw-bold text-success">
+
+                    {{ citas
+                    | selectattr('estado', 'equalto', 'Atendida')
+                    | list
+                    | length }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CANCELADAS -->
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card h-100 border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-2">
+
+                    Canceladas
+
+                </p>
+
+                <h2 class="fw-bold text-danger">
+
+                    {{ citas
+                    | selectattr('estado', 'equalto', 'Cancelada')
+                    | list
+                    | length }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TABLA -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body p-4">
+
+
+        <!-- HEADER TABLA -->
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h4 class="fw-bold mb-1">
+
+                    Agenda Médica
+
+                </h4>
+
+                <p class="text-muted mb-0">
+
+                    Control y seguimiento de citas clínicas
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+
+                <!-- HEAD -->
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Paciente</th>
+
+                        <th>Especialidad</th>
+
+                        <th>Tipo</th>
+
+                        <th>Médico</th>
+
+                        <th>Fecha</th>
+
+                        <th>Hora</th>
+
+                        <th>Prioridad</th>
+
+                        <th>Estado</th>
+
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <!-- BODY -->
+
+                <tbody>
+
+                    {% for cita in citas %}
+
+                    <tr>
+
+
+                        <!-- ID -->
+
+                        <td>
+
+                            <strong>
+
+                                #{{ cita.id }}
+
+                            </strong>
+
+                        </td>
+
+
+                        <!-- PACIENTE -->
+
+                        <td>
+
+                            <div class="fw-semibold">
+
+                                {{ cita.paciente_nombre }}
+                                {{ cita.paciente_apellido }}
+
+                            </div>
+
+                            <small class="text-muted">
+
+                                {{ cita.eps }}
+
+                            </small>
+
+                        </td>
+
+
+                        <!-- ESPECIALIDAD -->
+
+                        <td>
+
+                            <span class="badge bg-info-subtle text-info-emphasis">
+
+                                {{ cita.especialidad }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- TIPO -->
+
+                        <td>
+
+                            {{ cita.tipo_cita }}
+
+                        </td>
+
+
+                        <!-- MEDICO -->
+
+                        <td>
+
+                            <div class="fw-semibold">
+
+                                Dr.
+                                {{ cita.medico_nombre }}
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- FECHA -->
+
+                        <td>
+
+                            {{ cita.fecha }}
+
+                        </td>
+
+
+                        <!-- HORA -->
+
+                        <td>
+
+                            {{ cita.hora }}
+
+                        </td>
+
+
+                        <!-- PRIORIDAD -->
+
+                        <td>
+
+                            {% if cita.prioridad == 'Urgente' %}
+
+                                <span class="badge bg-danger">
+
+                                    Urgente
+
+                                </span>
+
+                            {% elif cita.prioridad == 'Prioritaria' %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    Prioritaria
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary">
+
+                                    Normal
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ESTADO -->
+
+                        <td>
+
+                            {% if cita.estado == 'Programada' %}
+
+                                <span class="badge bg-primary">
+
+                                    Programada
+
+                                </span>
+
+                            {% elif cita.estado == 'En consulta' %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    En consulta
+
+                                </span>
+
+                            {% elif cita.estado == 'Atendida' %}
+
+                                <span class="badge bg-success">
+
+                                    Atendida
+
+                                </span>
+
+                            {% elif cita.estado == 'Cancelada' %}
+
+                                <span class="badge bg-danger">
+
+                                    Cancelada
+
+                                </span>
+
+                            {% elif cita.estado == 'Multada' %}
+
+                                <span class="badge bg-dark">
+
+                                    Multada
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACCIONES -->
+
+                        <td>
+
+                            <div class="d-flex gap-2">
+
+
+                                <!-- EDITAR -->
+
+                                <a
+                                    href="/editar_cita/{{ cita.id }}"
+                                    class="btn btn-warning btn-sm"
+                                >
+
+                                    <i class="bi bi-pencil-fill"></i>
+
+                                </a>
+
+
+                                <!-- CANCELAR -->
+
+                                <a
+                                    href="/cancelar_cita/{{ cita.id }}"
+                                    class="btn btn-danger btn-sm"
+                                >
+
+                                    <i class="bi bi-x-circle-fill"></i>
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
 
     </div>
 

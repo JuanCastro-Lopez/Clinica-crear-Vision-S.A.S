@@ -6,126 +6,488 @@ Historia Clínica
 
 {% block content %}
 
-<h2 class="mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4">
 
-    Historia Clínica —
-    {{ paciente.nombre }}
-    {{ paciente.apellido }}
+    <div>
 
-</h2>
+        <h1 class="page-title">
+            Historia Clínica
+        </h1>
 
-<div class="card shadow border-0 p-4 mb-4">
+        <p class="page-subtitle">
 
-    <h4 class="mb-4">
-        Nueva Evolución
-    </h4>
+            Seguimiento médico y evoluciones clínicas del paciente
 
-    <form method="POST">
+        </p>
 
-        <div class="mb-3">
+    </div>
 
-            <label class="form-label">
-                Diagnóstico
-            </label>
+    <a
+        href="/paciente/{{ paciente.id }}"
+        class="btn btn-outline-secondary"
+    >
 
-            <textarea
-                name="diagnostico"
-                class="form-control"
-                required
-            ></textarea>
+        <i class="bi bi-arrow-left"></i>
 
-        </div>
+        Volver al Perfil
 
-        <div class="mb-3">
-
-            <label class="form-label">
-                Tratamiento
-            </label>
-
-            <textarea
-                name="tratamiento"
-                class="form-control"
-                required
-            ></textarea>
-
-        </div>
-
-        <div class="mb-3">
-
-            <label class="form-label">
-                Observaciones
-            </label>
-
-            <textarea
-                name="observaciones"
-                class="form-control"
-            ></textarea>
-
-        </div>
-
-        <div class="mb-3">
-
-            <label class="form-label">
-                Fecha
-            </label>
-
-            <input
-                type="date"
-                name="fecha"
-                class="form-control"
-                required
-            >
-
-        </div>
-
-        <button class="btn btn-success">
-            Guardar Historia
-        </button>
-
-    </form>
+    </a>
 
 </div>
 
-<div class="card shadow border-0">
 
-    <div class="card-body">
+<!-- PERFIL PACIENTE -->
 
-        <h4 class="mb-4">
-            Evoluciones Médicas
-        </h4>
+<div class="card border-0 shadow-sm mb-4">
 
-        {% for historia in historias %}
+    <div class="card-body p-4">
 
-        <div class="border rounded p-3 mb-3">
+        <div class="row align-items-center">
 
-            <h5>
-                {{ historia.fecha }}
-            </h5>
 
-            <p>
+            <!-- AVATAR -->
 
-                <strong>Diagnóstico:</strong><br>
-                {{ historia.diagnostico }}
+            <div class="col-md-2 text-center">
 
-            </p>
+                <div
+                    class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center shadow"
+                    style="width:90px;height:90px;"
+                >
 
-            <p>
+                    <i class="bi bi-person-fill fs-1"></i>
 
-                <strong>Tratamiento:</strong><br>
-                {{ historia.tratamiento }}
+                </div>
 
-            </p>
+            </div>
 
-            <p>
 
-                <strong>Observaciones:</strong><br>
-                {{ historia.observaciones }}
+            <!-- INFO -->
 
-            </p>
+            <div class="col-md-10">
+
+                <div class="row">
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <small class="text-muted">
+
+                            Paciente
+
+                        </small>
+
+                        <h5 class="fw-bold mb-0">
+
+                            {{ paciente.nombre }}
+                            {{ paciente.apellido }}
+
+                        </h5>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <small class="text-muted">
+
+                            Documento
+
+                        </small>
+
+                        <h6 class="mb-0">
+
+                            {{ paciente.cedula }}
+
+                        </h6>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <small class="text-muted">
+
+                            EPS
+
+                        </small>
+
+                        <h6 class="mb-0">
+
+                            {{ paciente.eps }}
+
+                        </h6>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <small class="text-muted">
+
+                            Tipo Sangre
+
+                        </small>
+
+                        <h6 class="mb-0">
+
+                            {{ paciente.tipo_sangre }}
+
+                        </h6>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <small class="text-muted">
+
+                            Género
+
+                        </small>
+
+                        <h6 class="mb-0">
+
+                            {{ paciente.genero }}
+
+                        </h6>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <small class="text-muted">
+
+                            Estado
+
+                        </small>
+
+                        <br>
+
+                        {% if paciente.estado == 'Activo' %}
+
+                            <span class="badge bg-success">
+
+                                Activo
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+
+                                Inactivo
+
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
 
-        {% endfor %}
+    </div>
+
+</div>
+
+
+<!-- FORM + EVOLUCIONES -->
+
+<div class="row">
+
+
+    <!-- FORM -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body p-4">
+
+
+                <div class="mb-4">
+
+                    <h4 class="fw-bold">
+
+                        Nueva Evolución
+
+                    </h4>
+
+                    <p class="text-muted mb-0">
+
+                        Registro clínico médico
+
+                    </p>
+
+                </div>
+
+
+                <form method="POST">
+
+
+                    <!-- DIAGNOSTICO -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Diagnóstico
+
+                        </label>
+
+                        <textarea
+                            name="diagnostico"
+                            rows="4"
+                            class="form-control form-control-custom"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- TRATAMIENTO -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Tratamiento
+
+                        </label>
+
+                        <textarea
+                            name="tratamiento"
+                            rows="4"
+                            class="form-control form-control-custom"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- OBSERVACIONES -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Observaciones
+
+                        </label>
+
+                        <textarea
+                            name="observaciones"
+                            rows="4"
+                            class="form-control form-control-custom"
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- FECHA -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Fecha
+
+                        </label>
+
+                        <input
+                            type="date"
+                            name="fecha"
+                            class="form-control form-control-custom"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- BUTTON -->
+
+                    <button
+                        class="btn btn-primary w-100 btn-lg"
+                    >
+
+                        <i class="bi bi-floppy-fill"></i>
+
+                        Guardar Evolución
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- EVOLUCIONES -->
+
+    <div class="col-lg-8 mb-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div>
+
+                        <h4 class="fw-bold mb-1">
+
+                            Evoluciones Médicas
+
+                        </h4>
+
+                        <p class="text-muted mb-0">
+
+                            Historial clínico del paciente
+
+                        </p>
+
+                    </div>
+
+
+                    <span class="badge bg-primary">
+
+                        {{ historias|length }}
+                        registros
+
+                    </span>
+
+                </div>
+
+
+                {% if historias %}
+
+                    {% for historia in historias %}
+
+                    <div class="border rounded-4 p-4 mb-4 bg-light-subtle">
+
+
+                        <!-- HEADER -->
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <div>
+
+                                <h5 class="fw-bold mb-0">
+
+                                    Evolución Médica
+
+                                </h5>
+
+                                <small class="text-muted">
+
+                                    Registro clínico
+
+                                </small>
+
+                            </div>
+
+                            <span class="badge bg-dark">
+
+                                {{ historia.fecha }}
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- DIAGNOSTICO -->
+
+                        <div class="mb-4">
+
+                            <h6 class="fw-bold text-primary">
+
+                                Diagnóstico
+
+                            </h6>
+
+                            <p class="mb-0">
+
+                                {{ historia.diagnostico }}
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- TRATAMIENTO -->
+
+                        <div class="mb-4">
+
+                            <h6 class="fw-bold text-success">
+
+                                Tratamiento
+
+                            </h6>
+
+                            <p class="mb-0">
+
+                                {{ historia.tratamiento }}
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- OBSERVACIONES -->
+
+                        <div>
+
+                            <h6 class="fw-bold text-warning">
+
+                                Observaciones
+
+                            </h6>
+
+                            <p class="mb-0">
+
+                                {{ historia.observaciones }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="text-center py-5">
+
+                        <i class="bi bi-file-earmark-medical fs-1 text-muted"></i>
+
+                        <h5 class="mt-3">
+
+                            No existen evoluciones registradas
+
+                        </h5>
+
+                        <p class="text-muted">
+
+                            El paciente aún no tiene historial clínico.
+
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
 
     </div>
 

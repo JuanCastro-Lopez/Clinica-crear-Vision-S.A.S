@@ -8,55 +8,234 @@ Pacientes
 
 <div class="container-fluid">
 
+
+    <!-- HEADER -->
+
     <div class="d-flex justify-content-between align-items-center mb-4">
 
         <div>
 
-            <h2 class="fw-bold mb-1">
+            <h1 class="page-title">
                 Gestión de Pacientes
-            </h2>
+            </h1>
 
-            <p class="text-muted mb-0">
-                Administración general de pacientes registrados
+            <p class="page-subtitle">
+
+                Administración clínica y seguimiento de pacientes registrados
+
             </p>
 
         </div>
 
         <a
             href="/crear_paciente"
-            class="btn btn-primary"
+            class="btn btn-primary btn-lg"
         >
+
+            <i class="bi bi-person-plus-fill"></i>
+
             Nuevo Paciente
+
         </a>
+
+    </div>
+
+
+    <!-- KPIs -->
+
+    <div class="row mb-4">
+
+
+        <!-- TOTAL -->
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+
+                        Total Pacientes
+
+                    </p>
+
+                    <h2 class="fw-bold">
+
+                        {{ pacientes|length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVOS -->
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+
+                        Pacientes Activos
+
+                    </p>
+
+                    <h2 class="fw-bold text-success">
+
+                        {{ pacientes
+                        | selectattr('estado', 'equalto', 'Activo')
+                        | list
+                        | length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EPS -->
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+
+                        EPS Registradas
+
+                    </p>
+
+                    <h2 class="fw-bold text-primary">
+
+                        {{ pacientes
+                        | map(attribute='eps')
+                        | unique
+                        | list
+                        | length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- INACTIVOS -->
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+
+                        Pacientes Inactivos
+
+                    </p>
+
+                    <h2 class="fw-bold text-danger">
+
+                        {{ pacientes
+                        | rejectattr('estado', 'equalto', 'Activo')
+                        | list
+                        | length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 
 
     <!-- TABLA -->
 
-    <div class="card shadow border-0">
+    <div class="card border-0 shadow-sm">
 
-        <div class="card-body">
+        <div class="card-body p-4">
+
+
+            <!-- SEARCH -->
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h4 class="fw-bold mb-0">
+
+                    Pacientes Registrados
+
+                </h4>
+
+                <div class="search-box">
+
+                    <i class="bi bi-search"></i>
+
+                    <input
+                        type="text"
+                        placeholder="Buscar paciente..."
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- TABLE -->
 
             <div class="table-responsive">
 
-                <table class="table table-hover table-bordered align-middle">
+                <table class="table table-hover align-middle">
 
-                    <thead class="table-dark">
+
+                    <!-- HEAD -->
+
+                    <thead class="table-light">
 
                         <tr>
 
                             <th>ID</th>
-                            <th>Nombre</th>
-                            <th>Apellido</th>
-                            <th>Cédula</th>
+
+                            <th>Documento</th>
+
+                            <th>Paciente</th>
+
+                            <th>EPS</th>
+
+                            <th>Afiliación</th>
+
+                            <th>Ciudad</th>
+
+                            <th>Tipo Sangre</th>
+
                             <th>Teléfono</th>
-                            <th>Aseguradora</th>
+
+                            <th>Estado</th>
+
                             <th>Acciones</th>
 
                         </tr>
 
                     </thead>
+
+
+                    <!-- BODY -->
 
                     <tbody>
 
@@ -66,33 +245,143 @@ Pacientes
 
                             <tr>
 
-                                <td>
-                                    {{ paciente.id }}
-                                </td>
+
+                                <!-- ID -->
 
                                 <td>
-                                    {{ paciente.nombre }}
+
+                                    <strong>
+
+                                        #{{ paciente.id }}
+
+                                    </strong>
+
                                 </td>
 
-                                <td>
-                                    {{ paciente.apellido }}
-                                </td>
+
+                                <!-- DOCUMENTO -->
 
                                 <td>
-                                    {{ paciente.cedula }}
+
+                                    <div class="fw-semibold">
+
+                                        {{ paciente.tipo_documento }}
+
+                                    </div>
+
+                                    <small class="text-muted">
+
+                                        {{ paciente.cedula }}
+
+                                    </small>
+
                                 </td>
 
+
+                                <!-- PACIENTE -->
+
                                 <td>
+
+                                    <div class="fw-semibold">
+
+                                        {{ paciente.nombre }}
+                                        {{ paciente.apellido }}
+
+                                    </div>
+
+                                    <small class="text-muted">
+
+                                        {{ paciente.genero }}
+
+                                    </small>
+
+                                </td>
+
+
+                                <!-- EPS -->
+
+                                <td>
+
+                                    <span class="badge bg-primary-subtle text-primary">
+
+                                        {{ paciente.eps }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- AFILIACION -->
+
+                                <td>
+
+                                    {{ paciente.tipo_afiliacion }}
+
+                                </td>
+
+
+                                <!-- CIUDAD -->
+
+                                <td>
+
+                                    {{ paciente.ciudad }}
+
+                                </td>
+
+
+                                <!-- TIPO SANGRE -->
+
+                                <td>
+
+                                    <span class="badge bg-danger-subtle text-danger">
+
+                                        {{ paciente.tipo_sangre }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- TELEFONO -->
+
+                                <td>
+
                                     {{ paciente.telefono }}
+
                                 </td>
 
+
+                                <!-- ESTADO -->
+
                                 <td>
-                                    {{ paciente.aseguradora }}
+
+                                    {% if paciente.estado == 'Activo' %}
+
+                                        <span class="badge bg-success">
+
+                                            Activo
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-danger">
+
+                                            Inactivo
+
+                                        </span>
+
+                                    {% endif %}
+
                                 </td>
+
+
+                                <!-- ACCIONES -->
 
                                 <td>
 
                                     <div class="d-flex gap-2">
+
 
                                         <!-- PERFIL -->
 
@@ -100,7 +389,9 @@ Pacientes
                                             href="/paciente/{{ paciente.id }}"
                                             class="btn btn-info btn-sm"
                                         >
-                                            Ver Perfil
+
+                                            <i class="bi bi-person-vcard-fill"></i>
+
                                         </a>
 
 
@@ -110,7 +401,9 @@ Pacientes
                                             href="/editar_paciente/{{ paciente.id }}"
                                             class="btn btn-warning btn-sm"
                                         >
-                                            Editar
+
+                                            <i class="bi bi-pencil-fill"></i>
+
                                         </a>
 
 
@@ -121,7 +414,9 @@ Pacientes
                                             class="btn btn-danger btn-sm"
                                             onclick="return confirm('¿Desea eliminar este paciente?')"
                                         >
-                                            Eliminar
+
+                                            <i class="bi bi-trash-fill"></i>
+
                                         </a>
 
                                     </div>
@@ -136,7 +431,9 @@ Pacientes
 
                             <tr>
 
-                                <td colspan="7" class="text-center text-muted">
+                                <td colspan="10" class="text-center text-muted py-5">
+
+                                    <i class="bi bi-database-x fs-1 d-block mb-3"></i>
 
                                     No existen pacientes registrados.
 

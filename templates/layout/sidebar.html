@@ -1,41 +1,58 @@
-<div class="sidebar-container">
-
-    <div class="sidebar-logo">
-
-        <h2>
-
-            <i class="bi bi-heart-pulse-fill"></i>
-
-            CrearVisión
-
-        </h2>
-
-        <p>
-            ERP Clínico
-        </p>
-
-    </div>
+<div class="sidebar">
 
 
-    <ul class="nav flex-column sidebar-menu">
+    <!-- LOGO -->
+
+    <div>
+
+        <div class="sidebar-logo mb-5">
+
+            <div class="logo-icon">
+
+                <i class="bi bi-heart-pulse-fill"></i>
+
+            </div>
+
+            <div>
+
+                <h2>
+                    CrearVisión
+                </h2>
+
+                <p>
+                    ERP Clínico
+                </p>
+
+            </div>
+
+        </div>
 
 
-        <li class="nav-item">
+        <!-- MENU -->
 
-            <a href="/dashboard" class="nav-link">
+        <div class="sidebar-menu">
 
-                <i class="bi bi-speedometer2"></i>
+
+            <!-- DASHBOARD -->
+
+            <a
+                href="/dashboard"
+                class="sidebar-link {% if request.path == '/dashboard' %}active{% endif %}"
+            >
+
+                <i class="bi bi-grid-fill"></i>
 
                 Dashboard
 
             </a>
 
-        </li>
 
+            <!-- PACIENTES -->
 
-        <li class="nav-item">
-
-            <a href="/pacientes" class="nav-link">
+            <a
+                href="/pacientes"
+                class="sidebar-link {% if '/paciente' in request.path or '/pacientes' in request.path %}active{% endif %}"
+            >
 
                 <i class="bi bi-people-fill"></i>
 
@@ -43,25 +60,27 @@
 
             </a>
 
-        </li>
 
+            <!-- CITAS -->
 
-        <li class="nav-item">
-
-            <a href="/citas" class="nav-link">
+            <a
+                href="/citas"
+                class="sidebar-link {% if '/cita' in request.path or '/citas' in request.path %}active{% endif %}"
+            >
 
                 <i class="bi bi-calendar-check-fill"></i>
 
-                Citas Médicas
+                Citas
 
             </a>
 
-        </li>
 
+            <!-- FACTURACION -->
 
-        <li class="nav-item">
-
-            <a href="/facturacion" class="nav-link">
+            <a
+                href="/facturacion"
+                class="sidebar-link {% if '/factura' in request.path or '/facturacion' in request.path %}active{% endif %}"
+            >
 
                 <i class="bi bi-receipt-cutoff"></i>
 
@@ -69,12 +88,13 @@
 
             </a>
 
-        </li>
 
+            <!-- REPORTES -->
 
-        <li class="nav-item">
-
-            <a href="/reportes" class="nav-link">
+            <a
+                href="/reportes"
+                class="sidebar-link {% if '/reportes' in request.path %}active{% endif %}"
+            >
 
                 <i class="bi bi-bar-chart-fill"></i>
 
@@ -82,8 +102,19 @@
 
             </a>
 
-        </li>
+        </div>
 
-    </ul>
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="sidebar-footer">
+
+        <div class="status-dot"></div>
+
+        Sistema Activo
+
+    </div>
 
 </div>

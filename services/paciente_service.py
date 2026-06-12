@@ -10,7 +10,11 @@ def obtener_pacientes():
     conn = get_db_connection()
 
     pacientes = conn.execute(
-        'SELECT * FROM pacientes'
+        '''
+        SELECT *
+        FROM pacientes
+        ORDER BY id DESC
+        '''
     ).fetchall()
 
     conn.close()
@@ -27,7 +31,11 @@ def obtener_paciente_por_id(id):
     conn = get_db_connection()
 
     paciente = conn.execute(
-        'SELECT * FROM pacientes WHERE id = ?',
+        '''
+        SELECT *
+        FROM pacientes
+        WHERE id = ?
+        ''',
         (id,)
     ).fetchone()
 
@@ -48,7 +56,6 @@ def validar_cedula(cedula):
         '''
         SELECT *
         FROM pacientes
-
         WHERE cedula = ?
         ''',
         (cedula,)
@@ -59,43 +66,94 @@ def validar_cedula(cedula):
     return paciente
 
 
-
-
 # =========================
 # CREAR PACIENTE
 # =========================
 
 def crear_paciente(
+
     nombre,
     apellido,
+    tipo_documento,
     cedula,
+    fecha_nacimiento,
+    genero,
+    tipo_sangre,
     telefono,
+    correo,
     direccion,
-    aseguradora
+    ciudad,
+    departamento,
+    eps,
+    tipo_afiliacion,
+    contacto_emergencia,
+    telefono_emergencia,
+    alergias,
+    antecedentes
+
 ):
 
     conn = get_db_connection()
 
-    conn.execute('''
+    conn.execute(
+        '''
         INSERT INTO pacientes
         (
+
+            tipo_documento,
+            cedula,
             nombre,
             apellido,
-            cedula,
+            fecha_nacimiento,
+            genero,
+            tipo_sangre,
+
             telefono,
+            correo,
             direccion,
-            aseguradora
+            ciudad,
+            departamento,
+
+            eps,
+            tipo_afiliacion,
+
+            contacto_emergencia,
+            telefono_emergencia,
+
+            alergias,
+            antecedentes
+
         )
 
-        VALUES (?, ?, ?, ?, ?, ?)
-    ''', (
-        nombre,
-        apellido,
-        cedula,
-        telefono,
-        direccion,
-        aseguradora
-    ))
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''',
+        (
+
+            tipo_documento,
+            cedula,
+            nombre,
+            apellido,
+            fecha_nacimiento,
+            genero,
+            tipo_sangre,
+
+            telefono,
+            correo,
+            direccion,
+            ciudad,
+            departamento,
+
+            eps,
+            tipo_afiliacion,
+
+            contacto_emergencia,
+            telefono_emergencia,
+
+            alergias,
+            antecedentes
+
+        )
+    )
 
     conn.commit()
     conn.close()
@@ -106,38 +164,96 @@ def crear_paciente(
 # =========================
 
 def actualizar_paciente(
+
     id,
     nombre,
     apellido,
+    tipo_documento,
     cedula,
+    fecha_nacimiento,
+    genero,
+    tipo_sangre,
     telefono,
+    correo,
     direccion,
-    aseguradora
+    ciudad,
+    departamento,
+    eps,
+    tipo_afiliacion,
+    contacto_emergencia,
+    telefono_emergencia,
+    alergias,
+    antecedentes,
+    estado
+
 ):
 
     conn = get_db_connection()
 
-    conn.execute('''
+    conn.execute(
+        '''
         UPDATE pacientes
 
         SET
+
+            tipo_documento = ?,
+            cedula = ?,
             nombre = ?,
             apellido = ?,
-            cedula = ?,
+            fecha_nacimiento = ?,
+            genero = ?,
+            tipo_sangre = ?,
+
             telefono = ?,
+            correo = ?,
             direccion = ?,
-            aseguradora = ?
+            ciudad = ?,
+            departamento = ?,
+
+            eps = ?,
+            tipo_afiliacion = ?,
+
+            contacto_emergencia = ?,
+            telefono_emergencia = ?,
+
+            alergias = ?,
+            antecedentes = ?,
+
+            estado = ?
 
         WHERE id = ?
-    ''', (
-        nombre,
-        apellido,
-        cedula,
-        telefono,
-        direccion,
-        aseguradora,
-        id
-    ))
+        ''',
+        (
+
+            tipo_documento,
+            cedula,
+            nombre,
+            apellido,
+            fecha_nacimiento,
+            genero,
+            tipo_sangre,
+
+            telefono,
+            correo,
+            direccion,
+            ciudad,
+            departamento,
+
+            eps,
+            tipo_afiliacion,
+
+            contacto_emergencia,
+            telefono_emergencia,
+
+            alergias,
+            antecedentes,
+
+            estado,
+
+            id
+
+        )
+    )
 
     conn.commit()
     conn.close()
@@ -152,12 +268,16 @@ def eliminar_paciente(id):
     conn = get_db_connection()
 
     conn.execute(
-        'DELETE FROM pacientes WHERE id = ?',
+        '''
+        DELETE FROM pacientes
+        WHERE id = ?
+        ''',
         (id,)
     )
 
     conn.commit()
     conn.close()
+
 
 # =========================
 # PERFIL COMPLETO PACIENTE
@@ -166,6 +286,11 @@ def eliminar_paciente(id):
 def obtener_paciente_completo(id):
 
     conn = get_db_connection()
+
+
+    # =========================
+    # PACIENTE
+    # =========================
 
     paciente = conn.execute(
         '''
@@ -176,10 +301,21 @@ def obtener_paciente_completo(id):
         (id,)
     ).fetchone()
 
+
+    # =========================
+    # CITAS
+    # =========================
+
     citas = conn.execute(
         '''
-        SELECT citas.*,
-               medicos.nombre AS medico
+        SELECT
+
+            citas.*,
+
+            medicos.nombre
+            || ' ' ||
+            medicos.apellido
+            AS medico
 
         FROM citas
 
@@ -193,6 +329,11 @@ def obtener_paciente_completo(id):
         (id,)
     ).fetchall()
 
+
+    # =========================
+    # FACTURAS
+    # =========================
+
     facturas = conn.execute(
         '''
         SELECT *
@@ -204,6 +345,11 @@ def obtener_paciente_completo(id):
         ''',
         (id,)
     ).fetchall()
+
+
+    # =========================
+    # HISTORIAS CLÍNICAS
+    # =========================
 
     historias = conn.execute(
         '''
@@ -220,23 +366,27 @@ def obtener_paciente_completo(id):
     conn.close()
 
     return {
+
         'paciente': paciente,
         'citas': citas,
         'facturas': facturas,
         'historias': historias
+
     }
 
 
 # =========================
-# CREAR HISTORIA CLINICA
+# CREAR HISTORIA CLÍNICA
 # =========================
 
 def crear_historia_clinica(
+
     paciente_id,
     diagnostico,
     tratamiento,
     observaciones,
     fecha
+
 ):
 
     conn = get_db_connection()
@@ -245,21 +395,25 @@ def crear_historia_clinica(
         '''
         INSERT INTO historias_clinicas
         (
+
             paciente_id,
             diagnostico,
             tratamiento,
             observaciones,
             fecha
+
         )
 
         VALUES (?, ?, ?, ?, ?)
         ''',
         (
+
             paciente_id,
             diagnostico,
             tratamiento,
             observaciones,
             fecha
+
         )
     )
 

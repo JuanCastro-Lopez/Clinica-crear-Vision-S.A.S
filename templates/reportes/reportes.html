@@ -6,25 +6,241 @@ Reportes
 
 {% block content %}
 
-<h2 class="mb-4">
-    Reportes del Sistema
-</h2>
+<div class="container-fluid">
 
-<div class="row g-4 mb-4">
 
-    <div class="col-md-4">
+    <!-- HEADER -->
 
-        <div class="card shadow border-0">
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-            <div class="card-body">
+        <div>
 
-                <h5>
-                    Total Pacientes
-                </h5>
+            <h1 class="page-title">
+                Reportes
+            </h1>
 
-                <h2>
-                    {{ total_pacientes }}
-                </h2>
+            <p class="page-subtitle">
+
+                Estadísticas, métricas y análisis del sistema
+
+            </p>
+
+        </div>
+
+        <a href="/reportes/pdf" class="btn btn-primary">
+
+            <i class="bi bi-download"></i>
+
+            Exportar Reporte
+
+        </a>
+
+    </div>
+
+    <!-- FILTROS -->
+
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body p-4">
+
+            <form method="GET">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+
+                            Estado Cita
+
+                        </label>
+
+                        <select name="estado" class="form-select">
+
+                            <option value="">
+                                Todos
+                            </option>
+
+                            <option value="Programada">
+                                Programada
+                            </option>
+
+                            <option value="Atendida">
+                                Atendida
+                            </option>
+
+                            <option value="Cancelada">
+                                Cancelada
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+
+                        <button class="btn btn-primary w-100">
+
+                            <i class="bi bi-funnel-fill"></i>
+
+                            Filtrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- KPIs -->
+
+    <div class="row mb-4">
+
+
+        <!-- PACIENTES -->
+
+        <div class="col-xl-4 col-md-6 mb-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+
+                                Pacientes Registrados
+
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+
+                                {{ total_pacientes }}
+
+                            </h2>
+
+                            <small class="text-success">
+
+                                Base clínica activa
+
+                            </small>
+
+                        </div>
+
+                        <div class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center"
+                            style="width:60px;height:60px;">
+
+                            <i class="bi bi-people-fill text-primary fs-3"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CITAS -->
+
+        <div class="col-xl-4 col-md-6 mb-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+
+                                Total Citas
+
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+
+                                {{ total_citas }}
+
+                            </h2>
+
+                            <small class="text-primary">
+
+                                Gestión clínica activa
+
+                            </small>
+
+                        </div>
+
+                        <div class="rounded-circle bg-success-subtle d-flex align-items-center justify-content-center"
+                            style="width:60px;height:60px;">
+
+                            <i class="bi bi-calendar-check-fill text-success fs-3"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- INGRESOS -->
+
+        <div class="col-xl-4 col-md-12 mb-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+
+                                Ingresos Totales
+
+                            </p>
+
+                            <h2 class="fw-bold mb-0 text-primary">
+
+                                ${{ total_ingresos }}
+
+                            </h2>
+
+                            <small class="text-warning">
+
+                                Facturación acumulada
+
+                            </small>
+
+                        </div>
+
+                        <div class="rounded-circle bg-warning-subtle d-flex align-items-center justify-content-center"
+                            style="width:60px;height:60px;">
+
+                            <i class="bi bi-cash-stack text-warning fs-3"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
 
             </div>
 
@@ -32,19 +248,84 @@ Reportes
 
     </div>
 
-    <div class="col-md-4">
 
-        <div class="card shadow border-0">
+    <!-- GRAFICAS -->
 
-            <div class="card-body">
+    <div class="row mb-4">
 
-                <h5>
-                    Total Citas
-                </h5>
 
-                <h2>
-                    {{ total_citas }}
-                </h2>
+        <!-- CITAS -->
+
+        <div class="col-lg-7 mb-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+
+                        <div>
+
+                            <h4 class="fw-bold mb-1">
+
+                                Citas por Estado
+
+                            </h4>
+
+                            <p class="text-muted mb-0">
+
+                                Distribución de estados clínicos
+
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-bar-chart-fill fs-2 text-primary"></i>
+
+                    </div>
+
+                    <canvas id="graficaCitas"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DONUT -->
+
+        <div class="col-lg-5 mb-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+
+                        <div>
+
+                            <h4 class="fw-bold mb-1">
+
+                                Estado Facturación
+
+                            </h4>
+
+                            <p class="text-muted mb-0">
+
+                                Facturas por estado de pago
+
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-pie-chart-fill fs-2 text-success"></i>
+
+                    </div>
+
+                    <canvas id="graficaEstado"></canvas>
+
+                </div>
 
             </div>
 
@@ -52,76 +333,433 @@ Reportes
 
     </div>
 
-    <div class="col-md-4">
 
-        <div class="card shadow border-0">
+    <!-- SEGUNDA FILA -->
 
-            <div class="card-body">
+    <div class="row mb-4">
 
-                <h5>
-                    Ingresos Totales
-                </h5>
 
-                <h2>
-                    ${{ total_ingresos }}
-                </h2>
+        <!-- INGRESOS -->
+
+        <div class="col-lg-8 mb-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+
+                        <div>
+
+                            <h4 class="fw-bold mb-1">
+
+                                Ingresos por Mes
+
+                            </h4>
+
+                            <p class="text-muted mb-0">
+
+                                Comportamiento financiero mensual
+
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-graph-up-arrow fs-2 text-success"></i>
+
+                    </div>
+
+                    <canvas id="graficaFacturas"></canvas>
+
+                </div>
+
+            </div>
+
+            <!-- ACTIVIDAD -->
+
+            <div class="row mb-4">
+
+                <div class="col-lg-4 mb-4">
+
+                    <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                        <div class="card-body p-4">
+
+                            <h4 class="fw-bold mb-4">
+
+                                Últimos Pacientes
+
+                            </h4>
+
+                            {% for paciente in ultimos_pacientes %}
+
+                            <div class="border-bottom pb-2 mb-3">
+
+                                <h6 class="fw-bold mb-1">
+
+                                    {{ paciente.nombre }}
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    ID:
+                                    {{ paciente.id }}
+
+                                </small>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4 mb-4">
+
+                    <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                        <div class="card-body p-4">
+
+                            <h4 class="fw-bold mb-4">
+
+                                Últimas Citas
+
+                            </h4>
+
+                            {% for cita in ultimas_citas %}
+
+                            <div class="border-bottom pb-2 mb-3">
+
+                                <h6 class="fw-bold mb-1">
+
+                                    {{ cita.estado }}
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    {{ cita.fecha }}
+
+                                </small>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4 mb-4">
+
+                    <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                        <div class="card-body p-4">
+
+                            <h4 class="fw-bold mb-4">
+
+                                Últimas Facturas
+
+                            </h4>
+
+                            {% for factura in ultimas_facturas %}
+
+                            <div class="border-bottom pb-2 mb-3">
+
+                                <h6 class="fw-bold mb-1">
+
+                                    ${{ factura.total }}
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    {{ factura.estado_pago }}
+
+                                </small>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
-    </div>
 
-</div>
+        <!-- ALERTAS -->
 
-<div class="card shadow border-0">
+        <div class="col-lg-4 mb-4">
 
-    <div class="card-body">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
 
-        <h4 class="mb-4">
-            Medicamentos con Stock Bajo
-        </h4>
+                <div class="card-body p-4">
 
-        <table class="table table-bordered table-hover">
 
-            <thead class="table-dark">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
 
-                <tr>
-                    <th>ID</th>
-                    <th>Medicamento</th>
-                    <th>Stock</th>
-                </tr>
+                        <div>
 
-            </thead>
+                            <h4 class="fw-bold mb-1">
 
-            <tbody>
+                                Stock Bajo
 
-                {% for medicamento in stock_bajo %}
+                            </h4>
 
-                <tr>
+                            <p class="text-muted mb-0">
 
-                    <td>{{ medicamento.id }}</td>
+                                Medicamentos críticos
 
-                    <td>{{ medicamento.nombre }}</td>
+                            </p>
 
-                    <td>
+                        </div>
 
                         <span class="badge bg-danger">
-                            {{ medicamento.stock }}
+
+                            {{ stock_bajo|length }}
+
                         </span>
 
-                    </td>
+                    </div>
 
-                </tr>
 
-                {% endfor %}
+                    {% if stock_bajo %}
 
-            </tbody>
+                    {% for medicamento in stock_bajo %}
 
-        </table>
+                    <div class="border rounded-4 p-3 mb-3">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <h6 class="fw-bold mb-1">
+
+                                    {{ medicamento.nombre }}
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    ID:
+                                    {{ medicamento.id }}
+
+                                </small>
+
+                            </div>
+
+                            <span class="badge bg-danger">
+
+                                {{ medicamento.stock }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                    {% else %}
+
+                    <div class="alert alert-success">
+
+                        No existen medicamentos con stock crítico.
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 
 </div>
+
+
+<!-- CHARTS -->
+
+<script>
+
+
+    /* =========================
+       CITAS
+    ========================= */
+
+    const labelsCitas = JSON.parse(
+        '{{ labels_citas | tojson | safe }}'
+    );
+
+    const valoresCitas = JSON.parse(
+        '{{ valores_citas | tojson | safe }}'
+    );
+
+
+    new Chart(
+        document.getElementById('graficaCitas'),
+        {
+
+            type: 'bar',
+
+            data: {
+
+                labels: labelsCitas,
+
+                datasets: [{
+
+                    label: 'Cantidad',
+
+                    data: valoresCitas,
+
+                    borderRadius: 8,
+
+                    borderWidth: 1
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+
+    /* =========================
+       FACTURACION
+    ========================= */
+
+    const labelsFacturas = JSON.parse(
+        '{{ labels_facturas | tojson | safe }}'
+    );
+
+    const valoresFacturas = JSON.parse(
+        '{{ valores_facturas | tojson | safe }}'
+    );
+
+
+    new Chart(
+        document.getElementById('graficaFacturas'),
+        {
+
+            type: 'line',
+
+            data: {
+
+                labels: labelsFacturas,
+
+                datasets: [{
+
+                    label: 'Ingresos',
+
+                    data: valoresFacturas,
+
+                    fill: true,
+
+                    tension: 0.4,
+
+                    borderWidth: 3
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+
+    /* =========================
+       DONUT
+    ========================= */
+
+    const labelsEstado = JSON.parse(
+        '{{ labels_estado | tojson | safe }}'
+    );
+
+    const valoresEstado = JSON.parse(
+        '{{ valores_estado | tojson | safe }}'
+    );
+
+
+    new Chart(
+        document.getElementById('graficaEstado'),
+        {
+
+            type: 'doughnut',
+
+            data: {
+
+                labels: labelsEstado,
+
+                datasets: [{
+
+                    data: valoresEstado,
+
+                    borderWidth: 2
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true
+
+            }
+
+        }
+    );
+
+</script>
 
 {% endblock %}

@@ -6,59 +6,396 @@ Facturación
 
 {% block content %}
 
+
+<!-- HEADER -->
+
 <div class="d-flex justify-content-between align-items-center mb-4">
 
-    <h2>
-        Facturación
-    </h2>
+    <div>
 
-    <a href="/generar_factura" class="btn btn-primary">
+        <h1 class="page-title">
+            Facturación
+        </h1>
+
+        <p class="page-subtitle">
+
+            Gestión financiera y control de facturas clínicas
+
+        </p>
+
+    </div>
+
+    <a
+        href="/generar_factura"
+        class="btn btn-primary btn-lg"
+    >
+
+        <i class="bi bi-receipt-cutoff"></i>
+
         Nueva Factura
+
     </a>
 
 </div>
 
-<div class="card shadow border-0">
 
-    <div class="card-body">
+<!-- KPIs -->
 
-        <table class="table table-bordered table-hover">
+<div class="row mb-4">
 
-            <thead class="table-dark">
 
-                <tr>
-                    <th>ID</th>
-                    <th>Paciente</th>
-                    <th>Fecha</th>
-                    <th>Total</th>
-                </tr>
+    <!-- TOTAL FACTURAS -->
 
-            </thead>
+    <div class="col-md-3 mb-3">
 
-            <tbody>
+        <div class="card border-0 shadow-sm h-100">
 
-                {% for factura in facturas %}
+            <div class="card-body">
 
-                <tr>
+                <p class="text-muted mb-2">
 
-                    <td>{{ factura.id }}</td>
+                    Total Facturas
 
-                    <td>
-                        {{ factura.nombre }}
-                        {{ factura.apellido }}
-                    </td>
+                </p>
 
-                    <td>{{ factura.fecha }}</td>
+                <h2 class="fw-bold">
 
-                    <td>${{ factura.total }}</td>
+                    {{ facturas|length }}
 
-                </tr>
+                </h2>
 
-                {% endfor %}
+            </div>
 
-            </tbody>
+        </div>
 
-        </table>
+    </div>
+
+
+    <!-- PAGADAS -->
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-2">
+
+                    Facturas Pagadas
+
+                </p>
+
+                <h2 class="fw-bold text-success">
+
+                    {{ facturas
+                    | selectattr('estado_pago', 'equalto', 'Pagada')
+                    | list
+                    | length }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PENDIENTES -->
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-2">
+
+                    Pendientes
+
+                </p>
+
+                <h2 class="fw-bold text-warning">
+
+                    {{ facturas
+                    | selectattr('estado_pago', 'equalto', 'Pendiente')
+                    | list
+                    | length }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOTAL INGRESOS -->
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-2">
+
+                    Total Ingresos
+
+                </p>
+
+                <h4 class="fw-bold text-primary">
+
+                    $
+                    {{ facturas
+                    | sum(attribute='total') }}
+
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TABLA -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body p-4">
+
+
+        <!-- HEADER TABLA -->
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h4 class="fw-bold mb-1">
+
+                    Facturas Registradas
+
+                </h4>
+
+                <p class="text-muted mb-0">
+
+                    Control administrativo y financiero
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLA -->
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+
+                <!-- HEAD -->
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Factura</th>
+
+                        <th>Paciente</th>
+
+                        <th>EPS</th>
+
+                        <th>Método Pago</th>
+
+                        <th>Estado</th>
+
+                        <th>Subtotal</th>
+
+                        <th>IVA</th>
+
+                        <th>Total</th>
+
+                        <th>Fecha</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <!-- BODY -->
+
+                <tbody>
+
+                    {% if facturas %}
+
+                        {% for factura in facturas %}
+
+                        <tr>
+
+
+                            <!-- FACTURA -->
+
+                            <td>
+
+                                <strong>
+
+                                    {{ factura.numero_factura }}
+
+                                </strong>
+
+                            </td>
+
+
+                            <!-- PACIENTE -->
+
+                            <td>
+
+                                <div class="fw-semibold">
+
+                                    {{ factura.nombre }}
+                                    {{ factura.apellido }}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- EPS -->
+
+                            <td>
+
+                                <span class="badge bg-info-subtle text-info-emphasis">
+
+                                    {{ factura.eps }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- METODO -->
+
+                            <td>
+
+                                {{ factura.metodo_pago }}
+
+                            </td>
+
+
+                            <!-- ESTADO -->
+
+                            <td>
+
+                                {% if factura.estado_pago == 'Pagada' %}
+
+                                    <span class="badge bg-success">
+
+                                        Pagada
+
+                                    </span>
+
+                                {% elif factura.estado_pago == 'Pendiente' %}
+
+                                    <span class="badge bg-warning text-dark">
+
+                                        Pendiente
+
+                                    </span>
+
+                                {% elif factura.estado_pago == 'Anulada' %}
+
+                                    <span class="badge bg-danger">
+
+                                        Anulada
+
+                                    </span>
+
+                                {% elif factura.estado_pago == 'Parcial' %}
+
+                                    <span class="badge bg-primary">
+
+                                        Parcial
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- SUBTOTAL -->
+
+                            <td>
+
+                                $
+                                {{ factura.subtotal }}
+
+                            </td>
+
+
+                            <!-- IVA -->
+
+                            <td>
+
+                                $
+                                {{ factura.iva }}
+
+                            </td>
+
+
+                            <!-- TOTAL -->
+
+                            <td>
+
+                                <strong class="text-primary">
+
+                                    $
+                                    {{ factura.total }}
+
+                                </strong>
+
+                            </td>
+
+
+                            <!-- FECHA -->
+
+                            <td>
+
+                                {{ factura.fecha }}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="9" class="text-center py-5 text-muted">
+
+                                <i class="bi bi-receipt fs-1 d-block mb-3"></i>
+
+                                No existen facturas registradas.
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
 
     </div>
 
