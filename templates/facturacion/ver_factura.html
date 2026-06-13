@@ -1,0 +1,582 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}
+Detalle Factura
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .factura-card {
+
+        border: none;
+        border-radius: 18px;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 4px 20px rgba(0,0,0,0.06);
+
+    }
+
+    .factura-header {
+
+        background:
+            linear-gradient(
+                135deg,
+                #0d6efd,
+                #0b5ed7
+            );
+
+        color: white;
+
+        padding: 30px;
+
+    }
+
+    .factura-title {
+
+        font-size: 2rem;
+        font-weight: 700;
+
+    }
+
+    .factura-subtitle {
+
+        opacity: .85;
+
+    }
+
+    .info-label {
+
+        font-size: .82rem;
+
+        color: #6c757d;
+
+        margin-bottom: 4px;
+
+    }
+
+    .info-value {
+
+        font-weight: 600;
+
+        font-size: 1rem;
+
+    }
+
+    .financial-box {
+
+        background: #f8f9fa;
+
+        border-radius: 14px;
+
+        padding: 18px;
+
+    }
+
+    .financial-total {
+
+        font-size: 1.8rem;
+
+        font-weight: 700;
+
+        color: #0d6efd;
+
+    }
+
+    .estado-badge {
+
+        font-size: .95rem;
+
+        padding: 10px 18px;
+
+        border-radius: 50px;
+
+    }
+
+    .section-title {
+
+        font-size: 1.1rem;
+
+        font-weight: 700;
+
+    }
+
+    @media print {
+
+        .no-print {
+
+            display: none !important;
+
+        }
+
+        body {
+
+            background: white !important;
+
+        }
+
+        .factura-card {
+
+            box-shadow: none !important;
+
+        }
+
+    }
+
+</style>
+
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3 no-print">
+
+    <div>
+
+        <h1 class="page-title mb-1">
+
+            Detalle de Factura
+
+        </h1>
+
+        <p class="page-subtitle mb-0">
+
+            Información financiera y administrativa
+
+        </p>
+
+    </div>
+
+
+    <!-- BOTONES -->
+
+    <div class="d-flex gap-2 flex-wrap">
+
+        <button
+            onclick="window.print()"
+            class="btn btn-dark"
+        >
+
+            <i class="bi bi-printer"></i>
+
+            Imprimir
+
+        </button>
+
+
+        <a
+            href="/pdf_factura/{{ factura.id }}"
+            class="btn btn-danger"
+        >
+
+            <i class="bi bi-file-earmark-pdf"></i>
+
+            Descargar PDF
+
+        </a>
+
+
+        <a
+            href="/facturacion"
+            class="btn btn-outline-secondary"
+        >
+
+            <i class="bi bi-arrow-left"></i>
+
+            Volver
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- FACTURA -->
+
+<div class="factura-card bg-white">
+
+
+    <!-- TOP -->
+
+    <div class="factura-header">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <div class="factura-title">
+
+                    Clínica Crear Visión S.A.S
+
+                </div>
+
+                <div class="factura-subtitle">
+
+                    Sistema Administrativo y Financiero
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+                <div class="fs-5 fw-bold">
+
+                    {{ factura.numero_factura }}
+
+                </div>
+
+                <div>
+
+                    {{ factura.fecha }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BODY -->
+
+    <div class="p-4">
+
+
+        <!-- ESTADO -->
+
+        <div class="mb-4">
+
+            {% if factura.estado_pago == 'Pagada' %}
+
+                <span class="badge bg-success estado-badge">
+
+                    Factura Pagada
+
+                </span>
+
+            {% elif factura.estado_pago == 'Pendiente' %}
+
+                <span class="badge bg-warning text-dark estado-badge">
+
+                    Factura Pendiente
+
+                </span>
+
+            {% elif factura.estado_pago == 'Parcial' %}
+
+                <span class="badge bg-primary estado-badge">
+
+                    Pago Parcial
+
+                </span>
+
+            {% elif factura.estado_pago == 'Anulada' %}
+
+                <span class="badge bg-danger estado-badge">
+
+                    Factura Anulada
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="row">
+
+
+            <!-- PACIENTE -->
+
+            <div class="col-lg-6 mb-4">
+
+                <div class="card border-0 bg-light h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="section-title mb-4">
+
+                            Información Paciente
+
+                        </h5>
+
+
+                        <div class="mb-3">
+
+                            <div class="info-label">
+
+                                Paciente
+
+                            </div>
+
+                            <div class="info-value">
+
+                                {{ factura.nombre }}
+                                {{ factura.apellido }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <div class="info-label">
+
+                                Documento
+
+                            </div>
+
+                            <div class="info-value">
+
+                                {{ factura.cedula }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <div class="info-label">
+
+                                Teléfono
+
+                            </div>
+
+                            <div class="info-value">
+
+                                {{ factura.telefono }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <div class="info-label">
+
+                                Correo
+
+                            </div>
+
+                            <div class="info-value">
+
+                                {{ factura.correo }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <div class="info-label">
+
+                                Dirección
+
+                            </div>
+
+                            <div class="info-value">
+
+                                {{ factura.direccion }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="info-label">
+
+                                EPS
+
+                            </div>
+
+                            <span class="badge bg-info-subtle text-info-emphasis fs-6">
+
+                                {{ factura.eps }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FACTURA -->
+
+            <div class="col-lg-6 mb-4">
+
+                <div class="card border-0 bg-light h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="section-title mb-4">
+
+                            Información Factura
+
+                        </h5>
+
+
+                        <div class="mb-3">
+
+                            <div class="info-label">
+
+                                Método de Pago
+
+                            </div>
+
+                            <div class="info-value">
+
+                                {{ factura.metodo_pago }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <div class="info-label">
+
+                                Estado Actual
+
+                            </div>
+
+                            <div class="info-value">
+
+                                {{ factura.estado_pago }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="financial-box mt-4">
+
+                            <div class="d-flex justify-content-between mb-2">
+
+                                <span>
+
+                                    Subtotal
+
+                                </span>
+
+                                <strong>
+
+                                    $ {{ factura.subtotal }}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="d-flex justify-content-between mb-2">
+
+                                <span>
+
+                                    IVA
+
+                                </span>
+
+                                <strong>
+
+                                    $ {{ factura.iva }}
+
+                                </strong>
+
+                            </div>
+
+
+                            <hr>
+
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <span class="fw-bold">
+
+                                    TOTAL
+
+                                </span>
+
+                                <span class="financial-total">
+
+                                    $ {{ factura.total }}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- OBSERVACIONES -->
+
+        <div class="card border-0 bg-light">
+
+            <div class="card-body">
+
+                <h5 class="section-title mb-3">
+
+                    Observaciones
+
+                </h5>
+
+                {% if factura.observaciones %}
+
+                    <p class="mb-0">
+
+                        {{ factura.observaciones }}
+
+                    </p>
+
+                {% else %}
+
+                    <p class="text-muted mb-0">
+
+                        No existen observaciones registradas.
+
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="text-center mt-5 text-muted small">
+
+            Documento generado automáticamente por
+            Clínica Crear Visión S.A.S
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

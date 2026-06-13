@@ -8,10 +8,9 @@ Reportes
 
 <div class="container-fluid">
 
-
     <!-- HEADER -->
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
 
         <div>
 
@@ -19,7 +18,7 @@ Reportes
                 Reportes
             </h1>
 
-            <p class="page-subtitle">
+            <p class="page-subtitle mb-0">
 
                 Estadísticas, métricas y análisis del sistema
 
@@ -27,7 +26,10 @@ Reportes
 
         </div>
 
-        <a href="/reportes/pdf" class="btn btn-primary">
+        <a
+            href="/reportes/pdf"
+            class="btn btn-primary px-4"
+        >
 
             <i class="bi bi-download"></i>
 
@@ -37,6 +39,7 @@ Reportes
 
     </div>
 
+
     <!-- FILTROS -->
 
     <div class="card border-0 shadow-sm rounded-4 mb-4">
@@ -45,17 +48,20 @@ Reportes
 
             <form method="GET">
 
-                <div class="row g-3">
+                <div class="row g-3 align-items-end">
 
-                    <div class="col-md-4">
+                    <div class="col-lg-4">
 
-                        <label class="form-label">
+                        <label class="form-label fw-semibold">
 
                             Estado Cita
 
                         </label>
 
-                        <select name="estado" class="form-select">
+                        <select
+                            name="estado"
+                            class="form-select"
+                        >
 
                             <option value="">
                                 Todos
@@ -77,7 +83,7 @@ Reportes
 
                     </div>
 
-                    <div class="col-md-2 d-flex align-items-end">
+                    <div class="col-lg-2">
 
                         <button class="btn btn-primary w-100">
 
@@ -121,7 +127,7 @@ Reportes
 
                             </p>
 
-                            <h2 class="fw-bold mb-0">
+                            <h2 class="fw-bold mb-1">
 
                                 {{ total_pacientes }}
 
@@ -135,8 +141,10 @@ Reportes
 
                         </div>
 
-                        <div class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center"
-                            style="width:60px;height:60px;">
+                        <div
+                            class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center"
+                            style="width:65px;height:65px;"
+                        >
 
                             <i class="bi bi-people-fill text-primary fs-3"></i>
 
@@ -169,7 +177,7 @@ Reportes
 
                             </p>
 
-                            <h2 class="fw-bold mb-0">
+                            <h2 class="fw-bold mb-1">
 
                                 {{ total_citas }}
 
@@ -183,8 +191,10 @@ Reportes
 
                         </div>
 
-                        <div class="rounded-circle bg-success-subtle d-flex align-items-center justify-content-center"
-                            style="width:60px;height:60px;">
+                        <div
+                            class="rounded-circle bg-success-subtle d-flex align-items-center justify-content-center"
+                            style="width:65px;height:65px;"
+                        >
 
                             <i class="bi bi-calendar-check-fill text-success fs-3"></i>
 
@@ -217,9 +227,9 @@ Reportes
 
                             </p>
 
-                            <h2 class="fw-bold mb-0 text-primary">
+                            <h2 class="fw-bold mb-1 text-primary">
 
-                                ${{ total_ingresos }}
+                                ${{ "{:,.0f}".format(total_ingresos) }}
 
                             </h2>
 
@@ -231,8 +241,10 @@ Reportes
 
                         </div>
 
-                        <div class="rounded-circle bg-warning-subtle d-flex align-items-center justify-content-center"
-                            style="width:60px;height:60px;">
+                        <div
+                            class="rounded-circle bg-warning-subtle d-flex align-items-center justify-content-center"
+                            style="width:65px;height:65px;"
+                        >
 
                             <i class="bi bi-cash-stack text-warning fs-3"></i>
 
@@ -254,7 +266,7 @@ Reportes
     <div class="row mb-4">
 
 
-        <!-- CITAS -->
+        <!-- GRAFICA CITAS -->
 
         <div class="col-lg-7 mb-4">
 
@@ -274,7 +286,7 @@ Reportes
 
                             <p class="text-muted mb-0">
 
-                                Distribución de estados clínicos
+                                Distribución clínica general
 
                             </p>
 
@@ -313,7 +325,7 @@ Reportes
 
                             <p class="text-muted mb-0">
 
-                                Facturas por estado de pago
+                                Facturas por estado
 
                             </p>
 
@@ -343,7 +355,7 @@ Reportes
 
         <div class="col-lg-8 mb-4">
 
-            <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card border-0 shadow-sm rounded-4 h-100 mb-4">
 
                 <div class="card-body p-4">
 
@@ -375,15 +387,25 @@ Reportes
 
             </div>
 
+
             <!-- ACTIVIDAD -->
 
-            <div class="row mb-4">
+            <div class="row">
+
+
+                <!-- PACIENTES -->
 
                 <div class="col-lg-4 mb-4">
 
                     <div class="card border-0 shadow-sm rounded-4 h-100">
 
-                        <div class="card-body p-4">
+                        <div
+                            class="card-body p-4"
+                            style="
+                                max-height: 420px;
+                                overflow-y: auto;
+                            "
+                        >
 
                             <h4 class="fw-bold mb-4">
 
@@ -393,20 +415,33 @@ Reportes
 
                             {% for paciente in ultimos_pacientes %}
 
-                            <div class="border-bottom pb-2 mb-3">
+                            <div class="border-bottom pb-3 mb-3">
 
-                                <h6 class="fw-bold mb-1">
+                                <div class="d-flex align-items-center justify-content-between">
 
-                                    {{ paciente.nombre }}
+                                    <div>
 
-                                </h6>
+                                        <h6 class="fw-bold mb-1">
 
-                                <small class="text-muted">
+                                            {{ paciente.nombre }}
 
-                                    ID:
-                                    {{ paciente.id }}
+                                        </h6>
 
-                                </small>
+                                        <small class="text-muted">
+
+                                            Paciente registrado
+
+                                        </small>
+
+                                    </div>
+
+                                    <span class="badge bg-primary">
+
+                                        Nuevo
+
+                                    </span>
+
+                                </div>
 
                             </div>
 
@@ -419,11 +454,19 @@ Reportes
                 </div>
 
 
+                <!-- CITAS -->
+
                 <div class="col-lg-4 mb-4">
 
                     <div class="card border-0 shadow-sm rounded-4 h-100">
 
-                        <div class="card-body p-4">
+                        <div
+                            class="card-body p-4"
+                            style="
+                                max-height: 420px;
+                                overflow-y: auto;
+                            "
+                        >
 
                             <h4 class="fw-bold mb-4">
 
@@ -433,19 +476,61 @@ Reportes
 
                             {% for cita in ultimas_citas %}
 
-                            <div class="border-bottom pb-2 mb-3">
+                            <div class="border-bottom pb-3 mb-3">
 
-                                <h6 class="fw-bold mb-1">
+                                <div class="d-flex justify-content-between align-items-center">
 
-                                    {{ cita.estado }}
+                                    <div>
 
-                                </h6>
+                                        <h6 class="fw-bold mb-1">
 
-                                <small class="text-muted">
+                                            {{ cita.estado }}
 
-                                    {{ cita.fecha }}
+                                        </h6>
 
-                                </small>
+                                        <small class="text-muted">
+
+                                            {{ cita.fecha }}
+
+                                        </small>
+
+                                    </div>
+
+                                    {% if cita.estado == 'Programada' %}
+
+                                        <span class="badge bg-primary">
+
+                                            Activa
+
+                                        </span>
+
+                                    {% elif cita.estado == 'Completada' %}
+
+                                        <span class="badge bg-success">
+
+                                            Finalizada
+
+                                        </span>
+
+                                    {% elif cita.estado == 'Cancelada' %}
+
+                                        <span class="badge bg-danger">
+
+                                            Cancelada
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+
+                                            Clínica
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
 
                             </div>
 
@@ -458,11 +543,19 @@ Reportes
                 </div>
 
 
+                <!-- FACTURAS -->
+
                 <div class="col-lg-4 mb-4">
 
                     <div class="card border-0 shadow-sm rounded-4 h-100">
 
-                        <div class="card-body p-4">
+                        <div
+                            class="card-body p-4"
+                            style="
+                                max-height: 420px;
+                                overflow-y: auto;
+                            "
+                        >
 
                             <h4 class="fw-bold mb-4">
 
@@ -472,19 +565,53 @@ Reportes
 
                             {% for factura in ultimas_facturas %}
 
-                            <div class="border-bottom pb-2 mb-3">
+                            <div class="border-bottom pb-3 mb-3">
 
-                                <h6 class="fw-bold mb-1">
+                                <div class="d-flex justify-content-between align-items-center">
 
-                                    ${{ factura.total }}
+                                    <div>
 
-                                </h6>
+                                        <h6 class="fw-bold mb-1 text-primary">
 
-                                <small class="text-muted">
+                                            ${{ "{:,.0f}".format(factura.total) }}
 
-                                    {{ factura.estado_pago }}
+                                        </h6>
 
-                                </small>
+                                        <small class="text-muted">
+
+                                            {{ factura.numero_factura }}
+
+                                        </small>
+
+                                    </div>
+
+                                    {% if factura.estado_pago == 'Pagada' %}
+
+                                        <span class="badge bg-success">
+
+                                            Pagada
+
+                                        </span>
+
+                                    {% elif factura.estado_pago == 'Pendiente' %}
+
+                                        <span class="badge bg-warning text-dark">
+
+                                            Pendiente
+
+                                        </span>
+
+                                    {% elif factura.estado_pago == 'Anulada' %}
+
+                                        <span class="badge bg-danger">
+
+                                            Anulada
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
 
                             </div>
 
@@ -501,14 +628,13 @@ Reportes
         </div>
 
 
-        <!-- ALERTAS -->
+        <!-- STOCK -->
 
         <div class="col-lg-4 mb-4">
 
             <div class="card border-0 shadow-sm rounded-4 h-100">
 
                 <div class="card-body p-4">
-
 
                     <div class="d-flex justify-content-between align-items-center mb-4">
 
@@ -539,48 +665,47 @@ Reportes
 
                     {% if stock_bajo %}
 
-                    {% for medicamento in stock_bajo %}
+                        {% for medicamento in stock_bajo %}
 
-                    <div class="border rounded-4 p-3 mb-3">
+                        <div class="border rounded-4 p-3 mb-3">
 
-                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex justify-content-between align-items-center">
 
-                            <div>
+                                <div>
 
-                                <h6 class="fw-bold mb-1">
+                                    <h6 class="fw-bold mb-1">
 
-                                    {{ medicamento.nombre }}
+                                        {{ medicamento.nombre }}
 
-                                </h6>
+                                    </h6>
 
-                                <small class="text-muted">
+                                    <small class="text-muted">
 
-                                    ID:
-                                    {{ medicamento.id }}
+                                        Inventario clínico
 
-                                </small>
+                                    </small>
+
+                                </div>
+
+                                <span class="badge bg-danger">
+
+                                    {{ medicamento.stock }}
+
+                                </span>
 
                             </div>
 
-                            <span class="badge bg-danger">
-
-                                {{ medicamento.stock }}
-
-                            </span>
-
                         </div>
 
-                    </div>
-
-                    {% endfor %}
+                        {% endfor %}
 
                     {% else %}
 
-                    <div class="alert alert-success">
+                        <div class="alert alert-success mb-0">
 
-                        No existen medicamentos con stock crítico.
+                            No existen medicamentos con stock crítico.
 
-                    </div>
+                        </div>
 
                     {% endif %}
 
@@ -598,7 +723,6 @@ Reportes
 <!-- CHARTS -->
 
 <script>
-
 
     /* =========================
        CITAS
@@ -655,7 +779,6 @@ Reportes
 
         }
     );
-
 
 
     /* =========================
@@ -715,7 +838,6 @@ Reportes
 
         }
     );
-
 
 
     /* =========================

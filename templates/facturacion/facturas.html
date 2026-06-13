@@ -6,20 +6,17 @@ Facturación
 
 {% block content %}
 
-
-<!-- HEADER -->
-
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
 
     <div>
 
-        <h1 class="page-title">
+        <h1 class="page-title mb-1">
             Facturación
         </h1>
 
-        <p class="page-subtitle">
+        <p class="page-subtitle mb-0">
 
-            Gestión financiera y control de facturas clínicas
+            Gestión financiera y control administrativo clínico
 
         </p>
 
@@ -44,9 +41,9 @@ Facturación
 <div class="row mb-4">
 
 
-    <!-- TOTAL FACTURAS -->
+    <!-- TOTAL -->
 
-    <div class="col-md-3 mb-3">
+    <div class="col-lg-3 col-md-6 mb-3">
 
         <div class="card border-0 shadow-sm h-100">
 
@@ -58,9 +55,9 @@ Facturación
 
                 </p>
 
-                <h2 class="fw-bold">
+                <h2 class="fw-bold mb-0">
 
-                    {{ facturas|length }}
+                    {{ total }}
 
                 </h2>
 
@@ -73,7 +70,7 @@ Facturación
 
     <!-- PAGADAS -->
 
-    <div class="col-md-3 mb-3">
+    <div class="col-lg-3 col-md-6 mb-3">
 
         <div class="card border-0 shadow-sm h-100">
 
@@ -85,12 +82,9 @@ Facturación
 
                 </p>
 
-                <h2 class="fw-bold text-success">
+                <h2 class="fw-bold text-success mb-0">
 
-                    {{ facturas
-                    | selectattr('estado_pago', 'equalto', 'Pagada')
-                    | list
-                    | length }}
+                    {{ pagadas }}
 
                 </h2>
 
@@ -103,7 +97,7 @@ Facturación
 
     <!-- PENDIENTES -->
 
-    <div class="col-md-3 mb-3">
+    <div class="col-lg-3 col-md-6 mb-3">
 
         <div class="card border-0 shadow-sm h-100">
 
@@ -115,12 +109,9 @@ Facturación
 
                 </p>
 
-                <h2 class="fw-bold text-warning">
+                <h2 class="fw-bold text-warning mb-0">
 
-                    {{ facturas
-                    | selectattr('estado_pago', 'equalto', 'Pendiente')
-                    | list
-                    | length }}
+                    {{ pendientes }}
 
                 </h2>
 
@@ -131,9 +122,9 @@ Facturación
     </div>
 
 
-    <!-- TOTAL INGRESOS -->
+    <!-- INGRESOS -->
 
-    <div class="col-md-3 mb-3">
+    <div class="col-lg-3 col-md-6 mb-3">
 
         <div class="card border-0 shadow-sm h-100">
 
@@ -141,21 +132,149 @@ Facturación
 
                 <p class="text-muted mb-2">
 
-                    Total Ingresos
+                    Ingresos Totales
 
                 </p>
 
-                <h4 class="fw-bold text-primary">
+                <h4 class="fw-bold text-primary mb-0">
 
-                    $
-                    {{ facturas
-                    | sum(attribute='total') }}
+                    $ {{ ingresos }}
 
                 </h4>
 
             </div>
 
         </div>
+
+    </div>
+
+</div>
+
+
+<!-- FILTROS -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <form
+            method="GET"
+            action="/facturacion"
+        >
+
+            <div class="row g-3">
+
+
+                <!-- BUSCADOR -->
+
+                <div class="col-lg-5">
+
+                    <label class="form-label fw-semibold">
+
+                        Buscar Factura
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="busqueda"
+                        class="form-control"
+                        placeholder="Factura, paciente o cédula..."
+                        value="{{ busqueda }}"
+                    >
+
+                </div>
+
+
+                <!-- ESTADO -->
+
+                <div class="col-lg-3">
+
+                    <label class="form-label fw-semibold">
+
+                        Estado
+
+                    </label>
+
+                    <select
+                        name="estado"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            Todos
+                        </option>
+
+                        <option
+                            value="Pagada"
+                            {% if estado == 'Pagada' %}
+                            selected
+                            {% endif %}
+                        >
+                            Pagada
+                        </option>
+
+                        <option
+                            value="Pendiente"
+                            {% if estado == 'Pendiente' %}
+                            selected
+                            {% endif %}
+                        >
+                            Pendiente
+                        </option>
+
+                        <option
+                            value="Parcial"
+                            {% if estado == 'Parcial' %}
+                            selected
+                            {% endif %}
+                        >
+                            Parcial
+                        </option>
+
+                        <option
+                            value="Anulada"
+                            {% if estado == 'Anulada' %}
+                            selected
+                            {% endif %}
+                        >
+                            Anulada
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- BOTONES -->
+
+                <div class="col-lg-4 d-flex align-items-end gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100"
+                    >
+
+                        <i class="bi bi-search"></i>
+
+                        Filtrar
+
+                    </button>
+
+                    <a
+                        href="/facturacion"
+                        class="btn btn-outline-secondary"
+                    >
+
+                        <i class="bi bi-arrow-clockwise"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
 
     </div>
 
@@ -169,9 +288,9 @@ Facturación
     <div class="card-body p-4">
 
 
-        <!-- HEADER TABLA -->
+        <!-- HEADER -->
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
 
             <div>
 
@@ -183,7 +302,7 @@ Facturación
 
                 <p class="text-muted mb-0">
 
-                    Control administrativo y financiero
+                    Gestión administrativa y financiera
 
                 </p>
 
@@ -209,19 +328,21 @@ Facturación
 
                         <th>Paciente</th>
 
+                        <th>Cédula</th>
+
                         <th>EPS</th>
 
-                        <th>Método Pago</th>
+                        <th>Método</th>
 
                         <th>Estado</th>
-
-                        <th>Subtotal</th>
-
-                        <th>IVA</th>
 
                         <th>Total</th>
 
                         <th>Fecha</th>
+
+                        <th class="text-center">
+                            Acciones
+                        </th>
 
                     </tr>
 
@@ -262,6 +383,15 @@ Facturación
                                     {{ factura.apellido }}
 
                                 </div>
+
+                            </td>
+
+
+                            <!-- CEDULA -->
+
+                            <td>
+
+                                {{ factura.cedula }}
 
                             </td>
 
@@ -329,34 +459,13 @@ Facturación
                             </td>
 
 
-                            <!-- SUBTOTAL -->
-
-                            <td>
-
-                                $
-                                {{ factura.subtotal }}
-
-                            </td>
-
-
-                            <!-- IVA -->
-
-                            <td>
-
-                                $
-                                {{ factura.iva }}
-
-                            </td>
-
-
                             <!-- TOTAL -->
 
                             <td>
 
                                 <strong class="text-primary">
 
-                                    $
-                                    {{ factura.total }}
+                                    $ {{ factura.total }}
 
                                 </strong>
 
@@ -368,6 +477,81 @@ Facturación
                             <td>
 
                                 {{ factura.fecha }}
+
+                            </td>
+
+
+                            <!-- ACCIONES -->
+
+                            <td>
+
+                                <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+
+                                    <!-- VER -->
+
+                                    <a
+                                        href="/ver_factura/{{ factura.id }}"
+                                        class="btn btn-outline-primary btn-sm"
+                                        title="Ver Factura"
+                                    >
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </a>
+
+
+                                    <!-- PAGAR -->
+
+                                    {% if factura.estado_pago == 'Pendiente'
+                                    or factura.estado_pago == 'Parcial' %}
+
+                                    <a
+                                        href="/pagar_factura/{{ factura.id }}"
+                                        class="btn btn-success btn-sm"
+                                        title="Registrar Pago"
+                                        onclick="return confirm('¿Desea marcar esta factura como pagada?')"
+                                    >
+
+                                        <i class="bi bi-cash-stack"></i>
+
+                                    </a>
+
+                                    {% endif %}
+
+
+                                    <!-- ANULAR -->
+
+                                    {% if factura.estado_pago != 'Anulada'
+                                    and factura.estado_pago != 'Pagada' %}
+
+                                    <a
+                                        href="/anular_factura/{{ factura.id }}"
+                                        class="btn btn-danger btn-sm"
+                                        title="Anular Factura"
+                                        onclick="return confirm('¿Desea anular esta factura?')"
+                                    >
+
+                                        <i class="bi bi-x-circle"></i>
+
+                                    </a>
+
+                                    {% endif %}
+
+
+                                    <!-- PDF -->
+
+                                    <a
+                                        href="/pdf_factura/{{ factura.id }}"
+                                        class="btn btn-dark btn-sm"
+                                        title="Descargar PDF"
+                                    >
+
+                                        <i class="bi bi-file-earmark-pdf"></i>
+
+                                    </a>
+
+                                </div>
 
                             </td>
 
@@ -396,6 +580,81 @@ Facturación
             </table>
 
         </div>
+
+
+        <!-- PAGINACION -->
+
+        {% if total_paginas > 1 %}
+
+        <nav class="mt-4">
+
+            <ul class="pagination justify-content-center">
+
+
+                <!-- ANTERIOR -->
+
+                {% if pagina > 1 %}
+
+                <li class="page-item">
+
+                    <a
+                        class="page-link"
+                        href="?pagina={{ pagina - 1 }}&busqueda={{ busqueda }}&estado={{ estado }}"
+                    >
+
+                        Anterior
+
+                    </a>
+
+                </li>
+
+                {% endif %}
+
+
+                <!-- PAGINAS -->
+
+                {% for p in range(1, total_paginas + 1) %}
+
+                <li class="page-item {% if p == pagina %}active{% endif %}">
+
+                    <a
+                        class="page-link"
+                        href="?pagina={{ p }}&busqueda={{ busqueda }}&estado={{ estado }}"
+                    >
+
+                        {{ p }}
+
+                    </a>
+
+                </li>
+
+                {% endfor %}
+
+
+                <!-- SIGUIENTE -->
+
+                {% if pagina < total_paginas %}
+
+                <li class="page-item">
+
+                    <a
+                        class="page-link"
+                        href="?pagina={{ pagina + 1 }}&busqueda={{ busqueda }}&estado={{ estado }}"
+                    >
+
+                        Siguiente
+
+                    </a>
+
+                </li>
+
+                {% endif %}
+
+            </ul>
+
+        </nav>
+
+        {% endif %}
 
     </div>
 
